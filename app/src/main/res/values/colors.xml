@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_ink">#14201A</color>
+    <color name="brand_lime">#C6F16D</color>
+    <color name="brand_lime_dark">#5E8C1B</color>
+    <color name="brand_cream">#F8F8F3</color>
+    <color name="white">#FFFFFF</color>
+</resources>

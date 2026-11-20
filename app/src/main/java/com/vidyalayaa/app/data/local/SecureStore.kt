@@ -1,0 +1,178 @@
+package com.vidyalayaa.app.data.local
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.Base64
+import com.vidyalayaa.app.data.auth.Session
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.put
+import java.security.KeyStore
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+/**
+ * AES-256-GCM values backed by a non-exportable Android Keystore key.
+ * The key is invalidated when the device lock is reset, in which case the
+ * stale session is discarded and the user signs in again.
+ */
+class SecureStore(context: Context) {
+    private val prefs: SharedPreferences =
+        context.getSharedPreferences("vidyalayaa_secure_v1", Context.MODE_PRIVATE)
+    private val alias = "vidyalayaa.session.v1"
+
+    private fun key(): SecretKey {
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (store.getKey(alias, null) as? SecretKey)?.let { return it }
+        val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+        generator.init(
+            KeyGenParameterSpec.Builder(
+                alias,
+                KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
+            )
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .setRandomizedEncryptionRequired(true)
+                .build(),
+        )
+        return generator.generateKey()
+    }
+
+    fun put(key: String, value: String) {
+        runCatching {
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.ENCRYPT_MODE, key())
+            val encrypted = cipher.doFinal(value.toByteArray(Charsets.UTF_8))
+            val payload = ByteArray(cipher.iv.size + encrypted.size)
+            cipher.iv.copyInto(payload)
+            encrypted.copyInto(payload, cipher.iv.size)
+            prefs.edit().putString(key, Base64.encodeToString(payload, Base64.NO_WRAP)).apply()
+        }
+    }
+
+    fun get(key: String): String? {
+        val raw = prefs.getString(key, null) ?: return null
+        return runCatching {
+            val payload = Base64.decode(raw, Base64.NO_WRAP)
+            if (payload.size < 13) return null
+            val iv = payload.copyOfRange(0, 12)
+            val body = payload.copyOfRange(12, payload.size)
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, iv))
+            String(cipher.doFinal(body), Charsets.UTF_8)
+        }.getOrElse {
+            prefs.edit().remove(key).apply()
+            null
+        }
+    }
+
+    fun remove(key: String) {
+        prefs.edit().remove(key).apply()
+    }
+
+    fun clearSession() {
+        prefs.edit().remove(SESSION_KEY).apply()
+    }
+
+    fun clearCache() {
+        val editor = prefs.edit()
+        prefs.all.keys.filter { it.startsWith(CACHE_PREFIX) }.forEach(editor::remove)
+        editor.apply()
+    }
+
+    fun cache(key: String, json: String) {
+        val name = CACHE_PREFIX + key.hashCode().toUInt().toString(16)
+        put(name, json)
+    }
+
+    fun cached(key: String): String? = get(CACHE_PREFIX + key.hashCode().toUInt().toString(16))
+
+    companion object {
+        private const val SESSION_KEY = "session"
+        private const val CACHE_PREFIX = "cache:"
+    }
+}
+
+class SessionStore(private val secure: SecureStore) {
+    private val json = Json { ignoreUnknownKeys = true }
+
+    fun load(): Session? {
+        val raw = secure.get("session") ?: return null
+        return runCatching {
+            val value = json.parseToJsonElement(raw).jsonObject
+            Session(
+                accessToken = value["access_token"]?.toString()?.trim('"').orEmpty(),
+                refreshToken = value["refresh_token"]?.toString()?.trim('"').orEmpty(),
+                expiresAt = value["expires_at"]?.toString()?.trim('"')?.toLongOrNull() ?: 0L,
+                userId = value["user_id"]?.toString()?.trim('"').orEmpty(),
+                email = value["email"]?.toString()?.trim('"').orEmpty().ifBlank { null },
+            )
+        }.getOrNull()?.takeIf { it.accessToken.isNotBlank() && it.refreshToken.isNotBlank() }
+    }
+
+    fun save(session: Session) {
+        val value = buildJsonObject {
+            put("access_token", session.accessToken)
+            put("refresh_token", session.refreshToken)
+            put("expires_at", session.expiresAt)
+            put("user_id", session.userId)
+            put("email", session.email)
+        }
+        secure.put("session", value.toString())
+    }
+
+    fun clear() = secure.clearSession()
+}
+
+class AppSettings(context: Context) {
+    private val prefs: SharedPreferences =
+        context.getSharedPreferences("vidyalayaa_settings", Context.MODE_PRIVATE)
+
+    var apiBaseUrl: String
+        get() = prefs.getString("api_base_url", null)?.takeIf { it.isNotBlank() }
+            ?: com.vidyalayaa.app.BuildConfig.API_BASE_URL
+        set(value) {
+            prefs.edit().putString("api_base_url", value.trim().trimEnd('/')).apply()
+        }
+
+    var selectedSchoolId: String
+        get() = prefs.getString("school_id", "").orEmpty()
+        set(value) = prefs.edit().putString("school_id", value).apply()
+
+    var themeMode: String
+        get() = prefs.getString("theme_mode", "system") ?: "system"
+        set(value) = prefs.edit().putString("theme_mode", value).apply()
+
+    var dynamicColor: Boolean
+        get() = prefs.getBoolean("dynamic_color", false)
+        set(value) = prefs.edit().putBoolean("dynamic_color", value).apply()
+
+    var pushTokenHash: String?
+        get() = prefs.getString("push_token_hash", null)
+        set(value) = prefs.edit().putString("push_token_hash", value).apply()
+
+    fun parentChild(userId: String, schoolId: String): String =
+        prefs.getString("parent_child:$userId:$schoolId", "").orEmpty()
+
+    fun setParentChild(userId: String, schoolId: String, childId: String) {
+        prefs.edit().putString("parent_child:$userId:$schoolId", childId).apply()
+    }
+
+    fun resetForSignOut() {
+        prefs.edit()
+            .remove("school_id")
+            .remove("push_token_hash")
+            .apply()
+    }
+
+    fun onboardingSeen(): Boolean = prefs.getBoolean("onboarding_seen", false)
+
+    fun markOnboardingSeen() = prefs.edit().putBoolean("onboarding_seen", true).apply()
+}

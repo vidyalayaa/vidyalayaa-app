@@ -1,0 +1,20 @@
+R_DEF: Internal format may change without notice
+local
+color brand_cream
+color brand_ink
+color brand_lime
+color brand_lime_dark
+color white
+drawable ic_launcher_foreground
+drawable ic_notification
+drawable ic_splash_logo
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string notification_channel_description
+string notification_channel_name
+style Theme.Vidyalayaa
+style Theme.Vidyalayaa.Splash
+xml data_extraction_rules
+xml file_paths
+xml network_security_config

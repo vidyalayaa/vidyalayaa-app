@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.vidyalayaa.app-mergeDebugResources-60:/values-night-v33/values-night-v33.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\7fff44b4e99c39315afe812afdd76f3b\\transformed\\core-splashscreen-1.2.0\\res\\values-night-v33\\values-night-v33.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "4",
+                        "endColumns": "12",
+                        "endOffsets": "215"
+                    }
+                }
+            ]
+        }
+    ]
+}

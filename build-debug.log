@@ -1,0 +1,63 @@
+Starting a Gradle Daemon, 1 incompatible and 3 stopped Daemons could not be reused, use --status for details
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:compileDebugKotlin
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/admin/AdminScreens.kt:590:21 'fun Divider(modifier: Modifier = ..., thickness: Dp = ..., color: Color = ...): Unit' is deprecated. Renamed to HorizontalDivider.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/home/HomeScreens.kt:180:60 'val Icons.Filled.Grading: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Grading.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:156:67 'val Icons.Filled.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.FactCheck.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:170:68 'val Icons.Filled.Grading: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Grading.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:184:69 'val Icons.Filled.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.FactCheck.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:252:63 'val Icons.Filled.FactCheck: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.FactCheck.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:268:67 'val Icons.Filled.Grading: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.Grading.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:297:17 'fun Divider(modifier: Modifier = ..., thickness: Dp = ..., color: Color = ...): Unit' is deprecated. Renamed to HorizontalDivider.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:319:21 'fun Divider(modifier: Modifier = ..., thickness: Dp = ..., color: Color = ...): Unit' is deprecated. Renamed to HorizontalDivider.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:673:17 'fun Divider(modifier: Modifier = ..., thickness: Dp = ..., color: Color = ...): Unit' is deprecated. Renamed to HorizontalDivider.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/ui/shell/Shell.kt:688:21 'fun Divider(modifier: Modifier = ..., thickness: Dp = ..., color: Color = ...): Unit' is deprecated. Renamed to HorizontalDivider.
+w: file:///D:/AI/Application/VidyalayaaAndroid/app/src/main/java/com/vidyalayaa/app/util/Format.kt:89:52 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 3m 32s
+39 actionable tasks: 9 executed, 30 up-to-date

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vidyalayaa</string>
+    <string name="notification_channel_name">School updates</string>
+    <string name="notification_channel_description">Attendance, results, fees, homework and school announcements</string>
+</resources>
