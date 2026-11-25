@@ -17,7 +17,7 @@ class AppContainer(context: Context) {
     val sessionStore = SessionStore(secureStore)
     val auth = AuthRepository(context, secureStore, sessionStore)
     val api = ApiClient(auth, settings, secureStore)
-    val repo = SchoolRepository(api, settings)
+    val repo = SchoolRepository(api)
     val files = FileStore(context)
     val push = PushRegistrar(api, settings)
 }

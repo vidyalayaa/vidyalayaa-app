@@ -3,6 +3,8 @@ package com.vidyalayaa.app
 import com.vidyalayaa.app.data.model.Me
 import com.vidyalayaa.app.data.model.Membership
 import com.vidyalayaa.app.data.repo.RESOURCE_SPECS
+import com.vidyalayaa.app.data.repo.WorkspaceSelection
+import com.vidyalayaa.app.data.repo.decideWorkspace
 import com.vidyalayaa.app.nfc.NfcBus
 import com.vidyalayaa.app.util.DeepLinkBus
 import com.vidyalayaa.app.util.formatDate
@@ -114,4 +116,74 @@ class AppUnitTest {
         NfcBus.consume()
         assertEquals(null, NfcBus.lastTap.value)
     }
+
+    @Test
+    fun testMultiSchoolAccountNeedsPicker() {
+        val decision = decideWorkspace(me(listOf(membership("a"), membership("b"))), "")
+        assertTrue(decision is WorkspaceSelection.Choose)
+    }
+
+    @Test
+    fun testMultiSchoolStoredSelectionIsReused() {
+        val decision = decideWorkspace(me(listOf(membership("a"), membership("b"))), "b")
+        assertEquals(WorkspaceSelection.Select("b"), decision)
+    }
+
+    @Test
+    fun testStaleStoredSelectionFallsBackToFirstMembership() {
+        val decision = decideWorkspace(me(listOf(membership("a"), membership("b"))), "gone")
+        assertEquals(WorkspaceSelection.Select("a"), decision)
+    }
+
+    @Test
+    fun testSingleMembershipIsSelectedAutomatically() {
+        val decision = decideWorkspace(me(listOf(membership("only"))), "")
+        assertEquals(WorkspaceSelection.Select("only"), decision)
+    }
+
+    @Test
+    fun testAccountWithoutMembershipsIsEmpty() {
+        val decision = decideWorkspace(me(emptyList()), "")
+        assertTrue(decision is WorkspaceSelection.Empty)
+    }
+
+    @Test
+    fun testResolvedSchoolIsActive() {
+        val school = membership("a")
+        val decision = decideWorkspace(me(listOf(school), school = school), "")
+        assertTrue(decision is WorkspaceSelection.Active)
+    }
+
+    @Test
+    fun testSuperAdminWithoutSchoolIsActive() {
+        val decision = decideWorkspace(me(emptyList(), platformRole = "SUPER_ADMIN"), "")
+        assertTrue(decision is WorkspaceSelection.Active)
+    }
+
+    private fun me(
+        memberships: List<Membership>,
+        school: Membership? = null,
+        platformRole: String? = null,
+    ) = Me(
+        id = "user-1",
+        fullName = "Test User",
+        email = "user@example.com",
+        memberships = memberships,
+        platformRole = platformRole,
+        school = school,
+        features = emptyMap(),
+        limits = emptyMap(),
+        subscriptionStatus = null,
+        securityMfaRequired = false,
+        idleExpiresAt = null,
+        locale = null,
+    )
+
+    private fun membership(schoolId: String) = Membership(
+        schoolId = schoolId,
+        schoolName = "School $schoolId",
+        timezone = "Asia/Kolkata",
+        role = "teacher",
+        permissions = emptyList(),
+    )
 }

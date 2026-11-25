@@ -1,6 +1,5 @@
 package com.vidyalayaa.app.data.repo
 
-import com.vidyalayaa.app.data.local.AppSettings
 import com.vidyalayaa.app.data.model.Me
 import com.vidyalayaa.app.data.model.Paged
 import com.vidyalayaa.app.data.model.array
@@ -20,16 +19,11 @@ import kotlinx.serialization.json.put
  */
 class SchoolRepository(
     private val api: ApiClient,
-    private val settings: AppSettings,
 ) {
     suspend fun me(): Me {
         val value = api.get("/me")
         val obj = value as? JsonObject ?: JsonObject(emptyMap())
-        val me = Me.from(obj)
-        if (me.school == null && me.memberships.size == 1) {
-            settings.selectedSchoolId = me.memberships.first().schoolId
-        }
-        return me
+        return Me.from(obj)
     }
 
     suspend fun dashboard(): JsonObject = api.get("/dashboard").jsonObject
@@ -277,6 +271,46 @@ class SchoolRepository(
         api.post("/corrections", body, idempotencyKey = java.util.UUID.randomUUID().toString())
 
     suspend fun updateSchool(body: JsonObject): JsonElement = api.patch("/school", body)
+
+    suspend fun pendingInvitations(): List<JsonObject> =
+        api.get("/invitations/pending").jsonObject.objects("data")
+
+    suspend fun respondInvitation(id: String, accept: Boolean): JsonObject =
+        api.post(
+            "/invitations/$id/respond",
+            buildJsonObject { put("accept", accept) },
+        ).jsonObject
+
+    suspend fun accountCredentials(): JsonObject = api.get("/account/credentials").jsonObject
+
+    suspend fun feeReports(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/fees/reports", query).jsonObject
+
+    suspend fun familyProfile(): JsonObject = api.get("/profile/family").jsonObject
+
+    suspend fun studentOverview(studentId: String): JsonObject =
+        api.get("/students/$studentId/overview").jsonObject
+
+    suspend fun analyticsOverview(studentId: String? = null): JsonObject =
+        api.get("/analytics", if (studentId.isNullOrBlank()) emptyMap() else mapOf("student_id" to studentId)).jsonObject
+
+    suspend fun teachingClasses(): List<JsonObject> =
+        api.get("/teaching/classes").jsonObject.objects("data")
+
+    suspend fun exports(page: Int = 1): JsonObject =
+        api.get("/exports", mapOf("page" to page.toString())).jsonObject
+
+    suspend fun createExport(format: String, reason: String): JsonObject =
+        api.post(
+            "/exports",
+            buildJsonObject {
+                put("format", format)
+                if (reason.isNotBlank()) put("reason", reason)
+            },
+            idempotencyKey = java.util.UUID.randomUUID().toString(),
+        ).jsonObject
+
+    suspend fun exportFiles(id: String): JsonObject = api.get("/exports/$id").jsonObject
 
     suspend fun platformGet(path: String, query: Map<String, String?> = emptyMap()): JsonObject =
         api.get("/platform$path", query).jsonObject

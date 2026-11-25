@@ -244,6 +244,7 @@ class ApiClient(
 
     private fun addCommonHeaders(builder: Request.Builder) {
         builder.header("Accept", "application/json")
+        builder.header("User-Agent", "Vidyalayaa-Android/1.0")
         builder.header("X-Client-Info", "vidyalayaa-android/1.0")
         if (schoolId.isNotBlank()) builder.header("X-School-Id", schoolId)
         if (BuildConfig.DEBUG) builder.header("X-Debug-Client", "android")
@@ -277,6 +278,21 @@ class ApiClient(
             (raw?.let { json.parseToJsonElement(it) } as? JsonObject)
         }.getOrNull()
         val error = parsed?.get("error") as? JsonObject
+        if (error == null && parsed == null && looksLikeHtml(raw)) {
+            val message = when {
+                looksLikeCloudflare(raw) ->
+                    "Security verification interrupted this request. Wait a moment and tap Retry."
+                status == 503 && raw?.contains("service is stopped", ignoreCase = true) == true ->
+                    "The school service is currently stopped. Ask your administrator to start it."
+                else -> "The school service returned an unexpected response (HTTP $status) instead of JSON."
+            }
+            return ApiException(
+                if (looksLikeCloudflare(raw)) "CLOUDFLARE_CHALLENGE" else "HTML_ERROR",
+                status,
+                message,
+                requestId,
+            )
+        }
         val code = error?.string("code") ?: parsed?.string("code") ?: when (status) {
             401 -> "UNAUTHENTICATED"
             403 -> "FORBIDDEN"
@@ -299,6 +315,17 @@ class ApiClient(
             }
         val details = error?.get("details") ?: error?.get("issues")
         return ApiException(code, status, message, requestId, details)
+    }
+
+    private fun looksLikeHtml(raw: String?): Boolean =
+        raw?.trimStart()?.startsWith("<") == true
+
+    private fun looksLikeCloudflare(raw: String?): Boolean {
+        val body = raw ?: return false
+        return body.contains("Just a moment", ignoreCase = true) ||
+            body.contains("cf-chl", ignoreCase = true) ||
+            body.contains("challenge-platform", ignoreCase = true) ||
+            body.contains("Attention Required", ignoreCase = true)
     }
 
     private fun networkError(error: IOException): ApiException = when (error) {

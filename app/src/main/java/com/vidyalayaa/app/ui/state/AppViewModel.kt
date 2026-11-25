@@ -5,10 +5,11 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.vidyalayaa.app.AppContainer
 import com.vidyalayaa.app.VidyalayaaApp
+import com.vidyalayaa.app.data.model.ApiException
 import com.vidyalayaa.app.data.model.Me
-import com.vidyalayaa.app.data.model.obj
-import com.vidyalayaa.app.data.model.string
 import com.vidyalayaa.app.data.net.ApiClient
+import com.vidyalayaa.app.data.repo.WorkspaceSelection
+import com.vidyalayaa.app.data.repo.decideWorkspace
 import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.components.isOffline
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,14 +17,23 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 
-enum class Phase { Booting, SignedOut, Ready, NoWorkspace }
+enum class Phase {
+    Booting,
+    SignedOut,
+    Ready,
+    SchoolPicker,
+    NoWorkspace,
+    MfaEnrollRequired,
+    MfaRequired,
+    SchoolLoginPaused,
+    Error,
+}
 
 data class AppUiState(
     val phase: Phase = Phase.Booting,
@@ -92,38 +102,96 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun loadMe(showBoot: Boolean) {
         if (showBoot) _state.value = _state.value.copy(phase = Phase.Booting, error = null)
         try {
-            val me = repo.me()
+            val me = resolveWorkspace()
             if (me.school != null && settings.selectedSchoolId.isBlank()) {
                 settings.selectedSchoolId = me.school.schoolId
             }
-            container.secureStore.cache("me:${settings.selectedSchoolId}", meJson(me))
-            val phase = when {
-                me.school != null -> Phase.Ready
-                me.isSuperAdmin -> Phase.Ready
+            if (me.school != null) {
+                container.secureStore.cache("me:${settings.selectedSchoolId}", meJson(me))
+            }
+            val nextPhase = when {
+                me.securityMfaRequired -> Phase.MfaEnrollRequired
+                me.school != null || me.isSuperAdmin -> Phase.Ready
+                me.memberships.isNotEmpty() -> Phase.SchoolPicker
                 else -> Phase.NoWorkspace
             }
-            _state.value = AppUiState(phase = phase, me = me, fromCache = false)
-            if (phase == Phase.Ready) {
+            _state.value = AppUiState(phase = nextPhase, me = me)
+            if (nextPhase == Phase.Ready) {
                 container.push.registerIfPossible()
             }
         } catch (error: Throwable) {
-            val cached = cachedMe()
+            val cached = if (error.isOffline()) cachedMe() else null
             if (cached != null) {
                 _state.value = AppUiState(
                     phase = Phase.Ready,
                     me = cached,
-                    offline = error.isOffline(),
-                    error = if (error.isOffline()) "Showing saved data while offline." else null,
+                    offline = true,
+                    error = "Showing saved data while offline.",
                     fromCache = true,
+                )
+            } else if (error is ApiException && error.code == "MFA_REQUIRED") {
+                _state.value = AppUiState(phase = Phase.MfaRequired, error = error.message)
+            } else if (error is ApiException && error.code == "SCHOOL_LOGIN_DISABLED") {
+                _state.value = AppUiState(phase = Phase.SchoolLoginPaused, error = error.message)
+            } else if (error is ApiException && error.isSessionEnded) {
+                runCatching { auth.signOut() }
+                _state.value = AppUiState(
+                    phase = Phase.SignedOut,
+                    error = describe(error),
                 )
             } else {
                 _state.value = AppUiState(
-                    phase = if (auth.session == null) Phase.SignedOut else Phase.NoWorkspace,
-                    error = error.friendlyMessage(),
+                    phase = if (auth.session == null) Phase.SignedOut else Phase.Error,
+                    error = describe(error),
                     offline = error.isOffline(),
                 )
             }
         }
+    }
+
+    /**
+     * Loads `/me`, selecting a school when the account belongs to several and
+     * clearing a stale selection when the membership no longer exists.
+     */
+    private suspend fun resolveWorkspace(): Me {
+        var clearedStaleSelection = false
+        while (true) {
+            val stored = settings.selectedSchoolId
+            val me = try {
+                repo.me()
+            } catch (error: ApiException) {
+                val stale = error.code == "SCHOOL_CONTEXT_UNAVAILABLE" ||
+                    error.code == "SCHOOL_LOGIN_DISABLED"
+                if (stale && !clearedStaleSelection && stored.isNotBlank()) {
+                    settings.selectedSchoolId = ""
+                    api.clearCache()
+                    clearedStaleSelection = true
+                    continue
+                }
+                throw error
+            }
+            when (val decision = decideWorkspace(me, stored)) {
+                is WorkspaceSelection.Active -> return decision.me
+                is WorkspaceSelection.Empty -> return decision.me
+                is WorkspaceSelection.Choose -> return me
+                is WorkspaceSelection.Select -> {
+                    settings.selectedSchoolId = decision.schoolId
+                    api.clearCache()
+                    return repo.me()
+                }
+            }
+        }
+    }
+
+    /** Keeps the real server code and request id available for support. */
+    private fun describe(error: Throwable): String {
+        val message = error.friendlyMessage()
+        val api = error as? ApiException ?: return message
+        val details = buildList {
+            if (api.code.isNotBlank() && api.code != "REQUEST_FAILED") add(api.code)
+            api.requestId?.takeIf { it.isNotBlank() }?.let { add("request $it") }
+        }
+        return if (details.isEmpty()) message else "$message (${details.joinToString(", ")})"
     }
 
     private fun meJson(me: Me): String {
@@ -153,7 +221,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun selectSchool(schoolId: String) {
-        if (schoolId == settings.selectedSchoolId) return
+        if (schoolId == settings.selectedSchoolId && _state.value.me?.school?.schoolId == schoolId) return
         settings.selectedSchoolId = schoolId
         api.clearCache()
         viewModelScope.launch { loadMe(showBoot = true) }

@@ -34,10 +34,11 @@ android {
 
         buildConfigField("String", "SUPABASE_URL", buildConfigString(prop("VIDYALAYAA_SUPABASE_URL", "https://YOUR_PROJECT.supabase.co")))
         buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString(prop("VIDYALAYAA_SUPABASE_ANON_KEY", "YOUR_PUBLIC_ANON_KEY")))
-        buildConfigField("String", "API_BASE_URL", buildConfigString(prop("VIDYALAYAA_API_URL", "https://vidyalayaabackend.getvoroa.com")))
+        buildConfigField("String", "API_BASE_URL", buildConfigString(prop("VIDYALAYAA_API_URL", "https://vidyalayaa.onrender.com")))
         buildConfigField("String", "OAUTH_REDIRECT", buildConfigString(prop("VIDYALAYAA_OAUTH_REDIRECT", "vidyalayaa://auth/callback")))
         buildConfigField("String", "TURNSTILE_SITE_KEY", buildConfigString(prop("VIDYALAYAA_TURNSTILE_SITE_KEY", "0x4AAAAAAGAyhjFwYiKkRu-l")))
         buildConfigField("String", "WEB_URL", buildConfigString(prop("VIDYALAYAA_WEB_URL", "https://vidyalayaa-tech.web.app")))
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", buildConfigString(prop("VIDYALAYAA_GOOGLE_WEB_CLIENT_ID", "")))
         buildConfigField("String", "FIREBASE_APPLICATION_ID", buildConfigString(prop("VIDYALAYAA_FIREBASE_APP_ID", "")))
         buildConfigField("String", "FIREBASE_API_KEY", buildConfigString(prop("VIDYALAYAA_FIREBASE_API_KEY", "")))
         buildConfigField("String", "FIREBASE_PROJECT_ID", buildConfigString(prop("VIDYALAYAA_FIREBASE_PROJECT_ID", "")))
@@ -113,6 +114,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
     implementation("androidx.navigation:navigation-compose:2.9.5")
     implementation("androidx.browser:browser:1.9.0")
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("androidx.work:work-runtime-ktx:2.10.5")
     implementation("androidx.documentfile:documentfile:1.1.0")
 

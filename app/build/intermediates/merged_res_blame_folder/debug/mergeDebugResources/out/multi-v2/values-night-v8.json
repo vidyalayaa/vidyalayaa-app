@@ -1,8 +1,27 @@
 {
     "logs": [
         {
-            "outputFile": "com.vidyalayaa.app-mergeDebugResources-60:/values-night-v8/values-night-v8.xml",
+            "outputFile": "com.vidyalayaa.app-mergeDebugResources-67:/values-night-v8/values-night-v8.xml",
             "map": [
+                {
+                    "source": "D:\\AI\\vidyalayaa-app\\app\\src\\main\\res\\values-night\\themes.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "4",
+                        "startOffsets": "195",
+                        "endLines": "10",
+                        "endColumns": "12",
+                        "endOffsets": "655"
+                    },
+                    "to": {
+                        "startLines": "12",
+                        "startColumns": "4",
+                        "startOffsets": "832",
+                        "endLines": "18",
+                        "endColumns": "12",
+                        "endOffsets": "1292"
+                    }
+                },
                 {
                     "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\7fff44b4e99c39315afe812afdd76f3b\\transformed\\core-splashscreen-1.2.0\\res\\values-night-v8\\values-night-v8.xml",
                     "from": {
@@ -12,6 +31,23 @@
                         "endLines": "4",
                         "endColumns": "12",
                         "endOffsets": "195"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\7b9d555647138ea4f6c1901da7e50faf\\transformed\\appcompat-1.7.0\\res\\values-night-v8\\values-night-v8.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,125,209,293,389,491,593,687",
+                        "endColumns": "69,83,83,95,101,101,93,88",
+                        "endOffsets": "120,204,288,384,486,588,682,771"
+                    },
+                    "to": {
+                        "startLines": "5,6,7,8,9,10,11,19",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "200,270,354,438,534,636,738,1297",
+                        "endColumns": "69,83,83,95,101,101,93,88",
+                        "endOffsets": "265,349,433,529,631,733,827,1381"
                     }
                 }
             ]

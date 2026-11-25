@@ -6,11 +6,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -44,8 +46,15 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material.icons.filled.Task
 import androidx.compose.material.icons.filled.VerifiedUser
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -55,6 +64,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -64,6 +74,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -71,6 +82,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -85,6 +97,7 @@ import androidx.navigation.NavType
 import com.vidyalayaa.app.AppContainer
 import com.vidyalayaa.app.data.model.Me
 import com.vidyalayaa.app.data.model.Membership
+import com.vidyalayaa.app.ui.admin.AccountSettingsScreen
 import com.vidyalayaa.app.ui.admin.AuditScreen
 import com.vidyalayaa.app.ui.admin.CorrectionsScreen
 import com.vidyalayaa.app.ui.admin.DevicesScreen
@@ -92,7 +105,12 @@ import com.vidyalayaa.app.ui.admin.InvitationsScreen
 import com.vidyalayaa.app.ui.admin.MembersScreen
 import com.vidyalayaa.app.ui.admin.ProfileScreen
 import com.vidyalayaa.app.ui.admin.ReportsScreen
+import com.vidyalayaa.app.ui.admin.SchoolExportsScreen
 import com.vidyalayaa.app.ui.admin.SchoolInfoScreen
+import com.vidyalayaa.app.ui.components.SUPPORT_EMAIL
+import com.vidyalayaa.app.ui.components.SupportContactDialog
+import com.vidyalayaa.app.ui.components.ThemeToggleButton
+import com.vidyalayaa.app.ui.theme.brand
 import com.vidyalayaa.app.ui.admin.SecurityScreen
 import com.vidyalayaa.app.ui.admin.SettingsScreen
 import com.vidyalayaa.app.ui.admin.SupportScreen
@@ -218,6 +236,7 @@ fun SchoolShell(
     offline: Boolean,
     pendingRoute: String?,
     onRouteConsumed: () -> Unit,
+    onOpenExplore: () -> Unit = {},
 ) {
     if (me.isPlatformOnly()) {
         PlatformShell(container, vm, me, offline, pendingRoute, onRouteConsumed)
@@ -226,9 +245,13 @@ fun SchoolShell(
     val nav = rememberNavController()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
+    val themeMode by vm.themeMode.collectAsState()
+    var showSignOutConfirm by remember { mutableStateOf(false) }
+    var showSupportDialog by remember { mutableStateOf(false) }
     val role = me.role.orEmpty()
     val parent = role == "parent"
     val student = role == "student"
+    val isAdminOrPrincipal = role == "school_admin" || role == "principal"
     val menu = when {
         parent -> parentMenu(me)
         student -> studentMenu(me)
@@ -239,13 +262,15 @@ fun SchoolShell(
             BottomEntry("parent", "Children", Icons.Filled.Face),
             BottomEntry("homework", "Homework", Icons.Filled.Task),
             BottomEntry("notifications", "Alerts", Icons.Filled.Notifications),
-            BottomEntry("profile", "Profile", Icons.Filled.Person),
+            BottomEntry("settings", "Settings", Icons.Filled.Settings),
+            BottomEntry("__more", "More", Icons.Filled.MoreHoriz),
         )
         student -> listOf(
+            BottomEntry("home", "Overview", Icons.Filled.Home),
             BottomEntry("student", "Learning", Icons.Filled.School),
             BottomEntry("homework", "Homework", Icons.Filled.Task),
-            BottomEntry("materials", "Materials", Icons.Filled.Book),
-            BottomEntry("profile", "Profile", Icons.Filled.Person),
+            BottomEntry("results", "Results", Icons.Filled.Grading),
+            BottomEntry("__more", "More", Icons.Filled.MoreHoriz),
         )
         role == "teacher" -> listOf(
             BottomEntry("home", "Overview", Icons.Filled.Home),
@@ -286,15 +311,52 @@ fun SchoolShell(
         onRouteConsumed()
     }
 
+    if (showSignOutConfirm) {
+        AlertDialog(
+            onDismissRequest = { showSignOutConfirm = false },
+            title = { Text("Sign out of Vidyalayaa?") },
+            text = { Text("You can sign back in anytime directly inside the app.") },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showSignOutConfirm = false
+                        vm.signOut()
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.brand.dangerInk,
+                        contentColor = Color.White,
+                    ),
+                ) {
+                    Text("Sign Out")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSignOutConfirm = false }) { Text("Cancel") }
+            },
+        )
+    }
+
+    if (showSupportDialog) {
+        SupportContactDialog(
+            onDismiss = { showSupportDialog = false },
+            onOpenSupportRequests = if (isAdminOrPrincipal) {
+                {
+                    showSupportDialog = false
+                    nav.navigate("support")
+                }
+            } else null,
+        )
+    }
+
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet(
-                drawerContainerColor = MaterialTheme.colorScheme.surface,
+                drawerContainerColor = MaterialTheme.brand.surface,
                 modifier = Modifier.fillMaxWidth(0.86f),
             ) {
                 DrawerHeader(me = me, onSwitch = { id -> vm.selectSchool(id); scope.launch { drawerState.close() } })
-                Divider(Modifier.padding(vertical = 8.dp))
+                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.brand.line)
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 20.dp)) {
                     menu.forEach { entry ->
                         NavigationDrawerItem(
@@ -305,18 +367,37 @@ fun SchoolShell(
                                 scope.launch { drawerState.close() }
                                 nav.navigate(entry.route) {
                                     launchSingleTop = true
-                                    popUpTo("home") { saveState = false }
+                                    popUpTo(nav.graph.startDestinationId) { saveState = false }
                                 }
                             },
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
                             shape = RoundedCornerShape(12.dp),
                             colors = NavigationDrawerItemDefaults.colors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedContainerColor = MaterialTheme.brand.accentSoft,
+                                selectedTextColor = MaterialTheme.brand.accentInk,
                             ),
                         )
                     }
-                    Divider(Modifier.padding(vertical = 8.dp))
+                    if (isAdminOrPrincipal) {
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.brand.line)
+                        NavigationDrawerItem(
+                            label = { Text("School information") },
+                            icon = { Icon(Icons.Filled.School, contentDescription = null) },
+                            selected = currentRoute == "school-info",
+                            onClick = { scope.launch { drawerState.close() }; nav.navigate("school-info") },
+                            modifier = Modifier.padding(horizontal = 10.dp),
+                            shape = RoundedCornerShape(12.dp),
+                        )
+                        NavigationDrawerItem(
+                            label = { Text("School exports") },
+                            icon = { Icon(Icons.Filled.Download, contentDescription = null) },
+                            selected = currentRoute == "exports",
+                            onClick = { scope.launch { drawerState.close() }; nav.navigate("exports") },
+                            modifier = Modifier.padding(horizontal = 10.dp),
+                            shape = RoundedCornerShape(12.dp),
+                        )
+                    }
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.brand.line)
                     NavigationDrawerItem(
                         label = { Text("Profile & account") },
                         icon = { Icon(Icons.Filled.Person, contentDescription = null) },
@@ -325,21 +406,88 @@ fun SchoolShell(
                         modifier = Modifier.padding(horizontal = 10.dp),
                         shape = RoundedCornerShape(12.dp),
                     )
-                    if (!parent && !student) {
-                        NavigationDrawerItem(
-                            label = { Text("Settings") },
-                            icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                            selected = currentRoute == "settings",
-                            onClick = { scope.launch { drawerState.close() }; nav.navigate("settings") },
-                            modifier = Modifier.padding(horizontal = 10.dp),
-                            shape = RoundedCornerShape(12.dp),
-                        )
+                    NavigationDrawerItem(
+                        label = { Text("Account settings") },
+                        icon = { Icon(Icons.Filled.Key, contentDescription = null) },
+                        selected = currentRoute == "account",
+                        onClick = { scope.launch { drawerState.close() }; nav.navigate("account") },
+                        modifier = Modifier.padding(horizontal = 10.dp),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                    NavigationDrawerItem(
+                        label = { Text("Security & sessions") },
+                        icon = { Icon(Icons.Filled.VerifiedUser, contentDescription = null) },
+                        selected = currentRoute == "security",
+                        onClick = { scope.launch { drawerState.close() }; nav.navigate("security") },
+                        modifier = Modifier.padding(horizontal = 10.dp),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                    NavigationDrawerItem(
+                        label = { Text("Settings") },
+                        icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
+                        selected = currentRoute == "settings",
+                        onClick = { scope.launch { drawerState.close() }; nav.navigate("settings") },
+                        modifier = Modifier.padding(horizontal = 10.dp),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                    NavigationDrawerItem(
+                        label = { Text("Explore Vidyalayaa") },
+                        icon = { Icon(Icons.Filled.Explore, contentDescription = null) },
+                        selected = false,
+                        onClick = {
+                            scope.launch { drawerState.close() }
+                            onOpenExplore()
+                        },
+                        modifier = Modifier.padding(horizontal = 10.dp),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+
+                    // Website-parity sidebar support card ("A little help goes a long way.")
+                    Surface(
+                        color = MaterialTheme.brand.surfaceMuted,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = "A little help goes a long way.",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.brand.ink,
+                            )
+                            Text(
+                                text = SUPPORT_EMAIL,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.brand.muted,
+                            )
+                            OutlinedButton(
+                                onClick = {
+                                    scope.launch { drawerState.close() }
+                                    showSupportDialog = true
+                                },
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 4.dp),
+                            ) {
+                                Text("Let's talk ->")
+                            }
+                        }
                     }
+
                     NavigationDrawerItem(
                         label = { Text("Sign out") },
                         icon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null) },
                         selected = false,
-                        onClick = { scope.launch { drawerState.close() }; vm.signOut() },
+                        onClick = {
+                            scope.launch { drawerState.close() }
+                            showSignOutConfirm = true
+                        },
                         modifier = Modifier.padding(horizontal = 10.dp),
                         shape = RoundedCornerShape(12.dp),
                     )
@@ -348,11 +496,13 @@ fun SchoolShell(
         },
     ) {
         Scaffold(
-            containerColor = MaterialTheme.colorScheme.background,
+            containerColor = MaterialTheme.brand.canvas,
             topBar = {
                 TopBar(
                     me = me,
                     offline = offline,
+                    themeMode = themeMode,
+                    onThemeChange = { vm.setThemeMode(it) },
                     onMenu = { scope.launch { drawerState.open() } },
                     onNotifications = { nav.navigate("notifications") },
                     onProfile = { nav.navigate("profile") },
@@ -384,7 +534,12 @@ fun SchoolShell(
                 }
             },
         ) { padding ->
-            Box(Modifier.fillMaxSize().padding(padding)) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .consumeWindowInsets(padding),
+            ) {
                 AppNavHost(container, vm, me, nav)
             }
         }
@@ -466,12 +621,14 @@ private fun DrawerHeader(me: Me, onSwitch: (String) -> Unit) {
 private fun TopBar(
     me: Me,
     offline: Boolean,
+    themeMode: String,
+    onThemeChange: (String) -> Unit,
     onMenu: () -> Unit,
     onNotifications: () -> Unit,
     onProfile: () -> Unit,
 ) {
-    Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
-        Column {
+    Surface(color = MaterialTheme.brand.surface, tonalElevation = 0.dp) {
+        Column(modifier = Modifier.statusBarsPadding()) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -482,6 +639,7 @@ private fun TopBar(
                         me.school?.schoolName ?: "Vidyalayaa",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.brand.ink,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -489,30 +647,41 @@ private fun TopBar(
                         (me.role ?: me.platformRole).orEmpty().roleLabel() +
                             if (offline) " · Offline" else "",
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (offline) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (offline) MaterialTheme.brand.dangerInk else MaterialTheme.brand.muted,
                     )
                 }
+                ThemeToggleButton(
+                    themeMode = themeMode,
+                    onChangeTheme = onThemeChange,
+                    tint = MaterialTheme.brand.muted,
+                )
                 IconButton(onClick = onNotifications) {
                     Icon(Icons.Filled.Notifications, contentDescription = "Notifications")
                 }
                 IconButton(onClick = onProfile) {
                     Box(
-                        Modifier.size(34.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                        Modifier.size(34.dp).background(MaterialTheme.brand.accent, CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(me.fullName.initials(), style = MaterialTheme.typography.labelLarge)
+                        Text(
+                            me.fullName.initials(),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.brand.onAccent,
+                        )
                     }
                 }
             }
+            HorizontalDivider(color = MaterialTheme.brand.line)
             if (offline) {
                 Box(
-                    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.errorContainer)
+                    Modifier.fillMaxWidth().background(MaterialTheme.brand.dangerSoft)
                         .padding(vertical = 4.dp),
                 ) {
                     Text(
                         "You're offline — showing saved data",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        color = MaterialTheme.brand.dangerInk,
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     )
@@ -530,12 +699,7 @@ private fun AppNavHost(
     nav: NavHostController,
 ) {
     val parent = me.role == "parent"
-    val student = me.role == "student"
-    val start = when {
-        parent -> "parent"
-        student -> "student"
-        else -> "home"
-    }
+    val start = if (parent) "parent" else "home"
     NavHost(navController = nav, startDestination = start) {
         composable("home") { HomeScreen(container, me, nav) }
         composable("parent") { ParentHomeScreen(container, me, nav) }
@@ -607,8 +771,10 @@ private fun AppNavHost(
         composable("audit") { AuditScreen(container, me, nav) }
         composable("support") { SupportScreen(container, me, nav) }
         composable("profile") { ProfileScreen(container, vm, me, nav) }
+        composable("account") { AccountSettingsScreen(container, vm, me, nav) }
         composable("settings") { SettingsScreen(container, vm, me, nav) }
         composable("security") { SecurityScreen(container, me, nav) }
+        composable("exports") { SchoolExportsScreen(container, me, nav) }
         composable("school-info") { SchoolInfoScreen(container, me, nav) }
         composable(
             "parent-section/{childId}/{section}",
@@ -703,7 +869,7 @@ private fun PlatformShell(
                 TrendTopBar("Vidyalayaa platform", "Super Admin", offline, { scope.launch { drawerState.open() } })
             },
         ) { padding ->
-            Box(Modifier.padding(padding)) {
+            Box(Modifier.padding(padding).consumeWindowInsets(padding)) {
                 NavHost(navController = nav, startDestination = "platform/health") {
                     composable(
                         "platform/{section}",
@@ -724,8 +890,8 @@ private fun TrendTopBar(
     offline: Boolean,
     onMenu: () -> Unit,
 ) {
-    Surface(color = MaterialTheme.colorScheme.surface) {
-        Column {
+    Surface(color = MaterialTheme.brand.surface) {
+        Column(modifier = Modifier.statusBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onMenu) { Icon(Icons.Filled.Menu, contentDescription = "Menu") }
                 Column(Modifier.weight(1f)) {

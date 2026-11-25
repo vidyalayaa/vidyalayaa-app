@@ -1,8 +1,10 @@
 package com.vidyalayaa.app.ui.explore
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,646 +16,653 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.CreditCard
-import androidx.compose.material.icons.filled.FamilyRestroom
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Nfc
-import androidx.compose.material.icons.filled.QuestionAnswer
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.TrendingUp
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Assignment
+import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.QrCode2
+import androidx.compose.material.icons.rounded.ReceiptLong
+import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Sensors
+import androidx.compose.material.icons.rounded.SupportAgent
+import androidx.compose.material.icons.rounded.TrendingUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRowDefaults
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.vidyalayaa.app.ui.auth.BrandMark
+import com.vidyalayaa.app.ui.components.BrandMark
+import com.vidyalayaa.app.ui.components.SUPPORT_EMAIL
+import com.vidyalayaa.app.ui.components.StatusBadge
+import com.vidyalayaa.app.ui.components.SupportContactDialog
 import com.vidyalayaa.app.ui.components.SurfaceCard
-import com.vidyalayaa.app.ui.theme.Ink
-import com.vidyalayaa.app.ui.theme.Lime
+import com.vidyalayaa.app.ui.components.ThemeToggleButton
+import com.vidyalayaa.app.ui.theme.brand
 
-data class RoleItem(
-    val name: String,
-    val icon: ImageVector,
+private data class ExploreRoleTab(
+    val id: String,
     val label: String,
-    val description: String,
-    val focus: String,
-    val tools: List<String>,
-    val steps: List<String>,
+    val headline: String,
+    val summary: String,
+    val highlights: List<String>,
+    val icon: ImageVector,
 )
 
-private val roles = listOf(
-    RoleItem(
-        name = "School Admin",
-        icon = Icons.Default.School,
-        label = "A little less admin. A lot more clarity.",
-        description = "Bring students, staff, academics, and school operations into one organized workspace.",
-        focus = "Your school, connected",
-        tools = listOf(
-            "Student & family records",
-            "Classes & teacher assignments",
-            "Fees & school communication",
+private data class ExplorePillar(
+    val title: String,
+    val description: String,
+    val tag: String,
+    val icon: ImageVector,
+)
+
+private val RoleTabs = listOf(
+    ExploreRoleTab(
+        id = "admin",
+        label = "Principals & Admins",
+        headline = "Run campus operations from one morning brief.",
+        summary = "See live attendance across every class, gate device readiness, term fee collections, pending corrections, and support grants in real time.",
+        highlights = listOf(
+            "Instant campus roll-call exceptions and gate reader sync",
+            "Term fee expected, collected, and overdue breakdown",
+            "Role-scoped staff invitations, approvals, and audit trails",
         ),
-        steps = listOf(
-            "Organize classes & sections",
-            "Connect students with families",
-            "Keep the school day moving",
-        ),
+        icon = Icons.Rounded.School,
     ),
-    RoleItem(
-        name = "Principal",
-        icon = Icons.Default.School,
-        label = "See the school beyond the paperwork.",
-        description = "Follow attendance, academic records, and school updates with a clear view of the day.",
-        focus = "The bigger picture",
-        tools = listOf(
-            "School overview & attendance",
-            "Academic records & insights",
-            "Cross-class AI analysis",
-            "School announcements",
+    ExploreRoleTab(
+        id = "teacher",
+        label = "Teachers",
+        headline = "Mark class roll call in under thirty seconds.",
+        summary = "Open your assigned classes directly, take daily roll call, publish homework, and enter term exam marks without spreadsheet juggling.",
+        highlights = listOf(
+            "Dedicated Teacher Cockpit with assigned sections",
+            "One-tap present, late, and absent class roll call",
+            "Subject homework & examination mark sheets in one place",
         ),
-        steps = listOf(
-            "Review school attendance live",
-            "Follow academic progress with AI",
-            "Stay close to school updates",
-        ),
+        icon = Icons.Rounded.Assignment,
     ),
-    RoleItem(
-        name = "Teacher",
-        icon = Icons.Default.Book,
-        label = "More room for what you do best.",
-        description = "Find your assigned classes, share homework, and follow student progress in one place.",
-        focus = "Your teaching day",
-        tools = listOf(
-            "Assigned classes & students",
-            "Homework diary & study files",
-            "Timetable & NFC card attendance",
-            "AI performance analysis",
+    ExploreRoleTab(
+        id = "finance",
+        label = "Finance",
+        headline = "Track every rupee, due date, and receipt cleanly.",
+        summary = "Review class-wise fee ledgers, record payments immediately, spot overdue balances, and generate export-ready statements.",
+        highlights = listOf(
+            "Real-time collection summaries and overdue follow-ups",
+            "Receipt history linked straight to student profiles",
+            "Audit-safe school financial exports with reason logs",
         ),
-        steps = listOf(
-            "Check your weekly timetable",
-            "Share daily class homework",
-            "Record subject test marks",
-        ),
+        icon = Icons.Rounded.ReceiptLong,
     ),
-    RoleItem(
-        name = "Parent",
-        icon = Icons.Default.FamilyRestroom,
-        label = "Stay close to their school day.",
-        description = "Follow your linked children’s learning, attendance, and important school information.",
-        focus = "A stronger school–home connection",
-        tools = listOf(
-            "Live child attendance & scans",
-            "Homework & published marks",
-            "Fee payments & receipts",
-            "AI guidance on your child's progress",
+    ExploreRoleTab(
+        id = "family",
+        label = "Parents & Students",
+        headline = "Every child's school day in calm clarity.",
+        summary = "Switch effortlessly between children to view the Digital Student Pass, 30-day attendance trend, homework, results, timetable, and fee receipts.",
+        highlights = listOf(
+            "Digital Student Pass with school code and class details",
+            "Daily attendance alerts, 30-day calendar, and notices",
+            "Direct access to homework tasks, marks, and receipts",
         ),
-        steps = listOf(
-            "Follow your child’s daily attendance",
-            "Keep up with homework & tests",
-            "Track school fee schedules",
-        ),
+        icon = Icons.Rounded.Groups,
     ),
-    RoleItem(
-        name = "Student",
-        icon = Icons.Default.School,
-        label = "Your school day, all together.",
-        description = "Know what is next, keep up with your class, and see your own learning records.",
-        focus = "Ready for the school day",
-        tools = listOf(
-            "Weekly class timetable",
-            "Homework diary & resources",
-            "Published exam results",
-            "AI 7-day study plans & Q&A",
-        ),
-        steps = listOf(
-            "See what class is next",
-            "Check your assigned homework",
-            "Follow your weekly AI study plan",
-        ),
+)
+
+private val CorePillars = listOf(
+    ExplorePillar(
+        title = "Attendance & Gate Sync",
+        description = "Class roll call, RFID/biometric reader health, late/absent flags, and exception review.",
+        tag = "Live Roll Call",
+        icon = Icons.Rounded.Sensors,
+    ),
+    ExplorePillar(
+        title = "Fee Ledgers & Receipts",
+        description = "Fee structures, term collections, overdue alerts, and family receipt views.",
+        tag = "Finance",
+        icon = Icons.Rounded.ReceiptLong,
+    ),
+    ExplorePillar(
+        title = "Academics, Exams & Marks",
+        description = "Structured exam cycles, marks entry, subject averages, and published report cards.",
+        tag = "Academics",
+        icon = Icons.Rounded.AutoStories,
+    ),
+    ExplorePillar(
+        title = "Homework & Timetable",
+        description = "Daily classwork tasks, attachments, due-date reminders, and weekly schedules.",
+        tag = "Daily Flow",
+        icon = Icons.Rounded.Assignment,
+    ),
+    ExplorePillar(
+        title = "Digital Student Pass",
+        description = "Unified parent & student workspace with child switcher and live status cards.",
+        tag = "Families",
+        icon = Icons.Rounded.QrCode2,
+    ),
+    ExplorePillar(
+        title = "Security & Exports",
+        description = "Authenticator MFA, active session controls, login activity alerts, and signed exports.",
+        tag = "Trust",
+        icon = Icons.Rounded.Security,
     ),
 )
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ExploreScreen(
-    onSignIn: () -> Unit,
+    signedIn: Boolean,
+    themeMode: String,
+    onThemeChange: (String) -> Unit,
+    onSignInOrWorkspace: () -> Unit,
 ) {
-    val scroll = rememberScrollState()
+    val brand = MaterialTheme.brand
     var selectedRoleIndex by remember { mutableIntStateOf(0) }
-    val currentRole = roles[selectedRoleIndex]
+    var showSupportDialog by remember { mutableStateOf(false) }
+
+    if (showSupportDialog) {
+        SupportContactDialog(onDismiss = { showSupportDialog = false })
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(scroll)
-            .background(MaterialTheme.colorScheme.background),
+            .background(brand.canvas)
+            .statusBarsPadding()
+            .navigationBarsPadding(),
     ) {
-        // 1. Announcement Banner
+        // Top navigation bar matching Explore.tsx
         Surface(
-            color = MaterialTheme.colorScheme.surfaceVariant,
+            color = brand.canvas.copy(alpha = 0.96f),
+            tonalElevation = 0.dp,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 9.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(7.dp)
-                        .background(Lime, CircleShape),
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = "A connected school. A calmer day.",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(Modifier.width(8.dp))
+            Column {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(Lime.copy(alpha = 0.15f))
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.AutoAwesome,
-                        contentDescription = null,
-                        tint = Lime,
-                        modifier = Modifier.size(11.dp),
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        text = "New: AI study plans",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = Lime,
-                    )
-                }
-            }
-        }
-
-        // 2. Navigation Header
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BrandMark(size = 36.dp, textSize = 22.sp)
-
-            Button(
-                onClick = onSignIn,
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Lime,
-                    contentColor = Ink,
-                ),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            ) {
-                Text(
-                    text = "Sign in",
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                )
-                Spacer(Modifier.width(4.dp))
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                    contentDescription = null,
-                    modifier = Modifier.size(14.dp),
-                )
-            }
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        // 3. Hero Section
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-        ) {
-            Surface(
-                color = Lime.copy(alpha = 0.15f),
-                shape = RoundedCornerShape(8.dp),
-                modifier = Modifier.padding(bottom = 14.dp),
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.AutoAwesome,
-                        contentDescription = null,
-                        tint = Lime,
-                        modifier = Modifier.size(14.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = "THE AI-POWERED SCHOOL PLATFORM",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp,
-                        ),
-                        color = Lime,
-                    )
-                }
-            }
-
-            Text(
-                text = "School life.\nConnected.\nSmarter with AI.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    lineHeight = 42.sp,
-                ),
-            )
-
-            Spacer(Modifier.height(14.dp))
-
-            Text(
-                text = "One home for your school’s people, learning, and everyday details, with built-in AI that turns published results into clear analysis and a weekly study plan.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                lineHeight = 24.sp,
-            )
-
-            Spacer(Modifier.height(24.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Button(
-                    onClick = onSignIn,
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Ink),
-                    modifier = Modifier.weight(1f).height(48.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.AutoAwesome,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text("Get Started", fontWeight = FontWeight.Bold)
-                }
-
-                OutlinedButton(
-                    onClick = onSignIn,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(1f).height(48.dp),
-                ) {
-                    Text("Sign In")
-                }
-            }
-        }
-
-        Spacer(Modifier.height(40.dp))
-
-        // 4. "For Your People" (Interactive Role Explorer)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-        ) {
-            Text(
-                text = "FOR YOUR PEOPLE",
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.sp,
-                    color = MaterialTheme.colorScheme.primary,
-                ),
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = "A thoughtful home for everyone.",
-                style = MaterialTheme.typography.headlineMedium,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = "Explore the five tailored portals that keep everyone synchronized.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Spacer(Modifier.height(16.dp))
-
-            // Role selection tabs
-            ScrollableTabRow(
-                selectedTabIndex = selectedRoleIndex,
-                edgePadding = 0.dp,
-                containerColor = Color.Transparent,
-                indicator = { tabPositions ->
-                    TabRowDefaults.SecondaryIndicator(
-                        Modifier.tabIndicatorOffset(tabPositions[selectedRoleIndex]),
-                        color = Lime,
-                        height = 3.dp,
-                    )
-                },
-                divider = {},
-            ) {
-                roles.forEachIndexed { index, r ->
-                    Tab(
-                        selected = selectedRoleIndex == index,
-                        onClick = { selectedRoleIndex = index },
-                        text = {
-                            Text(
-                                text = r.name,
-                                fontWeight = if (selectedRoleIndex == index) FontWeight.Bold else FontWeight.Normal,
-                                color = if (selectedRoleIndex == index) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant,
+                    BrandMark(size = 34.dp, textSize = 20.sp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        ThemeToggleButton(
+                            themeMode = themeMode,
+                            onChangeTheme = onThemeChange,
+                        )
+                        IconButton(
+                            onClick = { showSupportDialog = true },
+                            modifier = Modifier.size(38.dp),
+                        ) {
+                            Icon(
+                                Icons.Rounded.SupportAgent,
+                                contentDescription = "Contact support",
+                                tint = brand.muted,
+                                modifier = Modifier.size(20.dp),
                             )
-                        },
+                        }
+                        Button(
+                            onClick = onSignInOrWorkspace,
+                            shape = RoundedCornerShape(999.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = brand.accent,
+                                contentColor = brand.onAccent,
+                            ),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                        ) {
+                            Text(
+                                text = if (signedIn) "Workspace" else "Sign in",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    }
+                }
+                HorizontalDivider(color = brand.line, thickness = 1.dp)
+            }
+        }
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            // Hero Lime Card (matching .login-story / .explore-hero feel)
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(brand.accent, brand.accentActive),
+                            ),
+                        )
+                        .padding(22.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    Surface(
+                        color = brand.onAccent.copy(alpha = 0.1f),
+                        shape = RoundedCornerShape(999.dp),
+                    ) {
+                        Text(
+                            text = "THE SCHOOL OPERATING SYSTEM",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.9.sp,
+                            color = brand.onAccent,
+                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                        )
+                    }
+
+                    Text(
+                        text = "One calm workspace for attendance, fees, academics, and families.",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = brand.onAccent,
                     )
+
+                    Text(
+                        text = "Vidyalayaa connects classroom roll call, gate readers, fee ledgers, marks, homework, and parent passes inside a single role-aware portal.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = brand.onAccent.copy(alpha = 0.82f),
+                    )
+
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Button(
+                            onClick = onSignInOrWorkspace,
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = brand.onAccent,
+                                contentColor = Color.White,
+                            ),
+                            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
+                        ) {
+                            Text(
+                                text = if (signedIn) "Back to Workspace" else "Sign in to your school",
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Icon(
+                                Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+
+                        OutlinedButton(
+                            onClick = { showSupportDialog = true },
+                            shape = RoundedCornerShape(14.dp),
+                            border = BorderStroke(1.dp, brand.onAccent.copy(alpha = 0.35f)),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = brand.onAccent),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                        ) {
+                            Text("Contact team", fontWeight = FontWeight.Medium)
+                        }
+                    }
+
+                    // Live product metrics preview strip
+                    Surface(
+                        color = brand.onAccent,
+                        shape = RoundedCornerShape(18.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            HeroMetricItem("94.8%", "Present today", brand.accent)
+                            HeroMetricItem("8 / 8", "Gate readers", Color(0xFF9DF09F))
+                            HeroMetricItem("Term 2", "Ledger synced", Color.White)
+                        }
+                    }
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
+            // Role-based interactive selector
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = "BUILT FOR EVERY ROLE",
+                        style = MaterialTheme.typography.labelSmall,
+                        letterSpacing = 0.9.sp,
+                        color = brand.muted,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = "Every member sees only what helps them move faster.",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = brand.ink,
+                        fontWeight = FontWeight.Bold,
+                    )
 
-            // Active Role Card
-            SurfaceCard {
-                Column {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        RoleTabs.forEachIndexed { index, role ->
+                            val selected = index == selectedRoleIndex
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(if (selected) brand.ink else brand.surface)
+                                    .border(
+                                        1.dp,
+                                        if (selected) brand.ink else brand.line,
+                                        RoundedCornerShape(999.dp),
+                                    )
+                                    .clickable { selectedRoleIndex = index }
+                                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                            ) {
+                                Text(
+                                    text = role.label,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = if (selected) brand.canvas else brand.ink,
+                                    fontWeight = FontWeight.Medium,
+                                )
+                            }
+                        }
+                    }
+
+                    val currentRole = RoleTabs[selectedRoleIndex]
+                    SurfaceCard(
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(brand.accentSoft),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        currentRole.icon,
+                                        contentDescription = null,
+                                        tint = brand.accentInk,
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                }
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = currentRole.label.uppercase(),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        letterSpacing = 0.8.sp,
+                                        color = brand.muted,
+                                    )
+                                    Text(
+                                        text = currentRole.headline,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = brand.ink,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                }
+                            }
+                            Text(
+                                text = currentRole.summary,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = brand.muted,
+                            )
+                            HorizontalDivider(color = brand.line)
+                            currentRole.highlights.forEach { bullet ->
+                                Row(
+                                    verticalAlignment = Alignment.Top,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Icon(
+                                        Icons.Rounded.CheckCircle,
+                                        contentDescription = null,
+                                        tint = brand.accentInk,
+                                        modifier = Modifier
+                                            .padding(top = 2.dp)
+                                            .size(16.dp),
+                                    )
+                                    Text(
+                                        text = bullet,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = brand.ink,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Core modules grid
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Surface(
-                            color = Lime.copy(alpha = 0.18f),
-                            shape = RoundedCornerShape(8.dp),
-                        ) {
+                        Column {
                             Text(
-                                text = currentRole.focus.uppercase(),
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = Lime,
+                                text = "CORE MODULES",
+                                style = MaterialTheme.typography.labelSmall,
+                                letterSpacing = 0.9.sp,
+                                color = brand.muted,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                text = "Designed around daily school rhythms",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = brand.ink,
+                                fontWeight = FontWeight.Bold,
                             )
                         }
+                        Icon(
+                            Icons.Rounded.TrendingUp,
+                            contentDescription = null,
+                            tint = brand.accentInk,
+                        )
                     }
 
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = currentRole.label,
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = currentRole.description,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        lineHeight = 22.sp,
-                    )
-
-                    Spacer(Modifier.height(16.dp))
-                    Text(
-                        text = "Built-in capabilities:",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    )
-                    Spacer(Modifier.height(8.dp))
-
-                    currentRole.tools.forEach { tool ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(vertical = 3.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = null,
-                                tint = Lime,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                text = tool,
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                        }
-                    }
-
-                    Spacer(Modifier.height(16.dp))
-                    Text(
-                        text = "Daily workflow steps:",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    )
-                    Spacer(Modifier.height(8.dp))
-
-                    currentRole.steps.forEachIndexed { i, step ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(vertical = 2.dp),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(20.dp)
-                                    .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape),
-                                contentAlignment = Alignment.Center,
+                    CorePillars.forEach { pillar ->
+                        SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                verticalAlignment = Alignment.Top,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
-                                Text(
-                                    text = "${i + 1}",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    fontSize = 11.sp,
-                                )
+                                Box(
+                                    modifier = Modifier
+                                        .size(42.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(brand.surfaceMuted)
+                                        .border(1.dp, brand.line, RoundedCornerShape(12.dp)),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        pillar.icon,
+                                        contentDescription = null,
+                                        tint = brand.ink,
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                }
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text(
+                                            text = pillar.title,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = brand.ink,
+                                            fontWeight = FontWeight.SemiBold,
+                                        )
+                                        StatusBadge(pillar.tag)
+                                    }
+                                    Text(
+                                        text = pillar.description,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = brand.muted,
+                                    )
+                                }
                             }
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                text = step,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
                         }
                     }
                 }
             }
-        }
 
-        Spacer(Modifier.height(36.dp))
-
-        // 5. AI Features Section
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-        ) {
-            Surface(
-                color = Lime.copy(alpha = 0.15f),
-                shape = RoundedCornerShape(8.dp),
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+            // Bottom Invite & Support CTA card (dark inverse surface)
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(brand.inverse)
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = Lime, modifier = Modifier.size(13.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        "ACADEMIC AI ASSISTANCE",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = Lime,
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(8.dp))
-            Text("Results, explained by AI.", style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(6.dp))
-            Text(
-                "Personalized 7-day study plans, strengths, priorities, and natural Q&A generated purely from official published marks.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Spacer(Modifier.height(16.dp))
-
-            val aiHighlights = listOf(
-                Pair("Performance Analysis", "Subject-by-subject strengths, improvements, and historical trends."),
-                Pair("Targeted Recommendations", "Clear academic focus areas without changing official ranks or grades."),
-                Pair("7-Day Study Plans", "Daily bite-sized study blocks scheduled automatically for students."),
-                Pair("AI Academic Assistant", "Ask questions: 'Which subject needs attention?' or 'Am I improving?'"),
-            )
-
-            aiHighlights.forEach { (title, desc) ->
-                SurfaceCard(modifier = Modifier.padding(vertical = 4.dp)) {
-                    Row(verticalAlignment = Alignment.Top) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         Box(
                             modifier = Modifier
-                                .size(34.dp)
-                                .background(Lime.copy(alpha = 0.2f), RoundedCornerShape(8.dp)),
-                            contentAlignment = Alignment.Center,
+                                .size(8.dp)
+                                .clip(CircleShape)
+                                .background(brand.accent),
+                        )
+                        Text(
+                            text = "ONBOARDING & SUPPORT",
+                            style = MaterialTheme.typography.labelSmall,
+                            letterSpacing = 0.8.sp,
+                            color = brand.accent,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    Text(
+                        text = "Ready to open your school workspace?",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = brand.inverseInk,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = "Sign in directly inside the app with email, verification code, or Google — or write to $SUPPORT_EMAIL to onboard a new campus.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = brand.inverseInk.copy(alpha = 0.78f),
+                    )
+                    Row(
+                        modifier = Modifier.padding(top = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Button(
+                            onClick = onSignInOrWorkspace,
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = brand.accent,
+                                contentColor = brand.onAccent,
+                            ),
                         ) {
-                            Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = Lime, modifier = Modifier.size(18.dp))
+                            Text(
+                                text = if (signedIn) "Open Workspace" else "Sign In Now",
+                                fontWeight = FontWeight.SemiBold,
+                            )
                         }
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text(title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
-                            Spacer(Modifier.height(2.dp))
-                            Text(desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        OutlinedButton(
+                            onClick = { showSupportDialog = true },
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, brand.inverseInk.copy(alpha = 0.25f)),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = brand.inverseInk),
+                        ) {
+                            Text("Support", fontWeight = FontWeight.Medium)
                         }
                     }
                 }
             }
-        }
 
-        Spacer(Modifier.height(36.dp))
-
-        // 6. Platform Pillars (NFC Attendance, Academics, Operations)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-        ) {
-            Text("THE PLATFORM", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.sp))
-            Spacer(Modifier.height(4.dp))
-            Text("Every detail of school operations.", style = MaterialTheme.typography.headlineMedium)
-
-            Spacer(Modifier.height(16.dp))
-
-            SurfaceCard {
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Nfc, contentDescription = null, tint = Lime, modifier = Modifier.size(24.dp))
-                        Spacer(Modifier.width(10.dp))
-                        Text("RFID & NFC Smart Card Scanner", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        "Tap physical smart ID cards against this Android device to mark attendance instantly with haptic vibration feedback.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(10.dp))
-
-            SurfaceCard {
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.CreditCard, contentDescription = null, tint = Lime, modifier = Modifier.size(24.dp))
-                        Spacer(Modifier.width(10.dp))
-                        Text("Fees, Receipts & Operations", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        "Track collections, print formal fee receipts, manage IoT hardware, and maintain an audit log of every action.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-
-        Spacer(Modifier.height(40.dp))
-
-        // 7. Bottom Call to Action
-        Surface(
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(28.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                BrandMark(size = 40.dp, textSize = 24.sp)
-                Spacer(Modifier.height(14.dp))
-                Text(
-                    text = "A connected school. A calmer day.",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = "Sign in to access your school's live attendance, timetable, results, and family records.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(20.dp))
-                Button(
-                    onClick = onSignIn,
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Ink),
-                    modifier = Modifier.fillMaxWidth().height(50.dp),
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Sign in to your workspace", fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "vidyalayaa.",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = brand.muted,
+                    )
+                    Text(
+                        text = SUPPORT_EMAIL,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = brand.muted,
+                        modifier = Modifier.clickable { showSupportDialog = true },
+                    )
                 }
             }
         }
+    }
+}
 
-        Spacer(Modifier.height(24.dp))
+@Composable
+private fun HeroMetricItem(
+    value: String,
+    label: String,
+    valueColor: Color,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+            text = value,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = valueColor,
+        )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = Color.White.copy(alpha = 0.72f),
+        )
     }
 }

@@ -80,9 +80,14 @@ class MainActivity : ComponentActivity() {
         when (data.scheme) {
             "vidyalayaa" -> DeepLinkBus.emit(data)
             "https", "http" -> {
-                // Universal/web links open the matching in-app destination.
-                val path = data.path.orEmpty().removePrefix("/").ifBlank { "open" }
-                DeepLinkBus.emit(Uri.parse("vidyalayaa://open/$path"))
+                val path = data.path.orEmpty()
+                if (path.startsWith("/auth/")) {
+                    // Preserve query & fragment tokens so auth links verify natively inside the app.
+                    DeepLinkBus.emit(data)
+                } else {
+                    val clean = path.removePrefix("/").ifBlank { "open" }
+                    DeepLinkBus.emit(Uri.parse("vidyalayaa://open/$clean"))
+                }
             }
         }
     }

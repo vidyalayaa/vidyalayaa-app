@@ -9,644 +9,744 @@
 9        android:targetSdkVersion="36" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:4:5-67
-11-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:4:22-64
+11-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:5-67
+11-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:22-64
 12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-12-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:5:5-79
-12-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:5:22-76
+12-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:5-79
+12-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:22-76
 13    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-13-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:6:5-77
-13-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:6:22-74
+13-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:5-77
+13-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:22-74
 14    <uses-permission android:name="android.permission.CAMERA" />
-14-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:7:5-65
-14-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:7:22-62
+14-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:5-65
+14-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:22-62
 15
 16    <uses-feature
-16-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:8:5-85
+16-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:5-85
 17        android:name="android.hardware.camera"
-17-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:8:19-57
+17-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:19-57
 18        android:required="false" />
-18-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:8:58-82
+18-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:58-82
 19
 20    <uses-permission android:name="android.permission.NFC" />
-20-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:9:5-62
-20-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:9:22-59
+20-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:5-62
+20-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:22-59
 21
 22    <uses-feature
-22-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:10:5-82
+22-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:5-82
 23        android:name="android.hardware.nfc"
-23-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:10:19-54
+23-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:19-54
 24        android:required="false" />
-24-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:10:55-79
+24-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:55-79
 25
 26    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-26-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:11:5-76
-26-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:11:22-73
+26-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:5-76
+26-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:22-73
 27    <uses-permission
-27-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:12:5-107
+27-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:5-107
 28        android:name="android.permission.READ_EXTERNAL_STORAGE"
-28-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:12:22-77
+28-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:22-77
 29        android:maxSdkVersion="32" />
-29-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:12:78-104
+29-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:78-104
 30    <uses-permission android:name="android.permission.VIBRATE" />
-30-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:13:5-66
-30-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:13:22-63
-31    <uses-permission android:name="android.permission.WAKE_LOCK" />
-31-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:23:5-68
-31-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:23:22-65
-32    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-32-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:25:5-81
-32-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:25:22-78
-33    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /> <!-- Required by older versions of Google Play services to create IID tokens -->
-33-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:26:5-77
-33-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:26:22-74
+30-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:5-66
+30-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:22-63
+31    <uses-permission android:name="android.permission.USE_BIOMETRIC" /> <!-- suppress DeprecatedClassUsageInspection -->
+31-->[androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:24:5-72
+31-->[androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:24:22-69
+32    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+32-->[androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:27:5-74
+32-->[androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:27:22-71
+33    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- Required by older versions of Google Play services to create IID tokens -->
+33-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:24:5-68
+33-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:24:22-65
 34    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
 34-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:26:5-82
 34-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:26:22-79
-35
-36    <permission
-36-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:22:5-24:47
-37        android:name="com.vidyalayaa.app.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-37-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:23:9-81
-38        android:protectionLevel="signature" />
-38-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:24:9-44
-39
-40    <uses-permission android:name="com.vidyalayaa.app.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-40-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:26:5-97
-40-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:26:22-94
+35    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+35-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:25:5-81
+35-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:25:22-78
+36    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+36-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:26:5-77
+36-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:26:22-74
+37
+38    <permission
+38-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:22:5-24:47
+39        android:name="com.vidyalayaa.app.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+39-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:23:9-81
+40        android:protectionLevel="signature" />
+40-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:24:9-44
 41
-42    <application
-42-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:15:5-81:19
-43        android:name="com.vidyalayaa.app.VidyalayaaApp"
-43-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:16:9-38
-44        android:allowBackup="false"
-44-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:17:9-36
-45        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-45-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:28:18-86
-46        android:dataExtractionRules="@xml/data_extraction_rules"
-46-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:18:9-65
-47        android:debuggable="true"
-48        android:enableOnBackInvokedCallback="true"
-48-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:26:9-51
-49        android:extractNativeLibs="false"
-50        android:fullBackupContent="false"
-50-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:19:9-42
-51        android:icon="@mipmap/ic_launcher"
-51-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:20:9-43
-52        android:label="@string/app_name"
-52-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:22:9-41
-53        android:networkSecurityConfig="@xml/network_security_config"
-53-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:23:9-69
-54        android:roundIcon="@mipmap/ic_launcher_round"
-54-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:21:9-54
-55        android:supportsRtl="true"
-55-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:24:9-35
-56        android:testOnly="true"
-57        android:theme="@style/Theme.Vidyalayaa"
-57-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:25:9-48
-58        android:usesCleartextTraffic="false" >
-58-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:27:9-45
-59        <activity
-59-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:29:9-52:20
-60            android:name="com.vidyalayaa.app.MainActivity"
-60-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:30:13-41
-61            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-61-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:33:13-94
-62            android:exported="true"
-62-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:31:13-36
-63            android:launchMode="singleTop"
-63-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:32:13-43
-64            android:theme="@style/Theme.Vidyalayaa.Splash"
-64-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:35:13-59
-65            android:windowSoftInputMode="adjustResize" >
-65-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:34:13-55
-66            <intent-filter>
-66-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:36:13-39:29
-67                <action android:name="android.intent.action.MAIN" />
-67-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:37:17-69
-67-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:37:25-66
-68
-69                <category android:name="android.intent.category.LAUNCHER" />
-69-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:38:17-77
-69-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:38:27-74
-70            </intent-filter>
-71            <intent-filter android:autoVerify="false" >
-71-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:40:13-45:29
-71-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:40:28-54
-72                <action android:name="android.intent.action.VIEW" />
-72-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:41:17-69
-72-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:41:25-66
-73
-74                <category android:name="android.intent.category.DEFAULT" />
-74-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:42:17-76
-74-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:42:27-73
-75                <category android:name="android.intent.category.BROWSABLE" />
-75-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:43:17-78
-75-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:43:27-75
-76
-77                <data
-77-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:44:17-104
-78                    android:host="auth"
-78-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:44:51-70
-79                    android:pathPrefix="/callback"
-79-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:44:71-101
-80                    android:scheme="vidyalayaa" />
-80-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:44:23-50
-81            </intent-filter>
-82            <intent-filter android:autoVerify="false" >
-82-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:46:13-51:29
-82-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:46:28-54
-83                <action android:name="android.intent.action.VIEW" />
-83-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:41:17-69
-83-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:41:25-66
-84
-85                <category android:name="android.intent.category.DEFAULT" />
-85-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:42:17-76
-85-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:42:27-73
-86                <category android:name="android.intent.category.BROWSABLE" />
-86-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:43:17-78
-86-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:43:27-75
-87
-88                <data
-88-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:44:17-104
-89                    android:host="open"
-89-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:44:51-70
-90                    android:scheme="vidyalayaa" />
-90-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:44:23-50
-91            </intent-filter>
-92        </activity>
-93
-94        <service
-94-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:54:9-60:19
-95            android:name="com.vidyalayaa.app.push.VidyalayaaMessagingService"
-95-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:55:13-60
-96            android:exported="false" >
-96-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:56:13-37
-97            <intent-filter>
-97-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:57:13-59:29
-98                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-98-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:58:17-78
-98-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:58:25-75
-99            </intent-filter>
-100        </service>
-101
-102        <meta-data
-102-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:62:9-64:50
-103            android:name="com.google.firebase.messaging.default_notification_channel_id"
-103-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:63:13-89
-104            android:value="vidyalayaa_updates" />
-104-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:64:13-47
-105        <meta-data
-105-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:65:9-67:60
-106            android:name="com.google.firebase.messaging.default_notification_icon"
-106-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:66:13-83
-107            android:resource="@drawable/ic_notification" />
-107-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:67:13-57
-108        <meta-data
-108-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:68:9-70:57
-109            android:name="com.google.firebase.messaging.default_notification_color"
-109-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:69:13-84
-110            android:resource="@color/brand_lime_dark" />
-110-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:70:13-54
-111
-112        <provider
-113            android:name="androidx.core.content.FileProvider"
-113-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:73:13-62
-114            android:authorities="com.vidyalayaa.app.debug.fileprovider"
-114-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:74:13-64
-115            android:exported="false"
-115-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:75:13-37
-116            android:grantUriPermissions="true" >
-116-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:76:13-47
-117            <meta-data
-117-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:77:13-79:54
-118                android:name="android.support.FILE_PROVIDER_PATHS"
-118-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:78:17-67
-119                android:resource="@xml/file_paths" />
-119-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:79:17-51
-120        </provider>
-121
-122        <activity
-122-->[androidx.compose.ui:ui-tooling-android:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\b7789df2fd82722ed40fe17c255b6a7c\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
-123            android:name="androidx.compose.ui.tooling.PreviewActivity"
-123-->[androidx.compose.ui:ui-tooling-android:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\b7789df2fd82722ed40fe17c255b6a7c\transformed\ui-tooling\AndroidManifest.xml:24:13-71
-124            android:exported="true" />
-124-->[androidx.compose.ui:ui-tooling-android:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\b7789df2fd82722ed40fe17c255b6a7c\transformed\ui-tooling\AndroidManifest.xml:25:13-36
-125
-126        <provider
-126-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:29:9-37:20
-127            android:name="androidx.startup.InitializationProvider"
-127-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:30:13-67
-128            android:authorities="com.vidyalayaa.app.debug.androidx-startup"
-128-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:31:13-68
-129            android:exported="false" >
-129-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:32:13-37
+42    <uses-permission android:name="com.vidyalayaa.app.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+42-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:26:5-97
+42-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:26:22-94
+43
+44    <application
+44-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:15:5-87:19
+45        android:name="com.vidyalayaa.app.VidyalayaaApp"
+45-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:16:9-38
+46        android:allowBackup="false"
+46-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:17:9-36
+47        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+47-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:28:18-86
+48        android:dataExtractionRules="@xml/data_extraction_rules"
+48-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:18:9-65
+49        android:debuggable="true"
+50        android:enableOnBackInvokedCallback="true"
+50-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:26:9-51
+51        android:extractNativeLibs="false"
+52        android:fullBackupContent="false"
+52-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:19:9-42
+53        android:icon="@mipmap/ic_launcher"
+53-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:20:9-43
+54        android:label="@string/app_name"
+54-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:22:9-41
+55        android:networkSecurityConfig="@xml/network_security_config"
+55-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:23:9-69
+56        android:roundIcon="@mipmap/ic_launcher_round"
+56-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:21:9-54
+57        android:supportsRtl="true"
+57-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:24:9-35
+58        android:testOnly="true"
+59        android:theme="@style/Theme.Vidyalayaa"
+59-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:25:9-48
+60        android:usesCleartextTraffic="false" >
+60-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:27:9-45
+61        <activity
+61-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:29:9-58:20
+62            android:name="com.vidyalayaa.app.MainActivity"
+62-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:30:13-41
+63            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+63-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:33:13-94
+64            android:exported="true"
+64-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:31:13-36
+65            android:launchMode="singleTop"
+65-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:32:13-43
+66            android:theme="@style/Theme.Vidyalayaa.Splash"
+66-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:35:13-59
+67            android:windowSoftInputMode="adjustResize" >
+67-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:34:13-55
+68            <intent-filter>
+68-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:36:13-39:29
+69                <action android:name="android.intent.action.MAIN" />
+69-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:17-69
+69-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:25-66
+70
+71                <category android:name="android.intent.category.LAUNCHER" />
+71-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:17-77
+71-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:27-74
+72            </intent-filter>
+73            <intent-filter android:autoVerify="false" >
+73-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:13-45:29
+73-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:28-54
+74                <action android:name="android.intent.action.VIEW" />
+74-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
+74-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
+75
+76                <category android:name="android.intent.category.DEFAULT" />
+76-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
+76-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
+77                <category android:name="android.intent.category.BROWSABLE" />
+77-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
+77-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
+78
+79                <data
+79-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
+80                    android:host="auth"
+80-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
+81                    android:pathPrefix="/callback"
+81-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:71-101
+82                    android:scheme="vidyalayaa" />
+82-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
+83            </intent-filter>
+84            <intent-filter android:autoVerify="false" >
+84-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:13-51:29
+84-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:28-54
+85                <action android:name="android.intent.action.VIEW" />
+85-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
+85-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
+86
+87                <category android:name="android.intent.category.DEFAULT" />
+87-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
+87-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
+88                <category android:name="android.intent.category.BROWSABLE" />
+88-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
+88-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
+89
+90                <data
+90-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
+91                    android:host="open"
+91-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
+92                    android:scheme="vidyalayaa" />
+92-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
+93            </intent-filter>
+94            <intent-filter android:autoVerify="false" >
+94-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:13-57:29
+94-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:28-54
+95                <action android:name="android.intent.action.VIEW" />
+95-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
+95-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
+96
+97                <category android:name="android.intent.category.DEFAULT" />
+97-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
+97-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
+98                <category android:name="android.intent.category.BROWSABLE" />
+98-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
+98-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
+99
+100                <data
+100-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
+101                    android:host="vidyalayaa-tech.web.app"
+101-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
+102                    android:pathPrefix="/auth/"
+102-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:71-101
+103                    android:scheme="https" />
+103-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
+104            </intent-filter>
+105        </activity>
+106
+107        <service
+107-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:60:9-66:19
+108            android:name="com.vidyalayaa.app.push.VidyalayaaMessagingService"
+108-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:61:13-60
+109            android:exported="false" >
+109-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:62:13-37
+110            <intent-filter>
+110-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:63:13-65:29
+111                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+111-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
+111-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
+112            </intent-filter>
+113        </service>
+114
+115        <meta-data
+115-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:50
+116            android:name="com.google.firebase.messaging.default_notification_channel_id"
+116-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:69:13-89
+117            android:value="vidyalayaa_updates" />
+117-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-47
+118        <meta-data
+118-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:71:9-73:60
+119            android:name="com.google.firebase.messaging.default_notification_icon"
+119-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:72:13-83
+120            android:resource="@drawable/ic_notification" />
+120-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:73:13-57
+121        <meta-data
+121-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:74:9-76:57
+122            android:name="com.google.firebase.messaging.default_notification_color"
+122-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:75:13-84
+123            android:resource="@color/brand_lime_dark" />
+123-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:76:13-54
+124
+125        <provider
+126            android:name="androidx.core.content.FileProvider"
+126-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:79:13-62
+127            android:authorities="com.vidyalayaa.app.debug.fileprovider"
+127-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:80:13-64
+128            android:exported="false"
+128-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:81:13-37
+129            android:grantUriPermissions="true" >
+129-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:82:13-47
 130            <meta-data
-130-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:34:13-36:52
-131                android:name="androidx.work.WorkManagerInitializer"
-131-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:35:17-68
-132                android:value="androidx.startup" />
-132-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:36:17-49
-133            <meta-data
-133-->[androidx.emoji2:emoji2:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\0bad00e40c2f2298fe57f839512fcbac\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
-134                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-134-->[androidx.emoji2:emoji2:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\0bad00e40c2f2298fe57f839512fcbac\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
-135                android:value="androidx.startup" />
-135-->[androidx.emoji2:emoji2:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\0bad00e40c2f2298fe57f839512fcbac\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
-136            <meta-data
-136-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\f9ac72b5c04f2d647a8802f03dc5ec37\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:29:13-31:52
-137                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-137-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\f9ac72b5c04f2d647a8802f03dc5ec37\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:30:17-78
-138                android:value="androidx.startup" />
-138-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\f9ac72b5c04f2d647a8802f03dc5ec37\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:31:17-49
-139            <meta-data
-139-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-140                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-140-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-141                android:value="androidx.startup" />
-141-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-142        </provider>
-143
-144        <service
-144-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:39:9-45:35
-145            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
-145-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:40:13-88
-146            android:directBootAware="false"
-146-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:41:13-44
-147            android:enabled="@bool/enable_system_alarm_service_default"
-147-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:42:13-72
-148            android:exported="false" />
-148-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:43:13-37
-149        <service
-149-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:46:9-52:35
-150            android:name="androidx.work.impl.background.systemjob.SystemJobService"
-150-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:47:13-84
-151            android:directBootAware="false"
-151-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:48:13-44
-152            android:enabled="@bool/enable_system_job_service_default"
-152-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:49:13-70
-153            android:exported="true"
-153-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:50:13-36
-154            android:permission="android.permission.BIND_JOB_SERVICE" />
-154-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:51:13-69
-155        <service
-155-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:53:9-59:35
-156            android:name="androidx.work.impl.foreground.SystemForegroundService"
-156-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:54:13-81
-157            android:directBootAware="false"
-157-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:55:13-44
-158            android:enabled="@bool/enable_system_foreground_service_default"
-158-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:56:13-77
-159            android:exported="false" />
-159-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:57:13-37
-160
-161        <receiver
-161-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:61:9-66:35
-162            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
-162-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:62:13-88
-163            android:directBootAware="false"
-163-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:63:13-44
-164            android:enabled="true"
-164-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:64:13-35
-165            android:exported="false" />
-165-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:65:13-37
-166        <receiver
-166-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:67:9-77:20
-167            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
-167-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:68:13-106
-168            android:directBootAware="false"
-168-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:69:13-44
-169            android:enabled="false"
-169-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:70:13-36
-170            android:exported="false" >
-170-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:71:13-37
-171            <intent-filter>
-171-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:73:13-76:29
-172                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
-172-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:74:17-87
-172-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:74:25-84
-173                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
-173-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:75:17-90
-173-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:75:25-87
-174            </intent-filter>
-175        </receiver>
-176        <receiver
-176-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:78:9-88:20
-177            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
-177-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:79:13-104
-178            android:directBootAware="false"
-178-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:80:13-44
-179            android:enabled="false"
-179-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:81:13-36
-180            android:exported="false" >
-180-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:82:13-37
-181            <intent-filter>
-181-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:84:13-87:29
-182                <action android:name="android.intent.action.BATTERY_OKAY" />
-182-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:85:17-77
-182-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:85:25-74
-183                <action android:name="android.intent.action.BATTERY_LOW" />
-183-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:86:17-76
-183-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:86:25-73
-184            </intent-filter>
-185        </receiver>
-186        <receiver
-186-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:89:9-99:20
-187            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
-187-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:90:13-104
-188            android:directBootAware="false"
-188-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:91:13-44
-189            android:enabled="false"
-189-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:92:13-36
-190            android:exported="false" >
-190-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:93:13-37
-191            <intent-filter>
-191-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:95:13-98:29
-192                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
-192-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:96:17-83
-192-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:96:25-80
-193                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
-193-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:97:17-82
-193-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:97:25-79
-194            </intent-filter>
-195        </receiver>
-196        <receiver
-196-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:100:9-109:20
-197            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
-197-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:101:13-103
-198            android:directBootAware="false"
-198-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:102:13-44
-199            android:enabled="false"
-199-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:103:13-36
-200            android:exported="false" >
-200-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:104:13-37
-201            <intent-filter>
-201-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:106:13-108:29
-202                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-202-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:107:17-79
-202-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:107:25-76
-203            </intent-filter>
-204        </receiver>
-205        <receiver
-205-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:110:9-121:20
-206            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
-206-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:111:13-88
-207            android:directBootAware="false"
-207-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:112:13-44
-208            android:enabled="false"
-208-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:113:13-36
-209            android:exported="false" >
-209-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:114:13-37
-210            <intent-filter>
-210-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:116:13-120:29
-211                <action android:name="android.intent.action.BOOT_COMPLETED" />
-211-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:117:17-79
-211-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:117:25-76
-212                <action android:name="android.intent.action.TIME_SET" />
-212-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:118:17-73
-212-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:118:25-70
-213                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-213-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:119:17-81
-213-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:119:25-78
-214            </intent-filter>
-215        </receiver>
-216        <receiver
-216-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:122:9-131:20
-217            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
-217-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:123:13-99
-218            android:directBootAware="false"
-218-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:124:13-44
-219            android:enabled="@bool/enable_system_alarm_service_default"
-219-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:125:13-72
-220            android:exported="false" >
-220-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:126:13-37
-221            <intent-filter>
-221-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:128:13-130:29
-222                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
-222-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:129:17-98
-222-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:129:25-95
-223            </intent-filter>
-224        </receiver>
-225        <receiver
-225-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:132:9-142:20
-226            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
-226-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:133:13-78
-227            android:directBootAware="false"
-227-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:134:13-44
-228            android:enabled="true"
-228-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:135:13-35
-229            android:exported="true"
-229-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:136:13-36
-230            android:permission="android.permission.DUMP" >
-230-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:137:13-57
-231            <intent-filter>
-231-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:139:13-141:29
-232                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
-232-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:140:17-88
-232-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:140:25-85
-233            </intent-filter>
-234        </receiver>
-235        <receiver
-235-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:29:9-40:20
-236            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
-236-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:30:13-78
-237            android:exported="true"
-237-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:31:13-36
-238            android:permission="com.google.android.c2dm.permission.SEND" >
-238-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:32:13-73
-239            <intent-filter>
-239-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:33:13-35:29
-240                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-240-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:34:17-81
-240-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:34:25-78
-241            </intent-filter>
-242
-243            <meta-data
-243-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:37:13-39:40
-244                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
-244-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:38:17-92
-245                android:value="true" />
-245-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:39:17-37
-246        </receiver>
-247        <!--
-248             FirebaseMessagingService performs security checks at runtime,
-249             but set to not exported to explicitly avoid allowing another app to call it.
-250        -->
-251        <service
-251-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:46:9-53:19
-252            android:name="com.google.firebase.messaging.FirebaseMessagingService"
-252-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:47:13-82
-253            android:directBootAware="true"
-253-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:48:13-43
-254            android:exported="false" >
-254-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:49:13-37
-255            <intent-filter android:priority="-500" >
-255-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:57:13-59:29
-256                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-256-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:58:17-78
-256-->D:\AI\Application\VidyalayaaAndroid\app\src\main\AndroidManifest.xml:58:25-75
-257            </intent-filter>
-258        </service>
-259        <service
-259-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:54:9-63:19
-260            android:name="com.google.firebase.components.ComponentDiscoveryService"
-260-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:55:13-84
-261            android:directBootAware="true"
-261-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:32:13-43
-262            android:exported="false" >
-262-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:56:13-37
-263            <meta-data
-263-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:57:13-59:85
-264                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
-264-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:58:17-122
-265                android:value="com.google.firebase.components.ComponentRegistrar" />
-265-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:59:17-82
-266            <meta-data
-266-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:60:13-62:85
-267                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
-267-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:61:17-119
-268                android:value="com.google.firebase.components.ComponentRegistrar" />
-268-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:62:17-82
-269            <meta-data
-269-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:15:13-17:85
-270                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
-270-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:16:17-130
-271                android:value="com.google.firebase.components.ComponentRegistrar" />
-271-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:17:17-82
-272            <meta-data
-272-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:18:13-20:85
-273                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
-273-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:19:17-127
-274                android:value="com.google.firebase.components.ComponentRegistrar" />
-274-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:20:17-82
-275            <meta-data
-275-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:35:13-37:85
-276                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
-276-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:36:17-109
-277                android:value="com.google.firebase.components.ComponentRegistrar" />
-277-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:37:17-82
-278            <meta-data
-278-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ad85a61f04201a6ea9946eed0bda690a\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:25:13-27:85
-279                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
-279-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ad85a61f04201a6ea9946eed0bda690a\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:26:17-115
-280                android:value="com.google.firebase.components.ComponentRegistrar" />
-280-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ad85a61f04201a6ea9946eed0bda690a\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:27:17-82
-281        </service>
-282
-283        <activity
-283-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ade0711e3a2495bbea05fa715f8887d0\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
-284            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-284-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ade0711e3a2495bbea05fa715f8887d0\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
-285            android:exported="false"
-285-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ade0711e3a2495bbea05fa715f8887d0\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
-286            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-286-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ade0711e3a2495bbea05fa715f8887d0\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
-287
-288        <provider
-288-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:23:9-28:39
-289            android:name="com.google.firebase.provider.FirebaseInitProvider"
-289-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:24:13-77
-290            android:authorities="com.vidyalayaa.app.debug.firebaseinitprovider"
-290-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:25:13-72
-291            android:directBootAware="true"
-291-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:26:13-43
-292            android:exported="false"
-292-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:27:13-37
-293            android:initOrder="100" />
-293-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:28:13-36
-294
-295        <service
-295-->[androidx.room:room-runtime:2.6.1] C:\Users\anubh\.gradle\caches\8.13\transforms\d3f6c828eaf403eca9eab95b30bb0be1\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-296            android:name="androidx.room.MultiInstanceInvalidationService"
-296-->[androidx.room:room-runtime:2.6.1] C:\Users\anubh\.gradle\caches\8.13\transforms\d3f6c828eaf403eca9eab95b30bb0be1\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-297            android:directBootAware="true"
-297-->[androidx.room:room-runtime:2.6.1] C:\Users\anubh\.gradle\caches\8.13\transforms\d3f6c828eaf403eca9eab95b30bb0be1\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
-298            android:exported="false" />
-298-->[androidx.room:room-runtime:2.6.1] C:\Users\anubh\.gradle\caches\8.13\transforms\d3f6c828eaf403eca9eab95b30bb0be1\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
-299
-300        <meta-data
-300-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\anubh\.gradle\caches\8.13\transforms\a3762a700048dfdec18c2f92b20c654e\transformed\play-services-basement-18.3.0\AndroidManifest.xml:21:9-23:69
-301            android:name="com.google.android.gms.version"
-301-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\anubh\.gradle\caches\8.13\transforms\a3762a700048dfdec18c2f92b20c654e\transformed\play-services-basement-18.3.0\AndroidManifest.xml:22:13-58
-302            android:value="@integer/google_play_services_version" />
-302-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\anubh\.gradle\caches\8.13\transforms\a3762a700048dfdec18c2f92b20c654e\transformed\play-services-basement-18.3.0\AndroidManifest.xml:23:13-66
-303
-304        <activity
-304-->[androidx.compose.ui:ui-test-manifest:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\6e188fa6f7287070567b93058d186132\transformed\ui-test-manifest-1.9.4\AndroidManifest.xml:23:9-26:79
-305            android:name="androidx.activity.ComponentActivity"
-305-->[androidx.compose.ui:ui-test-manifest:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\6e188fa6f7287070567b93058d186132\transformed\ui-test-manifest-1.9.4\AndroidManifest.xml:24:13-63
-306            android:exported="true"
-306-->[androidx.compose.ui:ui-test-manifest:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\6e188fa6f7287070567b93058d186132\transformed\ui-test-manifest-1.9.4\AndroidManifest.xml:25:13-36
-307            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
-307-->[androidx.compose.ui:ui-test-manifest:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\6e188fa6f7287070567b93058d186132\transformed\ui-test-manifest-1.9.4\AndroidManifest.xml:26:13-76
-308
-309        <receiver
-309-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-310            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-310-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-311            android:directBootAware="false"
-311-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-312            android:enabled="true"
-312-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-313            android:exported="true"
-313-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-314            android:permission="android.permission.DUMP" >
-314-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-315            <intent-filter>
-315-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-316                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-316-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-316-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-317            </intent-filter>
-318            <intent-filter>
-318-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-319                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-319-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-319-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-320            </intent-filter>
-321            <intent-filter>
-321-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-322                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-322-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-322-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-323            </intent-filter>
-324            <intent-filter>
-324-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-325                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-325-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-325-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+130-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:83:13-85:54
+131                android:name="android.support.FILE_PROVIDER_PATHS"
+131-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:84:17-67
+132                android:resource="@xml/file_paths" />
+132-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:85:17-51
+133        </provider>
+134
+135        <activity
+135-->[androidx.compose.ui:ui-tooling-android:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\b7789df2fd82722ed40fe17c255b6a7c\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
+136            android:name="androidx.compose.ui.tooling.PreviewActivity"
+136-->[androidx.compose.ui:ui-tooling-android:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\b7789df2fd82722ed40fe17c255b6a7c\transformed\ui-tooling\AndroidManifest.xml:24:13-71
+137            android:exported="true" />
+137-->[androidx.compose.ui:ui-tooling-android:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\b7789df2fd82722ed40fe17c255b6a7c\transformed\ui-tooling\AndroidManifest.xml:25:13-36
+138
+139        <service
+139-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:24:9-32:19
+140            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+140-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:25:13-94
+141            android:enabled="true"
+141-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:26:13-35
+142            android:exported="false" >
+142-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:27:13-37
+143            <meta-data
+143-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:29:13-31:104
+144                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+144-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:30:17-76
+145                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+145-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:31:17-101
+146        </service>
+147
+148        <activity
+148-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:34:9-41:20
+149            android:name="androidx.credentials.playservices.HiddenActivity"
+149-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:35:13-76
+150            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+150-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:36:13-87
+151            android:enabled="true"
+151-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:37:13-35
+152            android:exported="false"
+152-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:38:13-37
+153            android:fitsSystemWindows="true"
+153-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:39:13-45
+154            android:theme="@style/Theme.Hidden" >
+154-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:40:13-48
+155        </activity>
+156        <activity
+156-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:42:9-49:20
+157            android:name="androidx.credentials.playservices.IdentityCredentialApiHiddenActivity"
+157-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:43:13-97
+158            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+158-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:44:13-87
+159            android:enabled="true"
+159-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:45:13-35
+160            android:exported="false"
+160-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:46:13-37
+161            android:fitsSystemWindows="true"
+161-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:47:13-45
+162            android:theme="@style/Theme.Hidden" >
+162-->[androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:48:13-48
+163        </activity>
+164        <activity
+164-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:23:9-27:75
+165            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+165-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:24:13-93
+166            android:excludeFromRecents="true"
+166-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:25:13-46
+167            android:exported="false"
+167-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:26:13-37
+168            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+168-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:27:13-72
+169        <!--
+170            Service handling Google Sign-In user revocation. For apps that do not integrate with
+171            Google Sign-In, this service will never be started.
+172        -->
+173        <service
+173-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:33:9-37:51
+174            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+174-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:34:13-89
+175            android:exported="true"
+175-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:35:13-36
+176            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+176-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:36:13-107
+177            android:visibleToInstantApps="true" />
+177-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:37:13-48
+178
+179        <receiver
+179-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:29:9-40:20
+180            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+180-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:30:13-78
+181            android:exported="true"
+181-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:31:13-36
+182            android:permission="com.google.android.c2dm.permission.SEND" >
+182-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:32:13-73
+183            <intent-filter>
+183-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:33:13-35:29
+184                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+184-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:34:17-81
+184-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:34:25-78
+185            </intent-filter>
+186
+187            <meta-data
+187-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:37:13-39:40
+188                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+188-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:38:17-92
+189                android:value="true" />
+189-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:39:17-37
+190        </receiver>
+191        <!--
+192             FirebaseMessagingService performs security checks at runtime,
+193             but set to not exported to explicitly avoid allowing another app to call it.
+194        -->
+195        <service
+195-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:46:9-53:19
+196            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+196-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:47:13-82
+197            android:directBootAware="true"
+197-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:48:13-43
+198            android:exported="false" >
+198-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:49:13-37
+199            <intent-filter android:priority="-500" >
+199-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:63:13-65:29
+200                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+200-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
+200-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
+201            </intent-filter>
+202        </service>
+203        <service
+203-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:54:9-63:19
+204            android:name="com.google.firebase.components.ComponentDiscoveryService"
+204-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:55:13-84
+205            android:directBootAware="true"
+205-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:32:13-43
+206            android:exported="false" >
+206-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:56:13-37
+207            <meta-data
+207-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:57:13-59:85
+208                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+208-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:58:17-122
+209                android:value="com.google.firebase.components.ComponentRegistrar" />
+209-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:59:17-82
+210            <meta-data
+210-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:60:13-62:85
+211                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+211-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:61:17-119
+212                android:value="com.google.firebase.components.ComponentRegistrar" />
+212-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:62:17-82
+213            <meta-data
+213-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:15:13-17:85
+214                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+214-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:16:17-130
+215                android:value="com.google.firebase.components.ComponentRegistrar" />
+215-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:17:17-82
+216            <meta-data
+216-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:18:13-20:85
+217                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+217-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:19:17-127
+218                android:value="com.google.firebase.components.ComponentRegistrar" />
+218-->[com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:20:17-82
+219            <meta-data
+219-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:35:13-37:85
+220                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+220-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:36:17-109
+221                android:value="com.google.firebase.components.ComponentRegistrar" />
+221-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:37:17-82
+222            <meta-data
+222-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ad85a61f04201a6ea9946eed0bda690a\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:25:13-27:85
+223                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+223-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ad85a61f04201a6ea9946eed0bda690a\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:26:17-115
+224                android:value="com.google.firebase.components.ComponentRegistrar" />
+224-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\ad85a61f04201a6ea9946eed0bda690a\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:27:17-82
+225        </service>
+226
+227        <activity
+227-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\e4e5f21ef45364761b54f0cf44db7d77\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+228            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+228-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\e4e5f21ef45364761b54f0cf44db7d77\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+229            android:exported="false"
+229-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\e4e5f21ef45364761b54f0cf44db7d77\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+230            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+230-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\e4e5f21ef45364761b54f0cf44db7d77\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+231
+232        <provider
+232-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:23:9-28:39
+233            android:name="com.google.firebase.provider.FirebaseInitProvider"
+233-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:24:13-77
+234            android:authorities="com.vidyalayaa.app.debug.firebaseinitprovider"
+234-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:25:13-72
+235            android:directBootAware="true"
+235-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:26:13-43
+236            android:exported="false"
+236-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:27:13-37
+237            android:initOrder="100" />
+237-->[com.google.firebase:firebase-common:22.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\a1a619ff9e04851493c5bac11d15c5dd\transformed\firebase-common-22.0.1\AndroidManifest.xml:28:13-36
+238        <provider
+238-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:29:9-37:20
+239            android:name="androidx.startup.InitializationProvider"
+239-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:30:13-67
+240            android:authorities="com.vidyalayaa.app.debug.androidx-startup"
+240-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:31:13-68
+241            android:exported="false" >
+241-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:32:13-37
+242            <meta-data
+242-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:34:13-36:52
+243                android:name="androidx.work.WorkManagerInitializer"
+243-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:35:17-68
+244                android:value="androidx.startup" />
+244-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:36:17-49
+245            <meta-data
+245-->[androidx.emoji2:emoji2:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\0bad00e40c2f2298fe57f839512fcbac\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+246                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+246-->[androidx.emoji2:emoji2:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\0bad00e40c2f2298fe57f839512fcbac\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+247                android:value="androidx.startup" />
+247-->[androidx.emoji2:emoji2:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\0bad00e40c2f2298fe57f839512fcbac\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+248            <meta-data
+248-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\f9ac72b5c04f2d647a8802f03dc5ec37\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:29:13-31:52
+249                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+249-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\f9ac72b5c04f2d647a8802f03dc5ec37\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:30:17-78
+250                android:value="androidx.startup" />
+250-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\f9ac72b5c04f2d647a8802f03dc5ec37\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:31:17-49
+251            <meta-data
+251-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+252                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+252-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+253                android:value="androidx.startup" />
+253-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+254        </provider>
+255
+256        <service
+256-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:39:9-45:35
+257            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+257-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:40:13-88
+258            android:directBootAware="false"
+258-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:41:13-44
+259            android:enabled="@bool/enable_system_alarm_service_default"
+259-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:42:13-72
+260            android:exported="false" />
+260-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:43:13-37
+261        <service
+261-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:46:9-52:35
+262            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+262-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:47:13-84
+263            android:directBootAware="false"
+263-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:48:13-44
+264            android:enabled="@bool/enable_system_job_service_default"
+264-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:49:13-70
+265            android:exported="true"
+265-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:50:13-36
+266            android:permission="android.permission.BIND_JOB_SERVICE" />
+266-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:51:13-69
+267        <service
+267-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:53:9-59:35
+268            android:name="androidx.work.impl.foreground.SystemForegroundService"
+268-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:54:13-81
+269            android:directBootAware="false"
+269-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:55:13-44
+270            android:enabled="@bool/enable_system_foreground_service_default"
+270-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:56:13-77
+271            android:exported="false" />
+271-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:57:13-37
+272
+273        <receiver
+273-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:61:9-66:35
+274            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+274-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:62:13-88
+275            android:directBootAware="false"
+275-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:63:13-44
+276            android:enabled="true"
+276-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:64:13-35
+277            android:exported="false" />
+277-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:65:13-37
+278        <receiver
+278-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:67:9-77:20
+279            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+279-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:68:13-106
+280            android:directBootAware="false"
+280-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:69:13-44
+281            android:enabled="false"
+281-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:70:13-36
+282            android:exported="false" >
+282-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:71:13-37
+283            <intent-filter>
+283-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:73:13-76:29
+284                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+284-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:74:17-87
+284-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:74:25-84
+285                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+285-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:75:17-90
+285-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:75:25-87
+286            </intent-filter>
+287        </receiver>
+288        <receiver
+288-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:78:9-88:20
+289            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+289-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:79:13-104
+290            android:directBootAware="false"
+290-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:80:13-44
+291            android:enabled="false"
+291-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:81:13-36
+292            android:exported="false" >
+292-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:82:13-37
+293            <intent-filter>
+293-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:84:13-87:29
+294                <action android:name="android.intent.action.BATTERY_OKAY" />
+294-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:85:17-77
+294-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:85:25-74
+295                <action android:name="android.intent.action.BATTERY_LOW" />
+295-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:86:17-76
+295-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:86:25-73
+296            </intent-filter>
+297        </receiver>
+298        <receiver
+298-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:89:9-99:20
+299            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+299-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:90:13-104
+300            android:directBootAware="false"
+300-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:91:13-44
+301            android:enabled="false"
+301-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:92:13-36
+302            android:exported="false" >
+302-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:93:13-37
+303            <intent-filter>
+303-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:95:13-98:29
+304                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+304-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:96:17-83
+304-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:96:25-80
+305                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+305-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:97:17-82
+305-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:97:25-79
+306            </intent-filter>
+307        </receiver>
+308        <receiver
+308-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:100:9-109:20
+309            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+309-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:101:13-103
+310            android:directBootAware="false"
+310-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:102:13-44
+311            android:enabled="false"
+311-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:103:13-36
+312            android:exported="false" >
+312-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:104:13-37
+313            <intent-filter>
+313-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:106:13-108:29
+314                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+314-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:107:17-79
+314-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:107:25-76
+315            </intent-filter>
+316        </receiver>
+317        <receiver
+317-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:110:9-121:20
+318            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+318-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:111:13-88
+319            android:directBootAware="false"
+319-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:112:13-44
+320            android:enabled="false"
+320-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:113:13-36
+321            android:exported="false" >
+321-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:114:13-37
+322            <intent-filter>
+322-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:116:13-120:29
+323                <action android:name="android.intent.action.BOOT_COMPLETED" />
+323-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:117:17-79
+323-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:117:25-76
+324                <action android:name="android.intent.action.TIME_SET" />
+324-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:118:17-73
+324-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:118:25-70
+325                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+325-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:119:17-81
+325-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:119:25-78
 326            </intent-filter>
 327        </receiver>
-328
-329        <service
-329-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:28:9-34:19
-330            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
-330-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:29:13-103
-331            android:exported="false" >
-331-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:30:13-37
-332            <meta-data
-332-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:31:13-33:39
-333                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
-333-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:32:17-94
-334                android:value="cct" />
-334-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:33:17-36
-335        </service>
-336        <service
-336-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:26:9-30:19
-337            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-337-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:27:13-117
-338            android:exported="false"
-338-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:28:13-37
-339            android:permission="android.permission.BIND_JOB_SERVICE" >
-339-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:29:13-69
-340        </service>
-341
-342        <receiver
-342-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:32:9-34:40
-343            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
-343-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:33:13-132
-344            android:exported="false" />
-344-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:34:13-37
-345    </application>
-346
-347</manifest>
+328        <receiver
+328-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:122:9-131:20
+329            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+329-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:123:13-99
+330            android:directBootAware="false"
+330-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:124:13-44
+331            android:enabled="@bool/enable_system_alarm_service_default"
+331-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:125:13-72
+332            android:exported="false" >
+332-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:126:13-37
+333            <intent-filter>
+333-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:128:13-130:29
+334                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+334-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:129:17-98
+334-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:129:25-95
+335            </intent-filter>
+336        </receiver>
+337        <receiver
+337-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:132:9-142:20
+338            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+338-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:133:13-78
+339            android:directBootAware="false"
+339-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:134:13-44
+340            android:enabled="true"
+340-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:135:13-35
+341            android:exported="true"
+341-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:136:13-36
+342            android:permission="android.permission.DUMP" >
+342-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:137:13-57
+343            <intent-filter>
+343-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:139:13-141:29
+344                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+344-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:140:17-88
+344-->[androidx.work:work-runtime:2.10.5] C:\Users\anubh\.gradle\caches\8.13\transforms\17fc707cba134ca4b5891783de6733c9\transformed\work-runtime-2.10.5\AndroidManifest.xml:140:25-85
+345            </intent-filter>
+346        </receiver>
+347
+348        <service
+348-->[androidx.room:room-runtime:2.6.1] C:\Users\anubh\.gradle\caches\8.13\transforms\d3f6c828eaf403eca9eab95b30bb0be1\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+349            android:name="androidx.room.MultiInstanceInvalidationService"
+349-->[androidx.room:room-runtime:2.6.1] C:\Users\anubh\.gradle\caches\8.13\transforms\d3f6c828eaf403eca9eab95b30bb0be1\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+350            android:directBootAware="true"
+350-->[androidx.room:room-runtime:2.6.1] C:\Users\anubh\.gradle\caches\8.13\transforms\d3f6c828eaf403eca9eab95b30bb0be1\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+351            android:exported="false" />
+351-->[androidx.room:room-runtime:2.6.1] C:\Users\anubh\.gradle\caches\8.13\transforms\d3f6c828eaf403eca9eab95b30bb0be1\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+352
+353        <meta-data
+353-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\094e97999c6e68e167ecaf158dd548c6\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+354            android:name="com.google.android.gms.version"
+354-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\094e97999c6e68e167ecaf158dd548c6\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+355            android:value="@integer/google_play_services_version" />
+355-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\094e97999c6e68e167ecaf158dd548c6\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+356
+357        <activity
+357-->[androidx.compose.ui:ui-test-manifest:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\6e188fa6f7287070567b93058d186132\transformed\ui-test-manifest-1.9.4\AndroidManifest.xml:23:9-26:79
+358            android:name="androidx.activity.ComponentActivity"
+358-->[androidx.compose.ui:ui-test-manifest:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\6e188fa6f7287070567b93058d186132\transformed\ui-test-manifest-1.9.4\AndroidManifest.xml:24:13-63
+359            android:exported="true"
+359-->[androidx.compose.ui:ui-test-manifest:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\6e188fa6f7287070567b93058d186132\transformed\ui-test-manifest-1.9.4\AndroidManifest.xml:25:13-36
+360            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+360-->[androidx.compose.ui:ui-test-manifest:1.9.4] C:\Users\anubh\.gradle\caches\8.13\transforms\6e188fa6f7287070567b93058d186132\transformed\ui-test-manifest-1.9.4\AndroidManifest.xml:26:13-76
+361
+362        <receiver
+362-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+363            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+363-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+364            android:directBootAware="false"
+364-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+365            android:enabled="true"
+365-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+366            android:exported="true"
+366-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+367            android:permission="android.permission.DUMP" >
+367-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+368            <intent-filter>
+368-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+369                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+369-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+369-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+370            </intent-filter>
+371            <intent-filter>
+371-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+372                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+372-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+372-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+373            </intent-filter>
+374            <intent-filter>
+374-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+375                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+375-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+375-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+376            </intent-filter>
+377            <intent-filter>
+377-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+378                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+378-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+378-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\05b54cc10cfb0d640ef49d17761c54bf\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+379            </intent-filter>
+380        </receiver>
+381
+382        <service
+382-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:28:9-34:19
+383            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+383-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:29:13-103
+384            android:exported="false" >
+384-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:30:13-37
+385            <meta-data
+385-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:31:13-33:39
+386                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+386-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:32:17-94
+387                android:value="cct" />
+387-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:33:17-36
+388        </service>
+389        <service
+389-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:26:9-30:19
+390            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+390-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:27:13-117
+391            android:exported="false"
+391-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:28:13-37
+392            android:permission="android.permission.BIND_JOB_SERVICE" >
+392-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:29:13-69
+393        </service>
+394
+395        <receiver
+395-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:32:9-34:40
+396            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+396-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:33:13-132
+397            android:exported="false" />
+397-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:34:13-37
+398    </application>
+399
+400</manifest>

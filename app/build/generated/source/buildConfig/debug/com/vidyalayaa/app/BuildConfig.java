@@ -10,7 +10,7 @@ public final class BuildConfig {
   public static final int VERSION_CODE = 1;
   public static final String VERSION_NAME = "1.0.0-debug";
   // Field from default config.
-  public static final String API_BASE_URL = "https://vidyalayaabackend.getvoroa.com";
+  public static final String API_BASE_URL = "https://vidyalayaa.onrender.com";
   // Field from default config.
   public static final String FIREBASE_API_KEY = "";
   // Field from default config.
@@ -19,6 +19,8 @@ public final class BuildConfig {
   public static final String FIREBASE_PROJECT_ID = "";
   // Field from default config.
   public static final String FIREBASE_SENDER_ID = "";
+  // Field from default config.
+  public static final String GOOGLE_WEB_CLIENT_ID = "232761291200-7gov7co3h9mdv14ldo6fe9drsipm1he0.apps.googleusercontent.com";
   // Field from default config.
   public static final String OAUTH_REDIRECT = "vidyalayaa://auth/callback";
   // Field from default config.

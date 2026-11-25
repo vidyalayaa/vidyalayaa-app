@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.vidyalayaa.app-mergeDebugResources-60:/values-v31/values-v31.xml",
+            "outputFile": "com.vidyalayaa.app-mergeDebugResources-67:/values-v31/values-v31.xml",
             "map": [
                 {
                     "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\7fff44b4e99c39315afe812afdd76f3b\\transformed\\core-splashscreen-1.2.0\\res\\values-v31\\values-v31.xml",
