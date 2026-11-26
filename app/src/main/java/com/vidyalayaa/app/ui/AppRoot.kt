@@ -5,21 +5,31 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vidyalayaa.app.AppContainer
 import com.vidyalayaa.app.ui.auth.AuthenticatorEnrollScreen
@@ -32,11 +42,13 @@ import com.vidyalayaa.app.ui.auth.SchoolLoginPausedScreen
 import com.vidyalayaa.app.ui.auth.SchoolWelcomeScreen
 import com.vidyalayaa.app.ui.auth.VerifyConfirmScreen
 import com.vidyalayaa.app.ui.components.VidyalayaaSplashOverlay
+import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.explore.ExploreScreen
 import com.vidyalayaa.app.ui.shell.SchoolShell
 import com.vidyalayaa.app.ui.state.AppViewModel
 import com.vidyalayaa.app.ui.state.Phase
 import com.vidyalayaa.app.ui.theme.VidyalayaaTheme
+import com.vidyalayaa.app.ui.theme.brand
 import com.vidyalayaa.app.util.DeepLinkBus
 import kotlinx.coroutines.launch
 
@@ -100,18 +112,16 @@ fun AppRoot(container: AppContainer, vm: AppViewModel) {
         themeMode = themeMode,
         dynamicColor = dynamicColor,
     ) {
-        val view = LocalView.current
-        val darkBars = MaterialTheme.colorScheme.background.luminance() < 0.5f
-        SideEffect {
-            val window = view.context.findActivity()?.window ?: return@SideEffect
-            WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = !darkBars
-                isAppearanceLightNavigationBars = !darkBars
-            }
-        }
         Box(
             Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         ) {
+            if (state.stepUpRequired) {
+                StepUpMfaDialog(
+                    container = container,
+                    onVerified = { vm.onStepUpVerified() },
+                    onDismiss = { vm.dismissStepUp() },
+                )
+            }
             when {
                 pendingVerifyUri != null -> VerifyConfirmScreen(
                     container = container,
@@ -277,6 +287,7 @@ fun AppRoot(container: AppContainer, vm: AppViewModel) {
                     vm = vm,
                     me = state.me!!,
                     offline = state.offline,
+                    forcePlatform = state.platformConsoleMode,
                     pendingRoute = pendingRoute,
                     onRouteConsumed = { pendingRoute = null },
                     onOpenExplore = { showExploreOverlay = true },
@@ -290,8 +301,69 @@ fun AppRoot(container: AppContainer, vm: AppViewModel) {
     }
 }
 
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
+@Composable
+private fun StepUpMfaDialog(
+    container: AppContainer,
+    onVerified: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val brand = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    var code by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text("Verify identity") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    "Enter the 6-digit code from your authenticator app to authorize this sensitive security action.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = brand.muted,
+                )
+                OutlinedTextField(
+                    value = code,
+                    onValueChange = { code = it.filter(Char::isDigit).take(6); error = null },
+                    label = { Text("6-digit authenticator code") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                error?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = brand.dangerInk)
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    scope.launch {
+                        busy = true
+                        error = null
+                        try {
+                            val factor = container.auth.loadFactors().firstOrNull { it.verified }
+                                ?: error("No verified authenticator app found on your account.")
+                            val chId = container.auth.challengeMfa(factor.id)
+                            container.auth.verifyMfa(factor.id, chId, code)
+                            onVerified()
+                        } catch (t: Throwable) {
+                            error = t.friendlyMessage()
+                        } finally {
+                            busy = false
+                        }
+                    }
+                },
+                enabled = !busy && code.length == 6,
+                colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+            ) {
+                Text(if (busy) "Verifying…" else "Verify & Continue", fontWeight = FontWeight.SemiBold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !busy) { Text("Cancel") }
+        },
+    )
 }

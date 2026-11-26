@@ -2,6 +2,8 @@ package com.vidyalayaa.app
 
 import android.app.Application
 import android.content.Context
+import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
 import com.vidyalayaa.app.data.auth.AuthRepository
 import com.vidyalayaa.app.data.local.AppSettings
 import com.vidyalayaa.app.data.local.SecureStore
@@ -29,7 +31,27 @@ class VidyalayaaApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        initFirebaseIfConfigured()
         container = AppContainer(this)
+    }
+
+    private fun initFirebaseIfConfigured() {
+        if (FirebaseApp.getApps(this).isNotEmpty()) return
+        val appId = BuildConfig.FIREBASE_APPLICATION_ID.trim()
+        val apiKey = BuildConfig.FIREBASE_API_KEY.trim()
+        val projectId = BuildConfig.FIREBASE_PROJECT_ID.trim()
+        if (appId.isNotBlank() && apiKey.isNotBlank() && projectId.isNotBlank()) {
+            val options = FirebaseOptions.Builder()
+                .setApplicationId(appId)
+                .setApiKey(apiKey)
+                .setProjectId(projectId)
+                .apply {
+                    val senderId = BuildConfig.FIREBASE_SENDER_ID.trim()
+                    if (senderId.isNotBlank()) setGcmSenderId(senderId)
+                }
+                .build()
+            runCatching { FirebaseApp.initializeApp(this, options) }
+        }
     }
 
     companion object {

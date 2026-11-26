@@ -88,11 +88,17 @@ class SecureStore(context: Context) {
     }
 
     fun cache(key: String, json: String) {
-        val name = CACHE_PREFIX + key.hashCode().toUInt().toString(16)
+        val name = CACHE_PREFIX + sha256(key)
         put(name, json)
     }
 
-    fun cached(key: String): String? = get(CACHE_PREFIX + key.hashCode().toUInt().toString(16))
+    fun cached(key: String): String? = get(CACHE_PREFIX + sha256(key))
+
+    private fun sha256(input: String): String {
+        val bytes = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(input.toByteArray(Charsets.UTF_8))
+        return bytes.joinToString("") { "%02x".format(it) }.take(32)
+    }
 
     companion object {
         private const val SESSION_KEY = "session"

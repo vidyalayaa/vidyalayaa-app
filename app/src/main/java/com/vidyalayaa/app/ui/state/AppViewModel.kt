@@ -8,6 +8,8 @@ import com.vidyalayaa.app.VidyalayaaApp
 import com.vidyalayaa.app.data.model.ApiException
 import com.vidyalayaa.app.data.model.Me
 import com.vidyalayaa.app.data.net.ApiClient
+import com.vidyalayaa.app.data.net.SecurityEventBus
+import com.vidyalayaa.app.data.net.SecurityPromptEvent
 import com.vidyalayaa.app.data.repo.WorkspaceSelection
 import com.vidyalayaa.app.data.repo.decideWorkspace
 import com.vidyalayaa.app.ui.components.friendlyMessage
@@ -42,6 +44,8 @@ data class AppUiState(
     val offline: Boolean = false,
     val busy: Boolean = false,
     val fromCache: Boolean = false,
+    val stepUpRequired: Boolean = false,
+    val platformConsoleMode: Boolean = false,
 )
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -62,6 +66,30 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val dynamicColor: StateFlow<Boolean> = _dynamicColor.asStateFlow()
 
     val configured: Boolean get() = auth.configured
+
+    init {
+        viewModelScope.launch {
+            SecurityEventBus.events.collect { ev ->
+                when (ev) {
+                    SecurityPromptEvent.MfaEnrollmentRequired -> {
+                        _state.value = _state.value.copy(phase = Phase.MfaEnrollRequired)
+                    }
+                    SecurityPromptEvent.MfaStepUpRequired -> {
+                        _state.value = _state.value.copy(stepUpRequired = true)
+                    }
+                    SecurityPromptEvent.SessionEnded -> {
+                        runCatching { auth.signOut() }
+                        settings.resetForSignOut()
+                        api.clearCache()
+                        _state.value = AppUiState(
+                            phase = Phase.SignedOut,
+                            error = "This login session has ended. Sign in again.",
+                        )
+                    }
+                }
+            }
+        }
+    }
 
     fun bootstrap() {
         viewModelScope.launch {
@@ -251,5 +279,28 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun clearCache() {
         api.clearCache()
+    }
+
+    fun dismissStepUp() {
+        _state.value = _state.value.copy(stepUpRequired = false)
+    }
+
+    fun onStepUpVerified() {
+        _state.value = _state.value.copy(stepUpRequired = false)
+        viewModelScope.launch { loadMe(showBoot = false) }
+    }
+
+    fun setPlatformConsoleMode(enabled: Boolean) {
+        _state.value = _state.value.copy(platformConsoleMode = enabled)
+    }
+
+    fun reportActivity() {
+        viewModelScope.launch {
+            repo.reportSessionActivity()
+        }
+    }
+
+    fun refreshMe() {
+        viewModelScope.launch { loadMe(showBoot = false) }
     }
 }

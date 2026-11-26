@@ -240,6 +240,13 @@ fun SettingsScreen(
             mfaRequired = me.securityMfaRequired,
         )
 
+        NotificationPrivacyCard(container = container)
+
+        if (role == "school_admin") {
+            SecurityPolicyPanel(container = container)
+            RetentionPanel(container = container)
+        }
+
         if (isAdmin && subscription != null) {
             val plan = subscription?.objField("plan") ?: subscription?.objField("data") ?: subscription
             val planName = plan?.strField("name").orEmpty().ifBlank { plan?.strField("plan_name").orEmpty() }.ifBlank { "School Plan" }
@@ -818,38 +825,71 @@ fun ProfileScreen(
         )
 
         SurfaceCard(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(56.dp)
-                        .clip(CircleShape)
-                        .background(brand.accent),
-                    contentAlignment = Alignment.Center,
+            val role = me.role.orEmpty().lowercase(Locale.US)
+            val staffRoles = listOf("school_admin", "principal", "teacher", "finance_staff")
+            val isStaff = role in staffRoles
+            var showPhotoEditor by remember { mutableStateOf(false) }
+            var staffProfile by remember { mutableStateOf<JsonObject?>(null) }
+            LaunchedEffect(isStaff) {
+                if (isStaff) staffProfile = runCatching { container.repo.staffProfile("me") }.getOrNull()
+            }
+            val personKind = if (isStaff) "staff" else "student"
+            val pid = staffProfile?.strField("id")?.takeIf { it.isNotBlank() } ?: me.id
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Text(
-                        text = me.fullName.ifBlank { me.email }.take(2).uppercase(Locale.US),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = brand.onAccent,
+                    com.vidyalayaa.app.ui.components.PersonAvatar(
+                        container = container,
+                        kind = personKind,
+                        personId = pid,
+                        name = me.fullName.ifBlank { me.email },
+                        revision = staffProfile?.strField("photo_id")?.takeIf { it.isNotBlank() },
+                        size = 56.dp,
                     )
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = me.fullName.ifBlank { "Vidyalayaa Member" },
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = brand.ink,
+                        )
+                        Text(
+                            text = me.school?.schoolName ?: "Platform Workspace",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = brand.muted,
+                        )
+                        StatusBadge(status = me.role.orEmpty().roleLabel(), roleBadge = true)
+                    }
+                    if (isStaff || role == "student") {
+                        OutlinedButton(onClick = { showPhotoEditor = true }) { Text("Photo") }
+                    }
                 }
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = me.fullName.ifBlank { "Vidyalayaa Member" },
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = brand.ink,
-                    )
-                    Text(
-                        text = me.school?.schoolName ?: "Platform Workspace",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = brand.muted,
-                    )
-                    StatusBadge(status = me.role.orEmpty().roleLabel(), roleBadge = true)
+                staffProfile?.objField("details")?.let { det ->
+                    val summary = listOfNotNull(
+                        det.strField("designation").takeIf { it.isNotBlank() },
+                        det.strField("department").takeIf { it.isNotBlank() },
+                        det.strField("contact_phone").takeIf { it.isNotBlank() },
+                    ).joinToString(" · ")
+                    if (summary.isNotBlank()) {
+                        Text(summary, style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                    }
                 }
+            }
+            if (showPhotoEditor) {
+                com.vidyalayaa.app.ui.components.PhotoEditorDialog(
+                    container = container,
+                    kind = personKind,
+                    personId = pid,
+                    personName = me.fullName.ifBlank { me.email },
+                    hasPhoto = !staffProfile?.strField("photo_id").isNullOrBlank(),
+                    onDismiss = { showPhotoEditor = false },
+                    onSaved = {
+                        showPhotoEditor = false
+                        vm.refreshMe()
+                    },
+                )
             }
         }
 
@@ -1545,6 +1585,89 @@ fun SupportScreen(
             loading -> InlineLoading()
             error != null -> ErrorState(error = error!!, offline = offline, onRetry = { refresh++ })
             else -> {
+                var showRequestTicket by remember { mutableStateOf(false) }
+                var ticketSubj by remember { mutableStateOf("") }
+                var ticketCat by remember { mutableStateOf("ACCOUNT") }
+                var ticketDesc by remember { mutableStateOf("") }
+                var ticketBusy by remember { mutableStateOf(false) }
+                var ticketErr by remember { mutableStateOf<String?>(null) }
+                var tickets by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+                val ticketScope = rememberCoroutineScope()
+
+                LaunchedEffect(refresh) {
+                    tickets = runCatching { container.repo.supportRequests().arrObjects("data") }.getOrDefault(emptyList())
+                }
+
+                SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "SUPPORT TICKETS",
+                                style = MaterialTheme.typography.labelSmall,
+                                letterSpacing = 0.8.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = brand.muted,
+                            )
+                            OutlinedButton(onClick = { showRequestTicket = true }) { Text("New request") }
+                        }
+                        if (tickets.isEmpty()) {
+                            Text("No support requests submitted.", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                        } else {
+                            tickets.forEachIndexed { idx, t ->
+                                if (idx > 0) HorizontalDivider(color = brand.line)
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                        Text(t.strField("subject").ifBlank { "Support Request" }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                                        StatusBadge(t.strField("status").ifBlank { "OPEN" })
+                                    }
+                                    t.strField("response").takeIf { it.isNotBlank() }?.let {
+                                        Text("Response: $it", style = MaterialTheme.typography.bodySmall, color = brand.accentInk)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (showRequestTicket) {
+                    AlertDialog(
+                        onDismissRequest = { if (!ticketBusy) showRequestTicket = false },
+                        containerColor = brand.surface,
+                        title = { Text("New support request") },
+                        text = {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                com.vidyalayaa.app.ui.resources.SelectField("Category", ticketCat, listOf("ACCOUNT", "BILLING", "DEVICE", "OTHER"), onChange = { ticketCat = it })
+                                com.vidyalayaa.app.ui.components.LabeledField("Subject *", ticketSubj, { ticketSubj = it })
+                                com.vidyalayaa.app.ui.components.LabeledField("Description *", ticketDesc, { ticketDesc = it }, singleLine = false)
+                                ticketErr?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = brand.dangerInk) }
+                            }
+                        },
+                        confirmButton = {
+                            Button(
+                                enabled = !ticketBusy && ticketSubj.isNotBlank() && ticketDesc.isNotBlank(),
+                                onClick = {
+                                    ticketBusy = true
+                                    ticketScope.launch {
+                                        runCatching {
+                                            container.repo.createSupportRequest(
+                                                kotlinx.serialization.json.buildJsonObject {
+                                                    put("subject", JsonPrimitive(ticketSubj.trim()))
+                                                    put("category", JsonPrimitive(ticketCat))
+                                                    put("description", JsonPrimitive(ticketDesc.trim()))
+                                                },
+                                            )
+                                        }.onSuccess { showRequestTicket = false; ticketSubj = ""; ticketDesc = ""; refresh++ }
+                                            .onFailure { ticketErr = it.friendlyMessage() }
+                                        ticketBusy = false
+                                    }
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+                            ) { Text(if (ticketBusy) "Submitting…" else "Submit") }
+                        },
+                        dismissButton = { TextButton(enabled = !ticketBusy, onClick = { showRequestTicket = false }) { Text("Cancel") } },
+                    )
+                }
+
                 val grants = supportData?.arrObjects("data") ?: emptyList()
                 SurfaceCard(modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1569,21 +1692,38 @@ fun SupportScreen(
                         } else {
                             grants.forEachIndexed { idx, grant ->
                                 if (idx > 0) HorizontalDivider(color = brand.line)
+                                val gid = grant.strField("id")
                                 val reason = grant.strField("reason").ifBlank { "Diagnostics" }
                                 val approved = grant.strField("approved_by").isNotBlank()
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Text(
-                                        text = reason,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        fontWeight = FontWeight.Medium,
-                                        color = brand.ink,
-                                        modifier = Modifier.weight(1f),
-                                    )
-                                    StatusBadge(if (approved) "ACTIVE" else "PENDING")
+                                val revoked = grant.strField("revoked_at").isNotBlank()
+                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text(
+                                            text = reason,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Medium,
+                                            color = brand.ink,
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                        StatusBadge(if (revoked) "REVOKED" else if (approved) "ACTIVE" else "PENDING")
+                                    }
+                                    if (!revoked && gid.isNotBlank()) {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            OutlinedButton(onClick = { ticketScope.launch { runCatching { container.repo.supportGrantDecision(gid, false) }; refresh++ } }) {
+                                                Text("Revoke")
+                                            }
+                                            if (!approved) {
+                                                Button(
+                                                    onClick = { ticketScope.launch { runCatching { container.repo.supportGrantDecision(gid, true) }; refresh++ } },
+                                                    colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+                                                ) { Text("Approve") }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1728,7 +1868,13 @@ fun SchoolExportsScreen(
             }
             else -> {
                 items(exports) { job ->
-                    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                    val jid = job.strField("id")
+                    val ready = job.strField("status").equals("COMPLETED", ignoreCase = true)
+                    var showFiles by remember { mutableStateOf(false) }
+                    SurfaceCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = if (ready && jid.isNotBlank()) ({ showFiles = true }) else null,
+                    ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1752,7 +1898,309 @@ fun SchoolExportsScreen(
                             StatusBadge(job.strField("status").ifBlank { "pending" })
                         }
                     }
+                    if (showFiles) {
+                        ExportFilesDialog(container, jid) { showFiles = false }
+                    }
                 }
+            }
+        }
+        item {
+            OffboardingRequestsCard(container = container)
+        }
+    }
+}
+
+@Composable
+private fun ExportFilesDialog(container: AppContainer, exportId: String, onDismiss: () -> Unit) {
+    val brand = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    var files by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var loading by remember { mutableStateOf(true) }
+    var err by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(exportId) {
+        loading = true
+        runCatching { container.repo.exportFiles(exportId) }
+            .onSuccess { obj -> files = obj.arrObjects("files") }
+            .onFailure { err = it.friendlyMessage() }
+        loading = false
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = brand.surface,
+        title = { Text("Export files") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                when {
+                    loading -> InlineLoading()
+                    err != null -> ErrorState(err!!) {}
+                    files.isEmpty() -> Text("No files listed.", style = MaterialTheme.typography.bodySmall)
+                    else -> files.forEach { f ->
+                        val fname = f.strField("name").ifBlank { "export-part" }
+                        val sha = f.strField("sha256")
+                        val url = f.strField("url")
+                        SurfaceCard {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(fname, style = MaterialTheme.typography.titleSmall)
+                                    if (sha.isNotBlank()) Text("SHA-256: ${sha.take(16)}…", style = MaterialTheme.typography.labelSmall, color = brand.muted)
+                                }
+                                OutlinedButton(onClick = {
+                                    scope.launch {
+                                        runCatching {
+                                            val mime = if (fname.endsWith(".csv", true)) "text/csv" else "application/json"
+                                            container.files.downloadAndOpen(container.api, url, fname, mime)
+                                        }.onFailure { err = it.friendlyMessage() }
+                                    }
+                                }) { Text("Download") }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+    )
+}
+
+@Composable
+private fun OffboardingRequestsCard(container: AppContainer) {
+    val brand = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    var rows by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var selected by remember { mutableStateOf<JsonObject?>(null) }
+    var policyRef by remember { mutableStateOf("") }
+    var approve by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var refresh by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(refresh) {
+        rows = runCatching { container.repo.offboardingList().arrObjects("data") }.getOrDefault(emptyList())
+    }
+    if (rows.isEmpty()) return
+
+    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("SCHOOL CLOSURE REQUESTS", style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp, fontWeight = FontWeight.Bold, color = brand.muted)
+            rows.forEach { r ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(r.strField("policy_ref").ifBlank { "Offboarding Request" }, style = MaterialTheme.typography.titleSmall)
+                        Text("Status: ${r.strField("status")} · Export until ${r.strField("export_until").take(10)}", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                    }
+                    if (r.strField("status") in listOf("REQUESTED", "APPROVED") && r.boolField("permanent") != true) {
+                        OutlinedButton(onClick = { selected = r; policyRef = r.strField("policy_ref"); approve = false }) { Text("Review") }
+                    }
+                }
+            }
+        }
+    }
+
+    selected?.let { r ->
+        AlertDialog(
+            onDismissRequest = { if (!busy) selected = null },
+            containerColor = brand.surface,
+            title = { Text("School closure decision") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    com.vidyalayaa.app.ui.components.LabeledField("Policy reference", policyRef, { policyRef = it })
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.material3.Checkbox(checked = approve, onCheckedChange = { approve = it })
+                        Text("Approve school closure request", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = !busy,
+                    onClick = {
+                        busy = true
+                        scope.launch {
+                            runCatching {
+                                container.repo.approveOffboarding(
+                                    r.strField("id"),
+                                    kotlinx.serialization.json.buildJsonObject {
+                                        put("approve", JsonPrimitive(approve))
+                                        put("policy_ref", JsonPrimitive(policyRef.trim()))
+                                    },
+                                )
+                            }.onSuccess { selected = null; refresh++ }
+                            busy = false
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+                ) { Text("Submit decision") }
+            },
+            dismissButton = { TextButton(onClick = { selected = null }) { Text("Cancel") } },
+        )
+    }
+}
+
+@Composable
+private fun NotificationPrivacyCard(container: AppContainer) {
+    val brand = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    var hideDetails by remember { mutableStateOf(true) }
+    var busy by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        runCatching { container.repo.profilePreferences().boolField("no_names_on_lock_screen") }
+            .onSuccess { if (it != null) hideDetails = it }
+    }
+
+    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("NOTIFICATION PRIVACY", style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp, fontWeight = FontWeight.Bold, color = brand.muted)
+                Spacer(Modifier.height(4.dp))
+                Text("Hide school details on lock screen", style = MaterialTheme.typography.titleSmall, color = brand.ink)
+                Text("Open Vidyalayaa to read full messages.", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+            }
+            Switch(
+                checked = hideDetails,
+                enabled = !busy,
+                onCheckedChange = { checked ->
+                    busy = true
+                    hideDetails = checked
+                    scope.launch {
+                        runCatching {
+                            container.repo.updateProfilePreferences(
+                                kotlinx.serialization.json.buildJsonObject { put("no_names_on_lock_screen", JsonPrimitive(checked)) },
+                            )
+                        }
+                        busy = false
+                    }
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun SecurityPolicyPanel(container: AppContainer) {
+    val brand = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    val controls = listOf(
+        "require_privileged_mfa" to "Require MFA for Admins & Principals",
+        "mfa_teachers" to "Require MFA for Teachers",
+        "mfa_finance_staff" to "Require MFA for Finance Staff",
+        "step_up_sensitive" to "Require step-up verification for sensitive changes",
+        "student_login_enabled" to "Allow student login",
+        "parent_login_enabled" to "Allow parent login",
+        "new_login_alerts" to "New login alerts",
+        "suspicious_login_alerts" to "Suspicious login alerts",
+    )
+    var state by remember { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
+    var policyRef by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var notice by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        runCatching { container.repo.securityPolicy() }.onSuccess { p ->
+            state = controls.associate { (k, _) -> k to (p.boolField(k) ?: (k == "student_login_enabled" || k == "parent_login_enabled" || k == "require_privileged_mfa")) }
+            policyRef = p.strField("policy_ref")
+        }
+    }
+    if (state.isEmpty()) return
+
+    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("SCHOOL SECURITY POLICY", style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp, fontWeight = FontWeight.Bold, color = brand.muted)
+            controls.forEach { (k, label) ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    Switch(checked = state[k] == true, onCheckedChange = { c -> state = state + (k to c) })
+                }
+            }
+            com.vidyalayaa.app.ui.components.LabeledField("Policy reference (optional)", policyRef, { policyRef = it })
+            notice?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = brand.successInk) }
+            Button(
+                enabled = !busy,
+                onClick = {
+                    busy = true
+                    scope.launch {
+                        runCatching {
+                            container.repo.updateSecurityPolicy(
+                                kotlinx.serialization.json.buildJsonObject {
+                                    state.forEach { (k, v) -> put(k, JsonPrimitive(v)) }
+                                    if (policyRef.isNotBlank()) put("policy_ref", JsonPrimitive(policyRef.trim()))
+                                },
+                            )
+                        }.onSuccess { notice = "Security policy saved." }.onFailure { notice = it.friendlyMessage() }
+                        busy = false
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(if (busy) "Saving…" else "Save security policy") }
+        }
+    }
+}
+
+@Composable
+private fun RetentionPanel(container: AppContainer) {
+    val brand = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    var policyRef by remember { mutableStateOf("") }
+    var reportDays by remember { mutableStateOf("90") }
+    var notifDays by remember { mutableStateOf("30") }
+    var planCap by remember { mutableStateOf<Int?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var notice by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        runCatching { container.repo.retentionPolicy() }.onSuccess { res ->
+            planCap = (res["plan_report_days"] as? JsonPrimitive)?.contentOrNull?.toIntOrNull()
+            res.objField("policy")?.let { p ->
+                policyRef = p.strField("policy_ref")
+                reportDays = (p["report_days"] as? JsonPrimitive)?.contentOrNull ?: "90"
+                notifDays = (p["notification_days"] as? JsonPrimitive)?.contentOrNull ?: "30"
+            }
+        }
+    }
+
+    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("RETENTION POLICY", style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp, fontWeight = FontWeight.Bold, color = brand.muted)
+            Text("Cleanup applies to generated PDFs and completed notification history.${planCap?.let { " Plan report cap: $it days." } ?: ""}", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+            com.vidyalayaa.app.ui.components.LabeledField("Approved policy reference", policyRef, { policyRef = it })
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.vidyalayaa.app.ui.components.LabeledField("Report days", reportDays, { reportDays = it }, modifier = Modifier.weight(1f))
+                com.vidyalayaa.app.ui.components.LabeledField("Notification days", notifDays, { notifDays = it }, modifier = Modifier.weight(1f))
+            }
+            notice?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = brand.successInk) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    enabled = !busy && policyRef.isNotBlank(),
+                    onClick = {
+                        busy = true
+                        scope.launch {
+                            runCatching {
+                                container.repo.updateRetentionPolicy(
+                                    kotlinx.serialization.json.buildJsonObject {
+                                        put("policy_ref", JsonPrimitive(policyRef.trim()))
+                                        put("report_days", JsonPrimitive(reportDays.toIntOrNull() ?: 90))
+                                        put("notification_days", JsonPrimitive(notifDays.toIntOrNull() ?: 30))
+                                    },
+                                )
+                            }.onSuccess { notice = "Retention policy updated." }.onFailure { notice = it.friendlyMessage() }
+                            busy = false
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+                    modifier = Modifier.weight(1f),
+                ) { Text("Save retention") }
+                OutlinedButton(
+                    enabled = !busy,
+                    onClick = {
+                        busy = true
+                        scope.launch {
+                            runCatching { container.repo.deleteRetentionOverride() }.onSuccess { notice = "Automatic cleanup disabled." }
+                            busy = false
+                        }
+                    },
+                ) { Text("Disable") }
             }
         }
     }

@@ -1,15 +1,21 @@
 package com.vidyalayaa.app.ui.shell
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -17,43 +23,71 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.Assessment
-import androidx.compose.material.icons.filled.Badge
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Devices
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.Face
-import androidx.compose.material.icons.filled.FactCheck
-import androidx.compose.material.icons.filled.FamilyRestroom
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Grading
-import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Payments
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SupportAgent
-import androidx.compose.material.icons.filled.Task
-import androidx.compose.material.icons.filled.VerifiedUser
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.automirrored.rounded.Assignment
+import androidx.compose.material.icons.automirrored.rounded.ExitToApp
+import androidx.compose.material.icons.automirrored.rounded.FactCheck
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.Analytics
+import androidx.compose.material.icons.rounded.Apartment
+import androidx.compose.material.icons.rounded.Assessment
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.rounded.Badge
+import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Business
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Campaign
+import androidx.compose.material.icons.rounded.Class
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.CreditCard
+import androidx.compose.material.icons.rounded.DeleteForever
+import androidx.compose.material.icons.rounded.Domain
+import androidx.compose.material.icons.rounded.EditCalendar
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.MailOutline
+import androidx.compose.material.icons.rounded.ManageAccounts
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.People
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Policy
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.ReceiptLong
+import androidx.compose.material.icons.rounded.Rule
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Sensors
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SupportAgent
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.SystemUpdateAlt
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Divider
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -62,41 +96,56 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PermanentDrawerSheet
+import androidx.compose.material3.PermanentNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import androidx.navigation.NavType
 import com.vidyalayaa.app.AppContainer
 import com.vidyalayaa.app.data.model.Me
-import com.vidyalayaa.app.data.model.Membership
+import com.vidyalayaa.app.data.model.bool
+import com.vidyalayaa.app.data.model.int
+import com.vidyalayaa.app.data.model.nonBlank
+import com.vidyalayaa.app.data.model.objects
+import com.vidyalayaa.app.data.model.string
+import com.vidyalayaa.app.ui.academics.AcademicYearsScreen
+import com.vidyalayaa.app.ui.academics.AcademicsScreen
+import com.vidyalayaa.app.ui.academics.TeacherAssessmentsScreen
+import com.vidyalayaa.app.ui.academics.TeacherRosterScreen
 import com.vidyalayaa.app.ui.admin.AccountSettingsScreen
 import com.vidyalayaa.app.ui.admin.AuditScreen
 import com.vidyalayaa.app.ui.admin.CorrectionsScreen
@@ -107,16 +156,17 @@ import com.vidyalayaa.app.ui.admin.ProfileScreen
 import com.vidyalayaa.app.ui.admin.ReportsScreen
 import com.vidyalayaa.app.ui.admin.SchoolExportsScreen
 import com.vidyalayaa.app.ui.admin.SchoolInfoScreen
-import com.vidyalayaa.app.ui.components.SUPPORT_EMAIL
-import com.vidyalayaa.app.ui.components.SupportContactDialog
-import com.vidyalayaa.app.ui.components.ThemeToggleButton
-import com.vidyalayaa.app.ui.theme.brand
 import com.vidyalayaa.app.ui.admin.SecurityScreen
 import com.vidyalayaa.app.ui.admin.SettingsScreen
 import com.vidyalayaa.app.ui.admin.SupportScreen
 import com.vidyalayaa.app.ui.attendance.AttendanceCalendarScreen
 import com.vidyalayaa.app.ui.attendance.AttendanceClassScreen
+import com.vidyalayaa.app.ui.attendance.AttendanceHistoryScreen
 import com.vidyalayaa.app.ui.attendance.AttendanceScreen
+import com.vidyalayaa.app.ui.components.AskVidyalayaaDialog
+import com.vidyalayaa.app.ui.components.BrandMark
+import com.vidyalayaa.app.ui.components.ThemeToggleButton
+import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.fees.FeeStudentScreen
 import com.vidyalayaa.app.ui.fees.FeesScreen
 import com.vidyalayaa.app.ui.home.HomeScreen
@@ -134,98 +184,34 @@ import com.vidyalayaa.app.ui.results.ResultStudentScreen
 import com.vidyalayaa.app.ui.results.ResultsScreen
 import com.vidyalayaa.app.ui.state.AppViewModel
 import com.vidyalayaa.app.ui.student.StudentLearningScreen
-import com.vidyalayaa.app.ui.theme.Lime
-import com.vidyalayaa.app.ui.theme.LimeDark
+import com.vidyalayaa.app.ui.students.StudentDirectoryScreen
+import com.vidyalayaa.app.ui.theme.brand
 import com.vidyalayaa.app.ui.timetable.CalendarScreen
 import com.vidyalayaa.app.ui.timetable.TimetableScreen
+import com.vidyalayaa.app.util.formatDateTime
 import com.vidyalayaa.app.util.initials
 import com.vidyalayaa.app.util.roleLabel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import java.time.Instant
+import java.util.Locale
 
-data class MenuEntry(
+private data class DrawerEntry(
     val route: String,
     val label: String,
     val icon: ImageVector,
-    val permission: String? = null,
-    val feature: String? = null,
+    val group: String,
+    val badgeCount: Int = 0,
 )
 
-data class BottomEntry(
+private data class BottomTab(
     val route: String,
     val label: String,
     val icon: ImageVector,
-)
-
-private fun Me.can(permission: String?): Boolean =
-    permission == null || (school?.permissions?.contains(permission) == true)
-
-private fun Me.featureOn(feature: String?): Boolean =
-    feature == null || features[feature] != false
-
-private fun Me.isLeadership(): Boolean =
-    role == "school_admin" || role == "principal"
-
-private fun Me.isPlatformOnly(): Boolean = isSuperAdmin && school == null
-
-private fun staffMenu(me: Me): List<MenuEntry> {
-    val all = mutableListOf<MenuEntry>()
-    all += MenuEntry("home", "Overview", Icons.Filled.Home)
-    if (me.role == "teacher") {
-        all += MenuEntry("attendance", "My classes", Icons.Filled.FactCheck, "classrooms.read")
-    } else {
-        all += MenuEntry("resource/students", "Students", Icons.Filled.Groups, "students.read")
-        all += MenuEntry("resource/parents", "Parents", Icons.Filled.FamilyRestroom, "parents.read")
-        all += MenuEntry("resource/student_parents", "Family links", Icons.Filled.FamilyRestroom, "parents.read")
-        all += MenuEntry("resource/teachers", "School staff", Icons.Filled.Badge, "teachers.read")
-    }
-    if (me.role != "teacher") {
-        all += MenuEntry("attendance", "Attendance", Icons.Filled.CheckCircle, "attendance.read")
-    }
-    all += MenuEntry("calendar", "Calendar", Icons.Filled.CalendarMonth, "calendar.read")
-    all += MenuEntry("resource/classes", "Academics", Icons.Filled.Book, "academics.read")
-    all += MenuEntry("resource/assignments", "Homework", Icons.Filled.Task, "assignments.read", "assignments")
-    if (me.role != "teacher") {
-        all += MenuEntry("resource/marks", "Results", Icons.Filled.Grading, "marks.read")
-    }
-    all += MenuEntry("timetable", "Timetable", Icons.Filled.Event, "timetable.read", "timetable")
-    if (me.role == "teacher" || me.isLeadership()) {
-        all += MenuEntry("intelligence", "Academic intelligence", Icons.Filled.Assessment, "marks.read")
-    }
-    if (me.role != "teacher") {
-        all += MenuEntry("fees", "Fees", Icons.Filled.Payments, "fees.read")
-        all += MenuEntry("devices", "NFC devices", Icons.Filled.Devices, "devices.read", "nfc_attendance")
-        all += MenuEntry("reports", "Reports", Icons.Filled.Folder, "reports.export")
-    }
-    all += MenuEntry("resource/announcements", "Announcements", Icons.Filled.Email, "announcements.read")
-    all += MenuEntry("notifications", "Notifications", Icons.Filled.Notifications, "notifications.read")
-    if (me.role != "teacher") {
-        all += MenuEntry("corrections", "Corrections", Icons.Filled.FactCheck, "attendance.read")
-    }
-    if (me.can("users.manage")) {
-        all += MenuEntry("members", "Members", Icons.Filled.VerifiedUser, "users.manage")
-    }
-    if (me.can("audit.read")) {
-        all += MenuEntry("audit", "Audit history", Icons.Filled.Layers, "audit.read")
-    }
-    if (me.can("users.manage")) {
-        all += MenuEntry("support", "Support", Icons.Filled.SupportAgent, "users.manage")
-    }
-    return all
-}
-
-private fun parentMenu(me: Me): List<MenuEntry> = listOf(
-    MenuEntry("parent", "My children", Icons.Filled.Face),
-    MenuEntry("homework", "Homework & diary", Icons.Filled.Task),
-    MenuEntry("notifications", "Notifications", Icons.Filled.Notifications),
-    MenuEntry("profile", "Profile", Icons.Filled.Person),
-)
-
-private fun studentMenu(me: Me): List<MenuEntry> = listOf(
-    MenuEntry("student", "My learning", Icons.Filled.School),
-    MenuEntry("homework", "Homework", Icons.Filled.Task),
-    MenuEntry("materials", "Study materials", Icons.Filled.Book),
-    MenuEntry("notifications", "Notifications", Icons.Filled.Notifications),
-    MenuEntry("profile", "Profile", Icons.Filled.Person),
+    val opensDrawer: Boolean = false,
 )
 
 @Composable
@@ -234,383 +220,594 @@ fun SchoolShell(
     vm: AppViewModel,
     me: Me,
     offline: Boolean,
-    pendingRoute: String?,
-    onRouteConsumed: () -> Unit,
+    pendingRoute: String? = null,
+    onRouteConsumed: () -> Unit = {},
+    forcePlatform: Boolean = false,
     onOpenExplore: () -> Unit = {},
 ) {
-    if (me.isPlatformOnly()) {
-        PlatformShell(container, vm, me, offline, pendingRoute, onRouteConsumed)
+    if (me.isPlatformOnly || forcePlatform) {
+        PlatformShell(
+            container = container,
+            vm = vm,
+            me = me,
+            offline = offline,
+            pendingRoute = pendingRoute,
+            onRouteConsumed = onRouteConsumed,
+            onExitPlatform = if (!me.isPlatformOnly) ({ vm.setPlatformConsoleMode(false) }) else null,
+            onOpenExplore = onOpenExplore,
+        )
         return
     }
+
+    val palette = MaterialTheme.brand
+    val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val nav = rememberNavController()
-    val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    val themeMode by vm.themeMode.collectAsState()
-    var showSignOutConfirm by remember { mutableStateOf(false) }
-    var showSupportDialog by remember { mutableStateOf(false) }
-    val role = me.role.orEmpty()
-    val parent = role == "parent"
-    val student = role == "student"
-    val isAdminOrPrincipal = role == "school_admin" || role == "principal"
-    val menu = when {
-        parent -> parentMenu(me)
-        student -> studentMenu(me)
-        else -> staffMenu(me).filter { me.can(it.permission) && me.featureOn(it.feature) }
-    }
-    val bottom = when {
-        parent -> listOf(
-            BottomEntry("parent", "Children", Icons.Filled.Face),
-            BottomEntry("homework", "Homework", Icons.Filled.Task),
-            BottomEntry("notifications", "Alerts", Icons.Filled.Notifications),
-            BottomEntry("settings", "Settings", Icons.Filled.Settings),
-            BottomEntry("__more", "More", Icons.Filled.MoreHoriz),
-        )
-        student -> listOf(
-            BottomEntry("home", "Overview", Icons.Filled.Home),
-            BottomEntry("student", "Learning", Icons.Filled.School),
-            BottomEntry("homework", "Homework", Icons.Filled.Task),
-            BottomEntry("results", "Results", Icons.Filled.Grading),
-            BottomEntry("__more", "More", Icons.Filled.MoreHoriz),
-        )
-        role == "teacher" -> listOf(
-            BottomEntry("home", "Overview", Icons.Filled.Home),
-            BottomEntry("attendance", "Classes", Icons.Filled.FactCheck),
-            BottomEntry("resource/assignments", "Homework", Icons.Filled.Task),
-            BottomEntry("timetable", "Timetable", Icons.Filled.Event),
-            BottomEntry("__more", "More", Icons.Filled.MoreHoriz),
-        )
-        role == "finance_staff" -> listOf(
-            BottomEntry("home", "Overview", Icons.Filled.Home),
-            BottomEntry("fees", "Fees", Icons.Filled.Payments),
-            BottomEntry("reports", "Reports", Icons.Filled.Folder),
-            BottomEntry("notifications", "Alerts", Icons.Filled.Notifications),
-            BottomEntry("__more", "More", Icons.Filled.MoreHoriz),
-        )
-        else -> listOf(
-            BottomEntry("home", "Overview", Icons.Filled.Home),
-            BottomEntry("resource/students", "Students", Icons.Filled.Groups),
-            BottomEntry("attendance", "Attendance", Icons.Filled.CheckCircle),
-            BottomEntry("resource/marks", "Results", Icons.Filled.Grading),
-            BottomEntry("__more", "More", Icons.Filled.MoreHoriz),
-        )
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val wide = LocalConfiguration.current.screenWidthDp >= 840
+    val backStack by nav.currentBackStackEntryAsState()
+    val currentRoute = backStack?.destination?.route.orEmpty()
+
+    var unreadCount by remember { mutableIntStateOf(0) }
+    var activeSupportGrant by remember { mutableStateOf(false) }
+    var pendingDeletion by remember { mutableStateOf<JsonObject?>(null) }
+    var showDeletionDialog by remember { mutableStateOf(false) }
+    var showAskDialog by remember { mutableStateOf(false) }
+
+    val role = me.role.orEmpty().lowercase(Locale.US)
+    val isStaffPortal = role in listOf("school_admin", "principal", "teacher", "finance_staff")
+    val isAdmin = role == "school_admin"
+
+    BackHandler(enabled = drawerState.isOpen) {
+        scope.launch { drawerState.close() }
     }
 
-    val backStack by nav.currentBackStackEntryAsState()
-    val currentRoute = backStack?.destination?.route
+    LaunchedEffect(me.id, me.school?.schoolId, currentRoute) {
+        unreadCount = runCatching {
+            val res = container.repo.notifications(mapOf("page" to "1", "page_size" to "30"))
+            res.int("unread_count")
+                ?: res.objects("data").count { it.bool("read") == false || it.string("read_at").isNullOrBlank() }
+        }.getOrDefault(0)
+    }
+
+    LaunchedEffect(me.id, me.school?.schoolId, isAdmin) {
+        if (isAdmin && me.school != null) {
+            pendingDeletion = runCatching {
+                val res = container.repo.deletionApproval()
+                val req = res.objects("requests").firstOrNull {
+                    it.string("status") in listOf("PENDING", "PENDING_APPROVAL", "AWAITING_APPROVAL")
+                } ?: res.takeIf { it.string("status") in listOf("PENDING", "PENDING_APPROVAL", "AWAITING_APPROVAL") }
+                req
+            }.getOrNull()
+            activeSupportGrant = runCatching {
+                container.repo.supportAccess().objects("grants").any {
+                    !it.nonBlank("approved_by").isNullOrBlank() && it.nonBlank("revoked_at").isNullOrBlank()
+                }
+            }.getOrDefault(false)
+        } else {
+            pendingDeletion = null
+            activeSupportGrant = false
+        }
+    }
 
     LaunchedEffect(pendingRoute) {
-        val route = pendingRoute ?: return@LaunchedEffect
-        val target = when {
-            route.startsWith("r/") -> route.removePrefix("r/").let { "resource/$it" }
-            route.startsWith("platform") -> route
-            route.startsWith("parent/children/") -> route
-            route.isBlank() -> "home"
-            else -> route.removePrefix("/")
-        }
-        runCatching { nav.navigate(target) }
+        val target = normalizeRoute(pendingRoute) ?: return@LaunchedEffect
+        nav.navigate(target) { launchSingleTop = true }
         onRouteConsumed()
     }
 
-    if (showSignOutConfirm) {
-        AlertDialog(
-            onDismissRequest = { showSignOutConfirm = false },
-            title = { Text("Sign out of Vidyalayaa?") },
-            text = { Text("You can sign back in anytime directly inside the app.") },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showSignOutConfirm = false
-                        vm.signOut()
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.brand.dangerInk,
-                        contentColor = Color.White,
-                    ),
-                ) {
-                    Text("Sign Out")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showSignOutConfirm = false }) { Text("Cancel") }
-            },
-        )
-    }
-
-    if (showSupportDialog) {
-        SupportContactDialog(
-            onDismiss = { showSupportDialog = false },
-            onOpenSupportRequests = if (isAdminOrPrincipal) {
-                {
-                    showSupportDialog = false
-                    nav.navigate("support")
-                }
-            } else null,
-        )
-    }
-
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            ModalDrawerSheet(
-                drawerContainerColor = MaterialTheme.brand.surface,
-                modifier = Modifier.fillMaxWidth(0.86f),
-            ) {
-                DrawerHeader(me = me, onSwitch = { id -> vm.selectSchool(id); scope.launch { drawerState.close() } })
-                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.brand.line)
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 20.dp)) {
-                    menu.forEach { entry ->
-                        NavigationDrawerItem(
-                            label = { Text(entry.label) },
-                            icon = { Icon(entry.icon, contentDescription = null) },
-                            selected = currentRoute == entry.route,
-                            onClick = {
-                                scope.launch { drawerState.close() }
-                                nav.navigate(entry.route) {
-                                    launchSingleTop = true
-                                    popUpTo(nav.graph.startDestinationId) { saveState = false }
-                                }
-                            },
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = NavigationDrawerItemDefaults.colors(
-                                selectedContainerColor = MaterialTheme.brand.accentSoft,
-                                selectedTextColor = MaterialTheme.brand.accentInk,
-                            ),
-                        )
-                    }
-                    if (isAdminOrPrincipal) {
-                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.brand.line)
-                        NavigationDrawerItem(
-                            label = { Text("School information") },
-                            icon = { Icon(Icons.Filled.School, contentDescription = null) },
-                            selected = currentRoute == "school-info",
-                            onClick = { scope.launch { drawerState.close() }; nav.navigate("school-info") },
-                            modifier = Modifier.padding(horizontal = 10.dp),
-                            shape = RoundedCornerShape(12.dp),
-                        )
-                        NavigationDrawerItem(
-                            label = { Text("School exports") },
-                            icon = { Icon(Icons.Filled.Download, contentDescription = null) },
-                            selected = currentRoute == "exports",
-                            onClick = { scope.launch { drawerState.close() }; nav.navigate("exports") },
-                            modifier = Modifier.padding(horizontal = 10.dp),
-                            shape = RoundedCornerShape(12.dp),
-                        )
-                    }
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.brand.line)
-                    NavigationDrawerItem(
-                        label = { Text("Profile & account") },
-                        icon = { Icon(Icons.Filled.Person, contentDescription = null) },
-                        selected = currentRoute == "profile",
-                        onClick = { scope.launch { drawerState.close() }; nav.navigate("profile") },
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                        shape = RoundedCornerShape(12.dp),
-                    )
-                    NavigationDrawerItem(
-                        label = { Text("Account settings") },
-                        icon = { Icon(Icons.Filled.Key, contentDescription = null) },
-                        selected = currentRoute == "account",
-                        onClick = { scope.launch { drawerState.close() }; nav.navigate("account") },
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                        shape = RoundedCornerShape(12.dp),
-                    )
-                    NavigationDrawerItem(
-                        label = { Text("Security & sessions") },
-                        icon = { Icon(Icons.Filled.VerifiedUser, contentDescription = null) },
-                        selected = currentRoute == "security",
-                        onClick = { scope.launch { drawerState.close() }; nav.navigate("security") },
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                        shape = RoundedCornerShape(12.dp),
-                    )
-                    NavigationDrawerItem(
-                        label = { Text("Settings") },
-                        icon = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                        selected = currentRoute == "settings",
-                        onClick = { scope.launch { drawerState.close() }; nav.navigate("settings") },
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                        shape = RoundedCornerShape(12.dp),
-                    )
-                    NavigationDrawerItem(
-                        label = { Text("Explore Vidyalayaa") },
-                        icon = { Icon(Icons.Filled.Explore, contentDescription = null) },
-                        selected = false,
-                        onClick = {
-                            scope.launch { drawerState.close() }
-                            onOpenExplore()
-                        },
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                        shape = RoundedCornerShape(12.dp),
-                    )
-
-                    // Website-parity sidebar support card ("A little help goes a long way.")
-                    Surface(
-                        color = MaterialTheme.brand.surfaceMuted,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Text(
-                                text = "A little help goes a long way.",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.brand.ink,
-                            )
-                            Text(
-                                text = SUPPORT_EMAIL,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.brand.muted,
-                            )
-                            OutlinedButton(
-                                onClick = {
-                                    scope.launch { drawerState.close() }
-                                    showSupportDialog = true
-                                },
-                                shape = RoundedCornerShape(10.dp),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 4.dp),
-                            ) {
-                                Text("Let's talk ->")
-                            }
-                        }
-                    }
-
-                    NavigationDrawerItem(
-                        label = { Text("Sign out") },
-                        icon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null) },
-                        selected = false,
-                        onClick = {
-                            scope.launch { drawerState.close() }
-                            showSignOutConfirm = true
-                        },
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                        shape = RoundedCornerShape(12.dp),
-                    )
-                }
-            }
+    IdleSessionWarning(
+        idleExpiresAt = me.idleExpiresAt,
+        onStaySignedIn = {
+            vm.reportActivity()
+            vm.refreshMe()
         },
-    ) {
+        onSignOut = { vm.signOut() },
+    )
+
+    if (showAskDialog) {
+        AskVidyalayaaDialog(
+            container = container,
+            me = me,
+            nav = nav,
+            onDismiss = { showAskDialog = false },
+        )
+    }
+
+    val deletionObj = pendingDeletion
+    if (showDeletionDialog && deletionObj != null) {
+        SchoolDeletionApprovalDialog(
+            container = container,
+            request = deletionObj,
+            onDismiss = { showDeletionDialog = false },
+            onResolved = {
+                showDeletionDialog = false
+                pendingDeletion = null
+                vm.refreshMe()
+            },
+        )
+    }
+
+    val drawerEntries = remember(me, unreadCount) { buildDrawerEntries(me, unreadCount) }
+    val bottomTabs = remember(me) { buildBottomTabs(me) }
+
+    fun navigateTo(route: String) {
+        vm.reportActivity()
+        nav.navigate(route) { launchSingleTop = true }
+        if (!wide) {
+            scope.launch { drawerState.close() }
+        }
+    }
+
+    val drawerBody: @Composable () -> Unit = {
+        SchoolDrawerContent(
+            me = me,
+            currentRoute = currentRoute,
+            entries = drawerEntries,
+            wide = wide,
+            onNavigate = ::navigateTo,
+            onSwitchSchool = { vm.selectSchool(it) },
+            onSwitchToPlatform = if (me.isSuperAdmin) ({
+                scope.launch {
+                    if (!wide) drawerState.close()
+                    vm.setPlatformConsoleMode(true)
+                }
+            }) else null,
+            onExplore = {
+                scope.launch {
+                    if (!wide) drawerState.close()
+                    onOpenExplore()
+                }
+            },
+            onSignOut = { vm.signOut() },
+        )
+    }
+
+    val mainScaffold: @Composable () -> Unit = {
         Scaffold(
-            containerColor = MaterialTheme.brand.canvas,
+            containerColor = palette.canvas,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
-                TopBar(
-                    me = me,
+                ShellTopBar(
+                    title = me.school?.schoolName ?: "Vidyalayaa",
+                    subtitle = role.roleLabel(),
+                    showMenu = !wide,
                     offline = offline,
+                    initials = me.fullName.initials(),
                     themeMode = themeMode,
-                    onThemeChange = { vm.setThemeMode(it) },
+                    unreadCount = unreadCount,
+                    showSearch = me.can("students.read") || me.can("assignments.read"),
+                    showAsk = isStaffPortal,
                     onMenu = { scope.launch { drawerState.open() } },
-                    onNotifications = { nav.navigate("notifications") },
-                    onProfile = { nav.navigate("profile") },
+                    onSearch = {
+                        when {
+                            (role == "school_admin" || role == "principal") && me.can("students.read") -> navigateTo("directory")
+                            me.can("students.read") -> navigateTo("resource/students")
+                            me.can("assignments.read") -> navigateTo("materials")
+                            else -> showAskDialog = true
+                        }
+                    },
+                    onAsk = { showAskDialog = true },
+                    onThemeChange = { vm.setThemeMode(it) },
+                    onNotifications = { navigateTo("notifications") },
+                    onProfile = { navigateTo("profile") },
                 )
             },
             bottomBar = {
                 NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = palette.surface,
+                    contentColor = palette.ink,
                     tonalElevation = 0.dp,
                 ) {
-                    bottom.forEach { entry ->
+                    bottomTabs.forEach { tab ->
+                        val selected = !tab.opensDrawer && isTabSelected(tab.route, currentRoute)
                         NavigationBarItem(
-                            selected = currentRoute == entry.route,
+                            selected = selected,
                             onClick = {
-                                if (entry.route == "__more") {
+                                if (tab.opensDrawer) {
                                     scope.launch { drawerState.open() }
                                 } else {
-                                    nav.navigate(entry.route) {
-                                        launchSingleTop = true
-                                        popUpTo(nav.graph.startDestinationId) { saveState = true }
-                                        restoreState = true
-                                    }
+                                    navigateTo(tab.route)
                                 }
                             },
-                            icon = { Icon(entry.icon, contentDescription = entry.label) },
-                            label = { Text(entry.label, maxLines = 1) },
+                            icon = { Icon(tab.icon, contentDescription = tab.label, modifier = Modifier.size(21.dp)) },
+                            label = {
+                                Text(
+                                    tab.label,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    fontSize = 11.sp,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                                )
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = palette.ink,
+                                selectedTextColor = palette.ink,
+                                indicatorColor = palette.accent.copy(alpha = 0.42f),
+                                unselectedIconColor = palette.muted,
+                                unselectedTextColor = palette.muted,
+                            ),
                         )
                     }
                 }
             },
-        ) { padding ->
-            Box(
-                Modifier
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
                     .fillMaxSize()
-                    .padding(padding)
-                    .consumeWindowInsets(padding),
+                    .padding(innerPadding),
             ) {
-                AppNavHost(container, vm, me, nav)
+                if (offline) {
+                    ShellBanner(
+                        title = "Offline mode active",
+                        message = "Showing saved campus data until your connection returns.",
+                        bg = palette.warningSoft,
+                        ink = palette.warningInk,
+                    )
+                }
+                if (deletionObj != null) {
+                    ShellBanner(
+                        title = "School deletion approval pending",
+                        message = deletionObj.string("reason")?.takeIf { it.isNotBlank() }
+                            ?: "Platform operations requested final administrator confirmation.",
+                        bg = palette.dangerSoft,
+                        ink = palette.dangerInk,
+                        actionLabel = "Review",
+                        onAction = { showDeletionDialog = true },
+                    )
+                }
+                if (activeSupportGrant) {
+                    ShellBanner(
+                        title = "Support access active",
+                        message = "A Vidyalayaa engineer currently has time-limited support access.",
+                        bg = palette.accentSoft,
+                        ink = palette.accentInk,
+                        actionLabel = "Manage",
+                        onAction = { navigateTo("support") },
+                    )
+                }
+                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                    AppNavHost(
+                        container = container,
+                        vm = vm,
+                        me = me,
+                        nav = nav,
+                    )
+                }
             }
+        }
+    }
+
+    if (wide) {
+        PermanentNavigationDrawer(
+            drawerContent = {
+                PermanentDrawerSheet(
+                    modifier = Modifier.width(284.dp),
+                    drawerContainerColor = palette.surface,
+                    windowInsets = WindowInsets(0, 0, 0, 0),
+                ) {
+                    drawerBody()
+                }
+            },
+            content = mainScaffold,
+        )
+    } else {
+        ModalNavigationDrawer(
+            drawerState = drawerState,
+            drawerContent = {
+                ModalDrawerSheet(
+                    modifier = Modifier.width(292.dp),
+                    drawerContainerColor = palette.surface,
+                    windowInsets = WindowInsets(0, 0, 0, 0),
+                ) {
+                    drawerBody()
+                }
+            },
+            content = mainScaffold,
+        )
+    }
+}
+
+@Composable
+private fun ShellTopBar(
+    title: String,
+    subtitle: String,
+    showMenu: Boolean,
+    offline: Boolean,
+    initials: String,
+    themeMode: String,
+    unreadCount: Int,
+    showSearch: Boolean,
+    showAsk: Boolean,
+    onMenu: () -> Unit,
+    onSearch: () -> Unit,
+    onAsk: () -> Unit,
+    onThemeChange: (String) -> Unit,
+    onNotifications: () -> Unit,
+    onProfile: () -> Unit,
+) {
+    val palette = MaterialTheme.brand
+    Surface(
+        color = palette.surface,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().statusBarsPadding()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 58.dp)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (showMenu) {
+                    IconButton(onClick = onMenu) {
+                        Icon(Icons.Rounded.Menu, contentDescription = "Open menu", tint = palette.ink)
+                    }
+                } else {
+                    Spacer(Modifier.width(8.dp))
+                }
+                Column(modifier = Modifier.weight(1f).padding(end = 4.dp)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = palette.ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = if (offline) "$subtitle • Offline" else subtitle,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (offline) palette.warningInk else palette.muted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (showSearch) {
+                    IconButton(onClick = onSearch, modifier = Modifier.size(38.dp)) {
+                        Icon(Icons.Rounded.Search, contentDescription = "Search directory", tint = palette.ink)
+                    }
+                }
+                if (showAsk) {
+                    IconButton(onClick = onAsk, modifier = Modifier.size(38.dp)) {
+                        Icon(Icons.Rounded.AutoAwesome, contentDescription = "Ask Vidyalayaa", tint = palette.accentInk)
+                    }
+                }
+                ThemeToggleButton(themeMode = themeMode, onChangeTheme = onThemeChange)
+                IconButton(onClick = onNotifications, modifier = Modifier.size(40.dp)) {
+                    BadgedBox(
+                        badge = {
+                            if (unreadCount > 0) {
+                                Badge(containerColor = palette.dangerInk, contentColor = Color.White) {
+                                    Text(if (unreadCount > 99) "99+" else unreadCount.toString(), fontSize = 9.sp)
+                                }
+                            }
+                        },
+                    ) {
+                        Icon(Icons.Rounded.Notifications, contentDescription = "Notifications", tint = palette.ink)
+                    }
+                }
+                Spacer(Modifier.width(2.dp))
+                Surface(
+                    shape = CircleShape,
+                    color = palette.accent,
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onProfile),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            initials,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = palette.onAccent,
+                        )
+                    }
+                }
+                Spacer(Modifier.width(4.dp))
+            }
+            HorizontalDivider(color = palette.line, thickness = 1.dp)
+        }
+    }
+}
+
+@Composable
+private fun SchoolDrawerContent(
+    me: Me,
+    currentRoute: String,
+    entries: List<DrawerEntry>,
+    wide: Boolean,
+    onNavigate: (String) -> Unit,
+    onSwitchSchool: (String) -> Unit,
+    onSwitchToPlatform: (() -> Unit)?,
+    onExplore: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    val palette = MaterialTheme.brand
+    Column(
+        modifier = Modifier
+            .fillMaxHeight()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .verticalScroll(rememberScrollState()),
+    ) {
+        DrawerHeader(me = me, onSwitch = onSwitchSchool)
+        if (onSwitchToPlatform != null) {
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = palette.accentSoft,
+                border = BorderStroke(1.dp, palette.accentInk.copy(alpha = 0.25f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 4.dp)
+                    .clickable(onClick = onSwitchToPlatform),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(Icons.Rounded.SwapHoriz, null, tint = palette.accentInk, modifier = Modifier.size(18.dp))
+                    Text(
+                        "Switch to Platform Console",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = palette.accentInk,
+                    )
+                }
+            }
+        }
+        HorizontalDivider(color = palette.line, modifier = Modifier.padding(vertical = 8.dp))
+
+        val grouped = entries.groupBy { it.group }
+        grouped.forEach { (group, items) ->
+            Text(
+                text = group.uppercase(Locale.US),
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.muted,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.9.sp,
+                modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
+            )
+            items.forEach { entry ->
+                val selected = isTabSelected(entry.route, currentRoute)
+                NavigationDrawerItem(
+                    selected = selected,
+                    onClick = { onNavigate(entry.route) },
+                    icon = { Icon(entry.icon, null, modifier = Modifier.size(20.dp)) },
+                    label = {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(entry.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (entry.badgeCount > 0) {
+                                Surface(shape = CircleShape, color = palette.dangerInk) {
+                                    Text(
+                                        entry.badgeCount.toString(),
+                                        color = Color.White,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                                    )
+                                }
+                            }
+                        }
+                    },
+                    colors = NavigationDrawerItemDefaults.colors(
+                        selectedContainerColor = palette.accent.copy(alpha = 0.28f),
+                        selectedIconColor = palette.ink,
+                        selectedTextColor = palette.ink,
+                        unselectedIconColor = palette.muted,
+                        unselectedTextColor = palette.ink,
+                    ),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
+                )
+            }
+        }
+
+        HorizontalDivider(color = palette.line, modifier = Modifier.padding(vertical = 8.dp))
+        NavigationDrawerItem(
+            selected = false,
+            onClick = onExplore,
+            icon = { Icon(Icons.Rounded.Explore, null, modifier = Modifier.size(20.dp)) },
+            label = { Text("Explore Vidyalayaa") },
+            colors = NavigationDrawerItemDefaults.colors(
+                unselectedIconColor = palette.muted,
+                unselectedTextColor = palette.ink,
+            ),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
+        )
+        NavigationDrawerItem(
+            selected = false,
+            onClick = onSignOut,
+            icon = { Icon(Icons.AutoMirrored.Rounded.ExitToApp, null, tint = palette.dangerInk, modifier = Modifier.size(20.dp)) },
+            label = { Text("Sign out", color = palette.dangerInk, fontWeight = FontWeight.Medium) },
+            colors = NavigationDrawerItemDefaults.colors(
+                unselectedIconColor = palette.dangerInk,
+                unselectedTextColor = palette.dangerInk,
+            ),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
+        )
+        if (!wide) {
+            Spacer(Modifier.height(16.dp))
         }
     }
 }
 
 @Composable
 private fun DrawerHeader(me: Me, onSwitch: (String) -> Unit) {
+    val palette = MaterialTheme.brand
     var expanded by remember { mutableStateOf(false) }
-    Column(Modifier.padding(horizontal = 18.dp, vertical = 20.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(44.dp).background(Lime, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            BrandMark(size = 34.dp)
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    me.fullName.initials(),
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    "vidyalayaa.",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = palette.ink,
                 )
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(me.fullName.ifBlank { "Vidyalayaa user" }, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    me.role?.roleLabel() ?: me.platformRole?.roleLabel() ?: "No role",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    me.fullName.ifBlank { me.email },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.muted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(12.dp))
         Surface(
             shape = RoundedCornerShape(14.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.fillMaxWidth(),
+            color = palette.surfaceMuted,
+            border = BorderStroke(1.dp, palette.line),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(enabled = me.memberships.size > 1) { expanded = true },
         ) {
-            Column {
-                Row(
-                    Modifier.fillMaxWidth().padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Icons.Filled.School, contentDescription = null, tint = LimeDark, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            me.school?.schoolName ?: "Select school",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            me.school?.timezone ?: "",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    if (me.memberships.size > 1) {
-                        TextButton(onClick = { expanded = true }) { Text("Switch") }
-                    }
+            Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        me.school?.schoolName ?: "Platform Console",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = palette.ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        me.role.orEmpty().ifBlank { me.platformRole.orEmpty() }.roleLabel(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.accentInk,
+                    )
                 }
                 if (me.memberships.size > 1) {
-                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                        me.memberships.forEach { membership: Membership ->
-                            DropdownMenuItem(
-                                text = { Text("${membership.schoolName} · ${membership.role.roleLabel()}") },
-                                onClick = { expanded = false; onSwitch(membership.schoolId) },
-                            )
-                        }
-                    }
+                    Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Switch school", tint = palette.muted)
+                }
+            }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                me.memberships.forEach { m ->
+                    DropdownMenuItem(
+                        text = {
+                            Column {
+                                Text(m.schoolName, fontWeight = FontWeight.SemiBold)
+                                Text(m.role.roleLabel(), style = MaterialTheme.typography.bodySmall, color = palette.muted)
+                            }
+                        },
+                        onClick = {
+                            expanded = false
+                            if (m.schoolId != me.school?.schoolId) onSwitch(m.schoolId)
+                        },
+                    )
                 }
             }
         }
@@ -618,76 +815,175 @@ private fun DrawerHeader(me: Me, onSwitch: (String) -> Unit) {
 }
 
 @Composable
-private fun TopBar(
-    me: Me,
-    offline: Boolean,
-    themeMode: String,
-    onThemeChange: (String) -> Unit,
-    onMenu: () -> Unit,
-    onNotifications: () -> Unit,
-    onProfile: () -> Unit,
+private fun ShellBanner(
+    title: String,
+    message: String,
+    bg: Color,
+    ink: Color,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null,
 ) {
-    Surface(color = MaterialTheme.brand.surface, tonalElevation = 0.dp) {
-        Column(modifier = Modifier.statusBarsPadding()) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                IconButton(onClick = onMenu) { Icon(Icons.Filled.Menu, contentDescription = "Menu") }
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        me.school?.schoolName ?: "Vidyalayaa",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.brand.ink,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        (me.role ?: me.platformRole).orEmpty().roleLabel() +
-                            if (offline) " · Offline" else "",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (offline) MaterialTheme.brand.dangerInk else MaterialTheme.brand.muted,
-                    )
-                }
-                ThemeToggleButton(
-                    themeMode = themeMode,
-                    onChangeTheme = onThemeChange,
-                    tint = MaterialTheme.brand.muted,
-                )
-                IconButton(onClick = onNotifications) {
-                    Icon(Icons.Filled.Notifications, contentDescription = "Notifications")
-                }
-                IconButton(onClick = onProfile) {
-                    Box(
-                        Modifier.size(34.dp).background(MaterialTheme.brand.accent, CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            me.fullName.initials(),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.brand.onAccent,
-                        )
-                    }
-                }
+    Surface(color = bg, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(Icons.Rounded.WarningAmber, null, tint = ink, modifier = Modifier.size(18.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = ink)
+                Text(message, style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.9f), maxLines = 2)
             }
-            HorizontalDivider(color = MaterialTheme.brand.line)
-            if (offline) {
-                Box(
-                    Modifier.fillMaxWidth().background(MaterialTheme.brand.dangerSoft)
-                        .padding(vertical = 4.dp),
+            if (actionLabel != null && onAction != null) {
+                OutlinedButton(
+                    onClick = onAction,
+                    border = BorderStroke(1.dp, ink.copy(alpha = 0.45f)),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 ) {
-                    Text(
-                        "You're offline — showing saved data",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.brand.dangerInk,
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    )
+                    Text(actionLabel, style = MaterialTheme.typography.labelMedium, color = ink)
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SchoolDeletionApprovalDialog(
+    container: AppContainer,
+    request: JsonObject,
+    onDismiss: () -> Unit,
+    onResolved: () -> Unit,
+) {
+    val palette = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    val jobId = request.string("id").orEmpty()
+    var code by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    fun submit(approve: Boolean) {
+        scope.launch {
+            busy = true
+            error = null
+            try {
+                if (approve) {
+                    val factor = container.auth.loadFactors().firstOrNull { it.verified }
+                        ?: error("Verify with an authenticator app first to approve permanent school deletion.")
+                    val challenge = container.auth.challengeMfa(factor.id)
+                    container.auth.verifyMfa(factor.id, challenge, code)
+                }
+                container.repo.respondDeletionApproval(
+                    jobId,
+                    buildJsonObject { put("decision", if (approve) "APPROVE" else "DECLINE") },
+                )
+                onResolved()
+            } catch (t: Throwable) {
+                error = t.friendlyMessage()
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text("Confirm school deletion request", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    "Platform administration initiated offboarding/deletion for this school. Approving starts permanent data purging after the cooling-off window; declining cancels the request.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.muted,
+                )
+                request.string("reason")?.takeIf { it.isNotBlank() }?.let { reason ->
+                    Surface(shape = RoundedCornerShape(10.dp), color = palette.surfaceMuted) {
+                        Text(reason, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(10.dp))
+                    }
+                }
+                OutlinedTextField(
+                    value = code,
+                    onValueChange = { code = it.filter(Char::isDigit).take(6); error = null },
+                    label = { Text("6-digit authenticator code (required to approve)") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                error?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.dangerInk)
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { submit(true) },
+                enabled = !busy && code.length == 6 && jobId.isNotBlank(),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.dangerInk, contentColor = Color.White),
+            ) {
+                Text(if (busy) "Working…" else "Approve deletion")
+            }
+        },
+        dismissButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                TextButton(onClick = onDismiss, enabled = !busy) { Text("Close") }
+                OutlinedButton(onClick = { submit(false) }, enabled = !busy && jobId.isNotBlank()) {
+                    Text("Decline", color = palette.ink)
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun IdleSessionWarning(
+    idleExpiresAt: String?,
+    onStaySignedIn: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    val palette = MaterialTheme.brand
+    val deadlineMs = remember(idleExpiresAt) {
+        idleExpiresAt?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
+    }
+    var remainingSec by remember(deadlineMs) { mutableIntStateOf(Int.MAX_VALUE) }
+
+    LaunchedEffect(deadlineMs) {
+        if (deadlineMs == null) {
+            remainingSec = Int.MAX_VALUE
+            return@LaunchedEffect
+        }
+        while (true) {
+            val left = ((deadlineMs - System.currentTimeMillis()) / 1000L).toInt()
+            remainingSec = left
+            if (left <= 0) {
+                onSignOut()
+                break
+            }
+            delay(1000L)
+        }
+    }
+
+    if (deadlineMs != null && remainingSec in 1..60) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Session timing out", fontWeight = FontWeight.Bold) },
+            text = {
+                Text(
+                    "For your account security, this session will sign out automatically in ${remainingSec}s unless you choose to stay signed in.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.muted,
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = onStaySignedIn,
+                    colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                ) {
+                    Text("Stay signed in", fontWeight = FontWeight.SemiBold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = onSignOut) { Text("Sign out now", color = palette.dangerInk) }
+            },
+        )
     }
 }
 
@@ -698,101 +994,123 @@ private fun AppNavHost(
     me: Me,
     nav: NavHostController,
 ) {
-    val parent = me.role == "parent"
-    val start = if (parent) "parent" else "home"
-    NavHost(navController = nav, startDestination = start) {
+    NavHost(navController = nav, startDestination = "home") {
         composable("home") { HomeScreen(container, me, nav) }
         composable("parent") { ParentHomeScreen(container, me, nav) }
-        composable("student") { StudentLearningScreen(container, me, nav) }
+        composable("student") { StudentLearningScreen(container, me, nav, initialTab = "learning") }
+        composable("student/learning") { StudentLearningScreen(container, me, nav, initialTab = "learning") }
+        composable("student/academics") { StudentLearningScreen(container, me, nav, initialTab = "learning") }
+        composable("student/profile") { StudentLearningScreen(container, me, nav, initialTab = "profile") }
+        composable("student/results") { ResultsScreen(container, me, nav) }
+        composable("student-home") { StudentHomeScreen(container, me, nav) }
+
+        composable("directory") { StudentDirectoryScreen(container, me, nav) }
+        composable("academics") { AcademicsScreen(container, me, nav) }
+        composable("academic-years") { AcademicYearsScreen(container, me, nav) }
+        composable("teacher/roster") { TeacherRosterScreen(container, me, nav) }
         composable(
-            "resource/{resource}",
-            arguments = listOf(navArgument("resource") { type = NavType.StringType }),
+            route = "teacher/assessments/{kind}",
+            arguments = listOf(navArgument("kind") { type = NavType.StringType }),
         ) { entry ->
-            val resource = entry.arguments?.getString("resource").orEmpty()
-            ResourceListScreen(container, me, resource, nav)
+            val kind = entry.arguments?.getString("kind").orEmpty().ifBlank { "SUBJECT_TEST" }
+            TeacherAssessmentsScreen(container, me, kind, nav)
         }
-        composable(
-            "resource-detail/{resource}/{id}",
-            arguments = listOf(
-                navArgument("resource") { type = NavType.StringType },
-                navArgument("id") { type = NavType.StringType },
-            ),
-        ) { entry ->
-            val resource = entry.arguments?.getString("resource").orEmpty()
-            val id = entry.arguments?.getString("id").orEmpty()
-            ResourceDetailScreen(container, me, resource, id, nav)
-        }
+        composable("subject-tests") { TeacherAssessmentsScreen(container, me, "SUBJECT_TEST", nav) }
+        composable("official-results") { ResultsScreen(container, me, nav) }
+
         composable("attendance") { AttendanceScreen(container, me, nav) }
+        composable("attendance-calendar") { AttendanceCalendarScreen(container, me, nav) }
+        composable("attendance-history") { AttendanceHistoryScreen(container, me, nav) }
         composable(
-            "attendance/class/{classId}",
+            route = "attendance/class/{classId}",
             arguments = listOf(navArgument("classId") { type = NavType.StringType }),
         ) { entry ->
-            AttendanceClassScreen(
-                container,
-                me,
-                entry.arguments?.getString("classId").orEmpty(),
-                nav,
-            )
+            AttendanceClassScreen(container, me, entry.arguments?.getString("classId").orEmpty(), nav)
         }
-        composable("attendance-calendar") { AttendanceCalendarScreen(container, me, nav) }
+
+        composable("calendar") { CalendarScreen(container, me, nav) }
+        composable("timetable") { TimetableScreen(container, me, nav) }
+        composable("homework") { HomeworkScreen(container, me, nav) }
+        composable("materials") { MaterialsScreen(container, me, nav) }
         composable("results") { ResultsScreen(container, me, nav) }
         composable(
-            "result-student/{examId}/{studentId}",
+            route = "result-student/{examId}/{studentId}",
             arguments = listOf(
                 navArgument("examId") { type = NavType.StringType },
                 navArgument("studentId") { type = NavType.StringType },
             ),
         ) { entry ->
             ResultStudentScreen(
-                container,
-                entry.arguments?.getString("examId").orEmpty(),
-                entry.arguments?.getString("studentId").orEmpty(),
-                nav,
+                container = container,
+                me = me,
+                examId = entry.arguments?.getString("examId").orEmpty(),
+                studentId = entry.arguments?.getString("studentId").orEmpty(),
+                nav = nav,
             )
         }
         composable("intelligence") { IntelligenceScreen(container, me, nav) }
         composable("fees") { FeesScreen(container, me, nav) }
         composable(
-            "fee-student/{id}",
+            route = "fee-student/{id}",
             arguments = listOf(navArgument("id") { type = NavType.StringType }),
         ) { entry ->
             FeeStudentScreen(container, me, entry.arguments?.getString("id").orEmpty(), nav)
         }
-        composable("timetable") { TimetableScreen(container, me, nav) }
-        composable("calendar") { CalendarScreen(container, me, nav) }
-        composable("homework") { HomeworkScreen(container, me, nav) }
-        composable("materials") { MaterialsScreen(container, me, nav) }
         composable("notifications") { NotificationsScreen(container, me, nav) }
-        composable("members") { MembersScreen(container, me, nav) }
-        composable("invitations") { InvitationsScreen(container, me, nav) }
-        composable("reports") { ReportsScreen(container, me, nav) }
-        composable("corrections") { CorrectionsScreen(container, me, nav) }
-        composable("devices") { DevicesScreen(container, me, nav) }
-        composable("audit") { AuditScreen(container, me, nav) }
-        composable("support") { SupportScreen(container, me, nav) }
-        composable("profile") { ProfileScreen(container, vm, me, nav) }
-        composable("account") { AccountSettingsScreen(container, vm, me, nav) }
-        composable("settings") { SettingsScreen(container, vm, me, nav) }
-        composable("security") { SecurityScreen(container, me, nav) }
-        composable("exports") { SchoolExportsScreen(container, me, nav) }
-        composable("school-info") { SchoolInfoScreen(container, me, nav) }
+
         composable(
-            "parent-section/{childId}/{section}",
+            route = "parent-section/{childId}/{section}",
             arguments = listOf(
                 navArgument("childId") { type = NavType.StringType },
                 navArgument("section") { type = NavType.StringType },
             ),
         ) { entry ->
             ParentSectionScreen(
-                container,
-                me,
-                entry.arguments?.getString("childId").orEmpty(),
-                entry.arguments?.getString("section").orEmpty(),
-                nav,
+                container = container,
+                me = me,
+                childId = entry.arguments?.getString("childId").orEmpty(),
+                section = entry.arguments?.getString("section").orEmpty(),
+                nav = nav,
             )
         }
+
         composable(
-            "platform/{section}",
+            route = "resource/{resource}",
+            arguments = listOf(navArgument("resource") { type = NavType.StringType }),
+        ) { entry ->
+            ResourceListScreen(container, me, entry.arguments?.getString("resource").orEmpty(), nav)
+        }
+        composable(
+            route = "resource/{resource}/{id}",
+            arguments = listOf(
+                navArgument("resource") { type = NavType.StringType },
+                navArgument("id") { type = NavType.StringType },
+            ),
+        ) { entry ->
+            ResourceDetailScreen(
+                container = container,
+                me = me,
+                resource = entry.arguments?.getString("resource").orEmpty(),
+                id = entry.arguments?.getString("id").orEmpty(),
+                nav = nav,
+            )
+        }
+
+        composable("members") { MembersScreen(container, me, nav) }
+        composable("invitations") { InvitationsScreen(container, me, nav) }
+        composable("corrections") { CorrectionsScreen(container, me, nav) }
+        composable("devices") { DevicesScreen(container, me, nav) }
+        composable("reports") { ReportsScreen(container, me, nav) }
+        composable("audit") { AuditScreen(container, me, nav) }
+        composable("school-info") { SchoolInfoScreen(container, me, nav) }
+        composable("support") { SupportScreen(container, me, nav) }
+        composable("exports") { SchoolExportsScreen(container, me, nav) }
+        composable("profile") { ProfileScreen(container, vm, me, nav) }
+        composable("account") { AccountSettingsScreen(container, vm, me, nav) }
+        composable("settings") { SettingsScreen(container, vm, me, nav) }
+        composable("security") { SecurityScreen(container, me, nav) }
+        composable(
+            route = "platform/{section}",
             arguments = listOf(navArgument("section") { type = NavType.StringType }),
         ) { entry ->
             PlatformScreen(container, me, entry.arguments?.getString("section").orEmpty(), nav)
@@ -806,103 +1124,468 @@ private fun PlatformShell(
     vm: AppViewModel,
     me: Me,
     offline: Boolean,
-    pendingRoute: String?,
-    onRouteConsumed: () -> Unit,
+    pendingRoute: String? = null,
+    onRouteConsumed: () -> Unit = {},
+    onExitPlatform: (() -> Unit)? = null,
+    onOpenExplore: () -> Unit = {},
 ) {
+    val palette = MaterialTheme.brand
+    val themeMode by vm.themeMode.collectAsStateWithLifecycle()
     val nav = rememberNavController()
-    val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    val entries = listOf(
-        MenuEntry("platform/health", "Overview", Icons.Filled.Home),
-        MenuEntry("platform/schools", "Schools", Icons.Filled.School),
-        MenuEntry("platform/devices", "Device inventory", Icons.Filled.Devices),
-        MenuEntry("platform/plans", "Plans", Icons.Filled.Layers),
-        MenuEntry("platform/support-grants", "Support access", Icons.Filled.VerifiedUser),
-        MenuEntry("platform/support-requests", "Support requests", Icons.Filled.SupportAgent),
-        MenuEntry("platform/notices", "Platform notices", Icons.Filled.Notifications),
-        MenuEntry("platform/audit", "Audit history", Icons.Filled.Layers),
-        MenuEntry("platform/organizations", "Campus groups", Icons.Filled.Groups),
-        MenuEntry("platform/usage", "Usage", Icons.Filled.Assessment),
-        MenuEntry("platform/offboarding", "School closure", Icons.Filled.Folder),
-    )
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val wide = LocalConfiguration.current.screenWidthDp >= 840
     val backStack by nav.currentBackStackEntryAsState()
+    val currentRoute = backStack?.destination?.route.orEmpty()
+    val activeSection = if (currentRoute == "platform/{section}") {
+        backStack?.arguments?.getString("section").orEmpty().ifBlank { "health" }
+    } else {
+        currentRoute
+    }
+
+    if (onExitPlatform != null) {
+        BackHandler(enabled = !drawerState.isOpen && nav.previousBackStackEntry == null) {
+            onExitPlatform()
+        }
+    }
+    BackHandler(enabled = drawerState.isOpen) {
+        scope.launch { drawerState.close() }
+    }
+
     LaunchedEffect(pendingRoute) {
-        val route = pendingRoute ?: return@LaunchedEffect
-        runCatching { nav.navigate(if (route.startsWith("platform")) route else "platform/health") }
+        val target = normalizeRoute(pendingRoute) ?: return@LaunchedEffect
+        val dest = if (target.startsWith("platform/") || target in setOf("account", "security", "settings", "profile")) {
+            target
+        } else {
+            "platform/health"
+        }
+        nav.navigate(dest) { launchSingleTop = true }
         onRouteConsumed()
     }
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            ModalDrawerSheet(Modifier.fillMaxWidth(0.86f)) {
-                DrawerHeader(me, onSwitch = {})
-                Divider(Modifier.padding(vertical = 8.dp))
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 20.dp)) {
-                    entries.forEach { entry ->
-                        NavigationDrawerItem(
-                            label = { Text(entry.label) },
-                            icon = { Icon(entry.icon, contentDescription = null) },
-                            selected = backStack?.destination?.route == entry.route,
-                            onClick = {
-                                scope.launch { drawerState.close() }
-                                nav.navigate(entry.route) { launchSingleTop = true }
-                            },
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
-                            shape = RoundedCornerShape(12.dp),
+
+    IdleSessionWarning(
+        idleExpiresAt = me.idleExpiresAt,
+        onStaySignedIn = {
+            vm.reportActivity()
+            vm.refreshMe()
+        },
+        onSignOut = { vm.signOut() },
+    )
+
+    val sections = remember {
+        listOf(
+            DrawerEntry("platform/health", "Platform Overview", Icons.Rounded.HealthAndSafety, "Operations"),
+            DrawerEntry("platform/schools", "Schools", Icons.Rounded.School, "Tenants"),
+            DrawerEntry("platform/organizations", "Organizations", Icons.Rounded.Business, "Tenants"),
+            DrawerEntry("platform/plans", "Subscription Plans", Icons.Rounded.ReceiptLong, "Tenants"),
+            DrawerEntry("platform/usage", "Tenant Usage", Icons.Rounded.BarChart, "Operations"),
+            DrawerEntry("platform/devices", "Provisioned Devices", Icons.Rounded.Sensors, "Hardware"),
+            DrawerEntry("platform/firmware", "Firmware Releases", Icons.Rounded.SystemUpdateAlt, "Hardware"),
+            DrawerEntry("platform/notifications", "Platform Broadcasts", Icons.Rounded.Notifications, "Operations"),
+            DrawerEntry("platform/support-requests", "Support Tickets", Icons.Rounded.SupportAgent, "Support"),
+            DrawerEntry("platform/support-grants", "Support Grants", Icons.Rounded.VerifiedUser, "Support"),
+            DrawerEntry("platform/offboarding", "School Offboarding", Icons.Rounded.DeleteForever, "Governance"),
+            DrawerEntry("platform/audit", "Platform Audit Log", Icons.Rounded.Policy, "Governance"),
+            DrawerEntry("account", "Account Settings", Icons.Rounded.ManageAccounts, "Account"),
+            DrawerEntry("security", "Security & 2FA", Icons.Rounded.Security, "Account"),
+            DrawerEntry("settings", "App Preferences", Icons.Rounded.Settings, "Account"),
+        )
+    }
+
+    fun navigateTo(route: String) {
+        vm.reportActivity()
+        nav.navigate(route) { launchSingleTop = true }
+        if (!wide) scope.launch { drawerState.close() }
+    }
+
+    val drawerContent: @Composable () -> Unit = {
+        Column(
+            modifier = Modifier
+                .fillMaxHeight()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState()),
+        ) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    BrandMark(size = 34.dp)
+                    Column {
+                        Text("vidyalayaa.", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, color = palette.ink)
+                        Text("Platform Operations", style = MaterialTheme.typography.labelSmall, color = palette.accentInk, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(me.fullName.ifBlank { me.email }, style = MaterialTheme.typography.bodySmall, color = palette.muted)
+            }
+            if (onExitPlatform != null) {
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = palette.accentSoft,
+                    border = BorderStroke(1.dp, palette.accentInk.copy(alpha = 0.25f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 4.dp)
+                        .clickable {
+                            scope.launch {
+                                if (!wide) drawerState.close()
+                                onExitPlatform()
+                            }
+                        },
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Icon(Icons.Rounded.SwapHoriz, null, tint = palette.accentInk, modifier = Modifier.size(18.dp))
+                        Text(
+                            "Switch to school workspace",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = palette.accentInk,
                         )
                     }
-                    Divider(Modifier.padding(vertical = 8.dp))
+                }
+            }
+            HorizontalDivider(color = palette.line, modifier = Modifier.padding(vertical = 8.dp))
+            sections.groupBy { it.group }.forEach { (group, entries) ->
+                Text(
+                    group.uppercase(Locale.US),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.muted,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.9.sp,
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
+                )
+                entries.forEach { entry ->
+                    val selected = currentRoute == entry.route ||
+                        (entry.route.startsWith("platform/") && activeSection == entry.route.removePrefix("platform/"))
                     NavigationDrawerItem(
-                        label = { Text("Sign out") },
-                        icon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null) },
-                        selected = false,
-                        onClick = { vm.signOut() },
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        selected = selected,
+                        onClick = { navigateTo(entry.route) },
+                        icon = { Icon(entry.icon, null, modifier = Modifier.size(20.dp)) },
+                        label = { Text(entry.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        colors = NavigationDrawerItemDefaults.colors(
+                            selectedContainerColor = palette.accent.copy(alpha = 0.28f),
+                            selectedIconColor = palette.ink,
+                            selectedTextColor = palette.ink,
+                            unselectedIconColor = palette.muted,
+                            unselectedTextColor = palette.ink,
+                        ),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
                     )
                 }
             }
-        },
-    ) {
+            HorizontalDivider(color = palette.line, modifier = Modifier.padding(vertical = 8.dp))
+            NavigationDrawerItem(
+                selected = false,
+                onClick = onOpenExplore,
+                icon = { Icon(Icons.Rounded.Explore, null, modifier = Modifier.size(20.dp)) },
+                label = { Text("Explore Vidyalayaa") },
+                colors = NavigationDrawerItemDefaults.colors(unselectedIconColor = palette.muted, unselectedTextColor = palette.ink),
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
+            )
+            NavigationDrawerItem(
+                selected = false,
+                onClick = { vm.signOut() },
+                icon = { Icon(Icons.AutoMirrored.Rounded.ExitToApp, null, tint = palette.dangerInk, modifier = Modifier.size(20.dp)) },
+                label = { Text("Sign out", color = palette.dangerInk, fontWeight = FontWeight.Medium) },
+                colors = NavigationDrawerItemDefaults.colors(unselectedIconColor = palette.dangerInk, unselectedTextColor = palette.dangerInk),
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp),
+            )
+            Spacer(Modifier.height(16.dp))
+        }
+    }
+
+    val platformScaffold: @Composable () -> Unit = {
         Scaffold(
+            containerColor = palette.canvas,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
-                TrendTopBar("Vidyalayaa platform", "Super Admin", offline, { scope.launch { drawerState.open() } })
+                ShellTopBar(
+                    title = "Platform Console",
+                    subtitle = if (me.school != null) "Super Admin • ${me.school.schoolName}" else "Super Admin",
+                    showMenu = !wide,
+                    offline = offline,
+                    initials = me.fullName.initials(),
+                    themeMode = themeMode,
+                    unreadCount = 0,
+                    showSearch = false,
+                    showAsk = false,
+                    onMenu = { scope.launch { drawerState.open() } },
+                    onSearch = {},
+                    onAsk = {},
+                    onThemeChange = { vm.setThemeMode(it) },
+                    onNotifications = { navigateTo("platform/notifications") },
+                    onProfile = { navigateTo("account") },
+                )
             },
-        ) { padding ->
-            Box(Modifier.padding(padding).consumeWindowInsets(padding)) {
-                NavHost(navController = nav, startDestination = "platform/health") {
+            bottomBar = {
+                NavigationBar(containerColor = palette.surface, contentColor = palette.ink, tonalElevation = 0.dp) {
+                    val tabs = listOf(
+                        BottomTab("platform/health", "Overview", Icons.Rounded.HealthAndSafety),
+                        BottomTab("platform/schools", "Schools", Icons.Rounded.School),
+                        BottomTab("platform/devices", "Devices", Icons.Rounded.Sensors),
+                        BottomTab("platform/support-requests", "Support", Icons.Rounded.SupportAgent),
+                        BottomTab("_drawer", "More", Icons.Rounded.MoreHoriz, opensDrawer = true),
+                    )
+                    tabs.forEach { tab ->
+                        val selected = !tab.opensDrawer && (
+                            currentRoute == tab.route ||
+                                (tab.route.startsWith("platform/") && activeSection == tab.route.removePrefix("platform/"))
+                            )
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = {
+                                if (tab.opensDrawer) scope.launch { drawerState.open() }
+                                else navigateTo(tab.route)
+                            },
+                            icon = { Icon(tab.icon, tab.label, modifier = Modifier.size(21.dp)) },
+                            label = { Text(tab.label, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = palette.ink,
+                                selectedTextColor = palette.ink,
+                                indicatorColor = palette.accent.copy(alpha = 0.42f),
+                                unselectedIconColor = palette.muted,
+                                unselectedTextColor = palette.muted,
+                            ),
+                        )
+                    }
+                }
+            },
+        ) { innerPadding ->
+            Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+                if (offline) {
+                    ShellBanner(
+                        title = "Offline mode active",
+                        message = "Some platform actions require live connectivity.",
+                        bg = palette.warningSoft,
+                        ink = palette.warningInk,
+                    )
+                }
+                NavHost(navController = nav, startDestination = "platform/health", modifier = Modifier.weight(1f)) {
                     composable(
-                        "platform/{section}",
+                        route = "platform/{section}",
                         arguments = listOf(navArgument("section") { type = NavType.StringType }),
                     ) { entry ->
-                        PlatformScreen(container, me, entry.arguments?.getString("section").orEmpty(), nav)
+                        PlatformScreen(container, me, entry.arguments?.getString("section").orEmpty().ifBlank { "health" }, nav)
                     }
+                    composable("profile") { ProfileScreen(container, vm, me, nav) }
+                    composable("account") { AccountSettingsScreen(container, vm, me, nav) }
+                    composable("security") { SecurityScreen(container, me, nav) }
+                    composable("settings") { SettingsScreen(container, vm, me, nav) }
                 }
             }
         }
+    }
+
+    if (wide) {
+        PermanentNavigationDrawer(
+            drawerContent = {
+                PermanentDrawerSheet(
+                    modifier = Modifier.width(284.dp),
+                    drawerContainerColor = palette.surface,
+                    windowInsets = WindowInsets(0, 0, 0, 0),
+                ) { drawerContent() }
+            },
+            content = platformScaffold,
+        )
+    } else {
+        ModalNavigationDrawer(
+            drawerState = drawerState,
+            drawerContent = {
+                ModalDrawerSheet(
+                    modifier = Modifier.width(292.dp),
+                    drawerContainerColor = palette.surface,
+                    windowInsets = WindowInsets(0, 0, 0, 0),
+                ) { drawerContent() }
+            },
+            content = platformScaffold,
+        )
     }
 }
 
-@Composable
-private fun TrendTopBar(
-    title: String,
-    subtitle: String,
-    offline: Boolean,
-    onMenu: () -> Unit,
-) {
-    Surface(color = MaterialTheme.brand.surface) {
-        Column(modifier = Modifier.statusBarsPadding()) {
-            Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onMenu) { Icon(Icons.Filled.Menu, contentDescription = "Menu") }
-                Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(
-                        subtitle + if (offline) " · Offline" else "",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+private fun buildBottomTabs(me: Me): List<BottomTab> {
+    val role = me.role.orEmpty().lowercase(Locale.US)
+    if (role == "student") {
+        val tabs = mutableListOf(BottomTab("home", "Overview", Icons.Rounded.Home))
+        tabs += BottomTab("student/learning", "Learning", Icons.Rounded.AutoStories)
+        if (me.can("assignments.read")) tabs += BottomTab("homework", "Homework", Icons.AutoMirrored.Rounded.Assignment)
+        if (me.can("results.read") && me.featureOn("results")) tabs += BottomTab("results", "Results", Icons.AutoMirrored.Rounded.FactCheck)
+        tabs += BottomTab("_drawer", "More", Icons.Rounded.MoreHoriz, opensDrawer = true)
+        return tabs.take(5)
+    }
+    if (role == "parent") {
+        val tabs = mutableListOf(BottomTab("home", "Overview", Icons.Rounded.Home))
+        if (me.can("calendar.read")) tabs += BottomTab("calendar", "Calendar", Icons.Rounded.CalendarMonth)
+        if (me.can("notifications.read")) tabs += BottomTab("notifications", "Alerts", Icons.Rounded.Notifications)
+        tabs += BottomTab("settings", "Settings", Icons.Rounded.Settings)
+        tabs += BottomTab("_drawer", "More", Icons.Rounded.MoreHoriz, opensDrawer = true)
+        return tabs.take(5)
+    }
+    val tabs = mutableListOf(BottomTab("home", "Overview", Icons.Rounded.Home))
+    when (role) {
+        "finance_staff" -> {
+            if (me.can("fees.read") && me.featureOn("fees")) tabs += BottomTab("fees", "Fees", Icons.Rounded.AccountBalanceWallet)
+            if (me.can("notifications.read")) tabs += BottomTab("notifications", "Alerts", Icons.Rounded.Notifications)
+            if (me.can("reports.read") && me.featureOn("reports")) tabs += BottomTab("reports", "Reports", Icons.Rounded.Assessment)
+        }
+        else -> {
+            if (me.can("attendance.read") && me.featureOn("attendance")) {
+                tabs += BottomTab("attendance", "Attendance", Icons.Rounded.Schedule)
+            }
+            when {
+                me.isLeadership && me.can("students.read") -> tabs += BottomTab("directory", "Students", Icons.Rounded.School)
+                role == "teacher" && me.can("academics.read") && me.featureOn("academics") ->
+                    tabs += BottomTab("academics", "Academics", Icons.Rounded.Class)
+                me.can("results.read") && me.featureOn("results") ->
+                    tabs += BottomTab("results", "Results", Icons.AutoMirrored.Rounded.FactCheck)
+            }
+            when {
+                role == "teacher" && me.can("assignments.read") ->
+                    tabs += BottomTab("homework", "Homework", Icons.AutoMirrored.Rounded.Assignment)
+                me.can("fees.read") && me.featureOn("fees") ->
+                    tabs += BottomTab("fees", "Fees", Icons.Rounded.AccountBalanceWallet)
+                me.can("results.read") && me.featureOn("results") && tabs.none { it.route == "results" } ->
+                    tabs += BottomTab("results", "Results", Icons.AutoMirrored.Rounded.FactCheck)
+                me.can("notifications.read") ->
+                    tabs += BottomTab("notifications", "Alerts", Icons.Rounded.Notifications)
             }
         }
+    }
+    tabs += BottomTab("_drawer", "More", Icons.Rounded.MoreHoriz, opensDrawer = true)
+    return tabs.distinctBy { it.route }.take(5)
+}
+
+private fun buildDrawerEntries(me: Me, unreadCount: Int): List<DrawerEntry> {
+    val role = me.role.orEmpty().lowercase(Locale.US)
+    val list = mutableListOf<DrawerEntry>()
+
+    list += DrawerEntry("home", "Overview", Icons.Rounded.Home, "Core")
+
+    if (role == "student") {
+        list += DrawerEntry("student/learning", "Learning & Subjects", Icons.Rounded.AutoStories, "Learning")
+        if (me.can("assignments.read")) list += DrawerEntry("homework", "Homework Diary", Icons.AutoMirrored.Rounded.Assignment, "Learning")
+        if (me.can("assignments.read")) list += DrawerEntry("materials", "Study Materials", Icons.Rounded.CloudDownload, "Learning")
+        if (me.can("timetable.read") && me.featureOn("timetable")) list += DrawerEntry("timetable", "Timetable", Icons.Rounded.Schedule, "Schedule")
+        if (me.can("calendar.read")) list += DrawerEntry("calendar", "Academic Calendar", Icons.Rounded.CalendarMonth, "Schedule")
+        if (me.can("results.read") && me.featureOn("results")) list += DrawerEntry("results", "Examinations & Results", Icons.AutoMirrored.Rounded.FactCheck, "Learning")
+        if (me.can("attendance.read") && me.featureOn("attendance")) {
+            list += DrawerEntry("attendance-calendar", "My Attendance Calendar", Icons.Rounded.EditCalendar, "Attendance")
+        }
+        if (me.can("fees.read") && me.featureOn("fees")) list += DrawerEntry("fees", "Fees & Receipts", Icons.Rounded.AccountBalanceWallet, "Finance")
+        if (me.can("notifications.read")) list += DrawerEntry("notifications", "Notifications", Icons.Rounded.Notifications, "Updates", badgeCount = unreadCount)
+        if (me.can("announcements.read")) list += DrawerEntry("resource/announcements", "Announcements", Icons.Rounded.Campaign, "Updates")
+        list += DrawerEntry("student/profile", "Student Profile", Icons.Rounded.Person, "Account")
+    } else if (role == "parent") {
+        if (me.can("calendar.read")) list += DrawerEntry("calendar", "Academic Calendar", Icons.Rounded.CalendarMonth, "Campus")
+        if (me.can("notifications.read")) list += DrawerEntry("notifications", "Notifications", Icons.Rounded.Notifications, "Campus", badgeCount = unreadCount)
+        if (me.can("announcements.read")) list += DrawerEntry("resource/announcements", "Announcements", Icons.Rounded.Campaign, "Campus")
+    } else {
+        // Staff / Admin / Principal / Teacher / Finance Staff
+        if (me.can("students.read")) {
+            if (me.isLeadership) {
+                list += DrawerEntry("directory", "Student Directory", Icons.Rounded.School, "People")
+            } else {
+                list += DrawerEntry("resource/students", "Students", Icons.Rounded.School, "People")
+            }
+        }
+        if (me.can("parents.read")) list += DrawerEntry("resource/parents", "Parents", Icons.Rounded.Groups, "People")
+        if (me.can("teachers.read")) list += DrawerEntry("resource/teachers", "Teachers & Staff", Icons.Rounded.Badge, "People")
+
+        if (me.can("attendance.read") && me.featureOn("attendance")) {
+            list += DrawerEntry("attendance", "Attendance Register", Icons.Rounded.Schedule, "Attendance")
+            list += DrawerEntry("attendance-history", "Tap & Check-in History", Icons.Rounded.History, "Attendance")
+            list += DrawerEntry("attendance-calendar", "Attendance Calendar", Icons.Rounded.EditCalendar, "Attendance")
+        }
+        if (me.can("attendance.correct_approve")) {
+            list += DrawerEntry("corrections", "Correction Requests", Icons.Rounded.Rule, "Attendance")
+        }
+
+        if (role == "teacher") {
+            list += DrawerEntry("teacher/roster", "My Assigned Classes", Icons.Rounded.Class, "Academics")
+            if (me.can("results.write") && me.featureOn("results")) {
+                list += DrawerEntry("teacher/assessments/SUBJECT_TEST", "Subject Tests & Marks", Icons.AutoMirrored.Rounded.FactCheck, "Academics")
+            }
+        }
+        if (me.can("academics.read") && me.featureOn("academics")) {
+            list += DrawerEntry("academics", "Academics & Curriculum", Icons.Rounded.AutoStories, "Academics")
+        }
+        if (me.isLeadership && me.can("academic_sessions.read")) {
+            list += DrawerEntry("academic-years", "Academic Years", Icons.Rounded.Domain, "Academics")
+        }
+        if (me.can("classes.read")) list += DrawerEntry("resource/classes", "Classes & Sections", Icons.Rounded.Apartment, "Academics")
+        if (me.can("subjects.read")) list += DrawerEntry("resource/subjects", "Subjects", Icons.Rounded.Info, "Academics")
+        if (me.can("timetable.read") && me.featureOn("timetable")) list += DrawerEntry("timetable", "Timetable", Icons.Rounded.Schedule, "Academics")
+        if (me.can("calendar.read")) list += DrawerEntry("calendar", "Academic Calendar", Icons.Rounded.CalendarMonth, "Academics")
+        if (me.can("assignments.read")) {
+            list += DrawerEntry("homework", "Homework Diary", Icons.AutoMirrored.Rounded.Assignment, "Academics")
+            list += DrawerEntry("materials", "Study Materials", Icons.Rounded.CloudDownload, "Academics")
+        }
+        if (me.can("examinations.read") && me.featureOn("results")) {
+            list += DrawerEntry("resource/examinations", "Examinations", Icons.Rounded.Assessment, "Results")
+        }
+        if (me.can("results.read") && me.featureOn("results")) {
+            list += DrawerEntry("results", "Results & Analytics", Icons.Rounded.Analytics, "Results")
+        }
+        if (me.can("intelligence.read") && me.featureOn("academic_intelligence")) {
+            list += DrawerEntry("intelligence", "Academic Intelligence", Icons.Rounded.Psychology, "Results")
+        }
+
+        if (me.can("fees.read") && me.featureOn("fees")) {
+            list += DrawerEntry("fees", "Fees & Transport", Icons.Rounded.AccountBalanceWallet, "Finance")
+        }
+
+        if (me.can("notifications.read")) {
+            list += DrawerEntry("notifications", "Notifications", Icons.Rounded.Notifications, "Communication", badgeCount = unreadCount)
+        }
+        if (me.can("announcements.read")) {
+            list += DrawerEntry("resource/announcements", "Announcements", Icons.Rounded.Campaign, "Communication")
+        }
+
+        if (me.can("nfc.read") && me.featureOn("nfc_attendance")) {
+            list += DrawerEntry("resource/nfc_cards", "NFC ID Cards", Icons.Rounded.CreditCard, "Hardware & Rules")
+        }
+        if (me.can("devices.read") && me.featureOn("nfc_attendance")) {
+            list += DrawerEntry("devices", "Devices & Gate Readers", Icons.Rounded.Sensors, "Hardware & Rules")
+        }
+        if (me.can("attendance_rules.read") && me.featureOn("attendance")) {
+            list += DrawerEntry("resource/attendance_rules", "Attendance Rules", Icons.Rounded.Rule, "Hardware & Rules")
+        }
+        if (me.can("locations.read")) {
+            list += DrawerEntry("resource/locations", "Campus Locations", Icons.Rounded.Place, "Hardware & Rules")
+        }
+
+        if (me.can("members.read")) list += DrawerEntry("members", "Members & Roles", Icons.Rounded.People, "Administration")
+        if (me.can("invitations.read")) list += DrawerEntry("invitations", "Pending Invitations", Icons.Rounded.MailOutline, "Administration")
+        if (me.can("reports.read") && me.featureOn("reports")) list += DrawerEntry("reports", "Reports", Icons.Rounded.Assessment, "Administration")
+        if (me.can("exports.read") && me.featureOn("data_exports")) list += DrawerEntry("exports", "Data Exports & Offboarding", Icons.Rounded.CloudDownload, "Administration")
+        if (me.can("audit.read") && me.featureOn("audit_logs")) list += DrawerEntry("audit", "Audit Log", Icons.Rounded.Policy, "Administration")
+        if (me.can("school.read")) list += DrawerEntry("school-info", "School Profile", Icons.Rounded.Info, "Administration")
+        if (me.can("support.read") || me.isLeadership) list += DrawerEntry("support", "Support & Access Grants", Icons.Rounded.SupportAgent, "Administration")
+    }
+
+    list += DrawerEntry("profile", "My Profile", Icons.Rounded.AccountCircle, "Account")
+    list += DrawerEntry("account", "Account Settings", Icons.Rounded.ManageAccounts, "Account")
+    list += DrawerEntry("security", "Security & 2FA", Icons.Rounded.Shield, "Account")
+    list += DrawerEntry("settings", "Preferences & About", Icons.Rounded.Settings, "Account")
+    return list
+}
+
+private fun isTabSelected(tabRoute: String, currentRoute: String): Boolean {
+    if (tabRoute == currentRoute) return true
+    if (tabRoute == "student/learning" && currentRoute in setOf("student", "student/academics")) return true
+    if (tabRoute == "results" && currentRoute in setOf("official-results", "student/results")) return true
+    if (tabRoute == "attendance" && currentRoute == "attendance/class/{classId}") return true
+    return false
+}
+
+internal fun normalizeRoute(raw: String?): String? {
+    val clean = raw?.trim()?.removePrefix("/") ?: return null
+    if (clean.isBlank()) return null
+    return when (clean) {
+        "notices", "alerts" -> "notifications"
+        "students" -> "directory"
+        else -> clean
     }
 }

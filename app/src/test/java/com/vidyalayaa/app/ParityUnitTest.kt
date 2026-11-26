@@ -4,6 +4,11 @@ import androidx.compose.ui.graphics.Color
 import com.vidyalayaa.app.data.auth.AuthFactor
 import com.vidyalayaa.app.data.auth.GoogleSettings
 import com.vidyalayaa.app.data.model.Me
+import com.vidyalayaa.app.data.repo.RESOURCE_ORDER
+import com.vidyalayaa.app.data.repo.RESOURCE_SPECS
+import com.vidyalayaa.app.data.repo.RETIRABLE_RESOURCES
+import com.vidyalayaa.app.files.FileStore
+import com.vidyalayaa.app.ui.shell.normalizeRoute
 import com.vidyalayaa.app.ui.theme.Cream
 import com.vidyalayaa.app.ui.theme.Ink
 import com.vidyalayaa.app.ui.theme.Lime
@@ -13,6 +18,8 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -60,5 +67,92 @@ class ParityUnitTest {
         assertFalse(unverified.verified)
         GoogleSettings.enabled = true
         assertEquals(true, GoogleSettings.enabled)
+    }
+
+    @Test
+    fun roleCapabilitiesAndPlatformFlagsMatchWebAccessRules() {
+        val superAdminPlatformOnly = Me.from(
+            buildJsonObject {
+                put("id", "sa-1")
+                put("full_name", "Platform Operator")
+                put("email", "ops@vidyalayaa.edu")
+                put("platform_role", "SUPER_ADMIN")
+            },
+        )
+        assertTrue(superAdminPlatformOnly.isSuperAdmin)
+        assertTrue(superAdminPlatformOnly.isPlatformOnly)
+        assertFalse(superAdminPlatformOnly.isLeadership)
+
+        val roles = listOf("school_admin", "principal", "teacher", "finance_staff", "parent", "student")
+        roles.forEach { roleName ->
+            val school = buildJsonObject {
+                put("school_id", "sch-1")
+                put("school_name", "Sunrise Public School")
+                put("timezone", "Asia/Kolkata")
+                put("role", roleName)
+                put("permissions", buildJsonArray {
+                    add(kotlinx.serialization.json.JsonPrimitive("attendance.read"))
+                    add(kotlinx.serialization.json.JsonPrimitive("notifications.read"))
+                })
+            }
+            val user = Me.from(
+                buildJsonObject {
+                    put("id", "u-$roleName")
+                    put("full_name", "Test $roleName")
+                    put("email", "$roleName@school.edu")
+                    put("school", school)
+                    put("memberships", buildJsonArray { add(school) })
+                    put("features", buildJsonObject {
+                        put("attendance", true)
+                        put("fees", false)
+                    })
+                },
+            )
+            assertEquals(roleName == "school_admin" || roleName == "principal", user.isLeadership)
+            assertTrue(user.can("attendance.read"))
+            assertFalse(user.can("platform.admin"))
+            assertTrue(user.featureOn("attendance"))
+            assertFalse(user.featureOn("fees"))
+        }
+    }
+
+    @Test
+    fun csvExportNeutralizesSpreadsheetFormulaInjection() {
+        val csv = FileStore.toCsv(
+            headers = listOf("Student", "Formula", "Quote"),
+            rows = listOf(
+                listOf("=CMD()", "+1234", "He said \"hello\""),
+                listOf("-SUM(A1)", "@IMPORT", "\tTAB"),
+            ),
+        )
+        assertTrue(csv.startsWith("\uFEFF"))
+        assertTrue(csv.contains("'=CMD()"))
+        assertTrue(csv.contains("'+1234"))
+        assertTrue(csv.contains("'-SUM(A1)"))
+        assertTrue(csv.contains("'@IMPORT"))
+        assertTrue(csv.contains("'\tTAB"))
+        assertTrue(csv.contains("\"He said \"\"hello\"\"\""))
+    }
+
+    @Test
+    fun resourceSpecsCoverAllOrderedEntitiesAndGovernanceFlags() {
+        assertEquals(20, RESOURCE_ORDER.size)
+        RESOURCE_ORDER.forEach { key ->
+            assertNotNull("Missing spec for $key", RESOURCE_SPECS[key])
+        }
+        assertTrue(RESOURCE_SPECS["attendance_rule_versions"]?.isImmutable == true)
+        RETIRABLE_RESOURCES.forEach { key ->
+            assertTrue("$key should be retirable", RESOURCE_SPECS[key]?.isRetirable == true)
+        }
+    }
+
+    @Test
+    fun notificationDeepLinkNormalizationMapsWebsiteRoutes() {
+        assertEquals("notifications", normalizeRoute("/notices"))
+        assertEquals("notifications", normalizeRoute("alerts"))
+        assertEquals("directory", normalizeRoute("/students"))
+        assertEquals("fee-student/stu-9", normalizeRoute("/fee-student/stu-9"))
+        assertNull(normalizeRoute("   "))
+        assertNull(normalizeRoute(null))
     }
 }

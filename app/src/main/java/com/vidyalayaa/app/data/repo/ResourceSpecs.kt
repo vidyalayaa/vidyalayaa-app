@@ -24,9 +24,18 @@ data class ResourceSpec(
     val fields: List<FieldSpec>,
     val searchHint: String = "Search records",
     val filters: List<String> = emptyList(),
+    val retirable: Boolean = false,
+    val immutable: Boolean = false,
 ) {
     val canWrite: Boolean get() = writePermission != null
+    val isRetirable: Boolean get() = retirable || key in RETIRABLE_RESOURCES
+    val isImmutable: Boolean get() = immutable || key == "attendance_rule_versions"
 }
+
+val RETIRABLE_RESOURCES = setOf(
+    "academic_sessions", "classes", "subjects", "exams", "assignments",
+    "timetable_entries", "school_holidays", "announcements", "teacher_class_assignments",
+)
 
 private fun f(
     key: String,

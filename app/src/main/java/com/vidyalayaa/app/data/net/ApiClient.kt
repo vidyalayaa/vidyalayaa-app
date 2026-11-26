@@ -28,6 +28,21 @@ import java.util.concurrent.TimeUnit
 
 data class CachedJson(val value: JsonElement, val fromCache: Boolean, val cachedAt: Long? = null)
 
+sealed interface SecurityPromptEvent {
+    data object MfaEnrollmentRequired : SecurityPromptEvent
+    data object MfaStepUpRequired : SecurityPromptEvent
+    data object SessionEnded : SecurityPromptEvent
+}
+
+object SecurityEventBus {
+    private val _events = kotlinx.coroutines.flow.MutableSharedFlow<SecurityPromptEvent>(extraBufferCapacity = 4)
+    val events: kotlinx.coroutines.flow.SharedFlow<SecurityPromptEvent> = _events
+
+    fun emit(event: SecurityPromptEvent) {
+        _events.tryEmit(event)
+    }
+}
+
 class ApiClient(
     private val auth: AuthRepository,
     private val settings: AppSettings,
@@ -88,7 +103,11 @@ class ApiClient(
         idempotencyKey: String? = null,
     ): JsonElement = send("POST", path, body, idempotencyKey)
 
-    suspend fun put(path: String, body: JsonElement): JsonElement = send("PUT", path, body)
+    suspend fun put(
+        path: String,
+        body: JsonElement,
+        idempotencyKey: String? = null,
+    ): JsonElement = send("PUT", path, body, idempotencyKey)
 
     suspend fun patch(
         path: String,
@@ -96,8 +115,11 @@ class ApiClient(
         idempotencyKey: String? = null,
     ): JsonElement = send("PATCH", path, body, idempotencyKey)
 
-    suspend fun delete(path: String, body: JsonElement? = null): JsonElement =
-        send("DELETE", path, body)
+    suspend fun delete(
+        path: String,
+        body: JsonElement? = null,
+        idempotencyKey: String? = null,
+    ): JsonElement = send("DELETE", path, body, idempotencyKey)
 
     private suspend fun send(
         method: String,
@@ -167,6 +189,51 @@ class ApiClient(
         }
     }
 
+    suspend fun uploadRawAbsoluteUrl(
+        absoluteUrl: String,
+        mediaType: String,
+        bytes: ByteArray,
+    ) = withContext(Dispatchers.IO) {
+        // Direct signed Storage upload: never attach Vidyalayaa Auth/X-School-Id headers to storage URL.
+        val request = Request.Builder()
+            .url(absoluteUrl)
+            .put(bytes.toRequestBody(mediaType.toMediaType()))
+            .build()
+        val response = try {
+            client.newCall(request).execute()
+        } catch (error: IOException) {
+            throw networkError(error)
+        }
+        response.use {
+            if (!it.isSuccessful) {
+                throw ApiException("UPLOAD_FAILED", it.code, "Could not upload file (HTTP ${it.code}).")
+            }
+        }
+    }
+
+    suspend fun downloadAbsoluteUrlToFile(
+        absoluteUrl: String,
+        destination: File,
+    ): File = withContext(Dispatchers.IO) {
+        // Signed external URL (e.g. Supabase Storage): never forward Auth bearer token.
+        val request = Request.Builder().url(absoluteUrl).get().build()
+        val response = try {
+            client.newCall(request).execute()
+        } catch (error: IOException) {
+            throw networkError(error)
+        }
+        response.use {
+            if (!it.isSuccessful) {
+                throw ApiException("DOWNLOAD_FAILED", it.code, "Could not download file (HTTP ${it.code}).")
+            }
+            destination.parentFile?.mkdirs()
+            it.body?.byteStream()?.use { input ->
+                destination.outputStream().use { output -> input.copyTo(output, 128 * 1024) }
+            } ?: throw ApiException("EMPTY_FILE", 0, "The file was empty.")
+            destination
+        }
+    }
+
     suspend fun downloadBytes(path: String): Pair<ByteArray, String?> = withContext(Dispatchers.IO) {
         val request = buildRequest("GET", path, emptyMap(), null, emptyMap())
         val response = executeWithRefresh(request)
@@ -175,6 +242,19 @@ class ApiClient(
             val bytes = it.body?.bytes() ?: throw ApiException("EMPTY_FILE", 0, "The file was empty.")
             bytes to it.header("Content-Type")
         }
+    }
+
+    suspend fun uploadBytes(
+        method: String,
+        path: String,
+        mediaType: String,
+        bytes: ByteArray,
+    ): JsonElement = withContext(Dispatchers.IO) {
+        val builder = Request.Builder()
+            .url(apiUrl(path))
+            .method(method, bytes.toRequestBody(mediaType.toMediaType()))
+        addCommonHeaders(builder)
+        callWithAuth(builder.build()).use { parseResponse(it) }
     }
 
     fun clearCache() = secureStore.clearCache()
@@ -314,6 +394,11 @@ class ApiClient(
                 else -> "The request could not be completed."
             }
         val details = error?.get("details") ?: error?.get("issues")
+        when (code) {
+            "MFA_ENROLLMENT_REQUIRED" -> SecurityEventBus.emit(SecurityPromptEvent.MfaEnrollmentRequired)
+            "MFA_STEP_UP_REQUIRED" -> SecurityEventBus.emit(SecurityPromptEvent.MfaStepUpRequired)
+            "SESSION_ENDED" -> SecurityEventBus.emit(SecurityPromptEvent.SessionEnded)
+        }
         return ApiException(code, status, message, requestId, details)
     }
 

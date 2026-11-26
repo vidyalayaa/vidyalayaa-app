@@ -702,7 +702,7 @@ fun BarChart(
     val palette = MaterialTheme.brand
     val primary = palette.chartPrimary
     val secondary = palette.chartSecondary
-    val accent = Lime
+    val accent = palette.accent
     val grid = palette.line
     Canvas(modifier.fillMaxWidth().height(150.dp)) {
         if (values.isEmpty()) return@Canvas

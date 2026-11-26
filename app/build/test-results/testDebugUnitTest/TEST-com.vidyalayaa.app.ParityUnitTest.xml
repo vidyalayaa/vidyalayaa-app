@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.vidyalayaa.app.ParityUnitTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-25T17:19:34.527Z" hostname="ASUS" time="0.391">
+<testsuite name="com.vidyalayaa.app.ParityUnitTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-26T09:01:20.226Z" hostname="ASUS" time="0.359">
   <properties/>
-  <testcase name="googleClientIdConfiguredForNativeSignIn" classname="com.vidyalayaa.app.ParityUnitTest" time="0.0"/>
-  <testcase name="meAndFactorModelsParseWebsiteSessionFields" classname="com.vidyalayaa.app.ParityUnitTest" time="0.007"/>
-  <testcase name="brandTokensMatchWebsiteThemeCss" classname="com.vidyalayaa.app.ParityUnitTest" time="0.381"/>
+  <testcase name="roleCapabilitiesAndPlatformFlagsMatchWebAccessRules" classname="com.vidyalayaa.app.ParityUnitTest" time="0.137"/>
+  <testcase name="csvExportNeutralizesSpreadsheetFormulaInjection" classname="com.vidyalayaa.app.ParityUnitTest" time="0.038"/>
+  <testcase name="googleClientIdConfiguredForNativeSignIn" classname="com.vidyalayaa.app.ParityUnitTest" time="0.001"/>
+  <testcase name="meAndFactorModelsParseWebsiteSessionFields" classname="com.vidyalayaa.app.ParityUnitTest" time="0.004"/>
+  <testcase name="notificationDeepLinkNormalizationMapsWebsiteRoutes" classname="com.vidyalayaa.app.ParityUnitTest" time="0.014"/>
+  <testcase name="resourceSpecsCoverAllOrderedEntitiesAndGovernanceFlags" classname="com.vidyalayaa.app.ParityUnitTest" time="0.013"/>
+  <testcase name="brandTokensMatchWebsiteThemeCss" classname="com.vidyalayaa.app.ParityUnitTest" time="0.151"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

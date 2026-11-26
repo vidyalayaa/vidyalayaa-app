@@ -28,7 +28,8 @@ class PushRegistrar(
     private val api: ApiClient,
     private val settings: AppSettings,
 ) {
-    val available: Boolean = FirebaseApp.getApps(VidyalayaaApp.instance).isNotEmpty()
+    val available: Boolean
+        get() = FirebaseApp.getApps(VidyalayaaApp.instance).isNotEmpty()
 
     suspend fun registerIfPossible(): Boolean {
         if (!available) return false
@@ -122,7 +123,14 @@ class VidyalayaaMessagingService : FirebaseMessagingService() {
         val intent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             if (!link.isNullOrBlank()) {
-                data = android.net.Uri.parse(link.replace("https://app.vidyalayaa.com", "vidyalayaa://open"))
+                val webOrigin = com.vidyalayaa.app.BuildConfig.WEB_URL.trimEnd('/')
+                val resolved = when {
+                    link.startsWith("vidyalayaa://") -> link
+                    link.startsWith("/") -> "vidyalayaa://open$link"
+                    link.startsWith(webOrigin) -> link.replace(webOrigin, "vidyalayaa://open")
+                    else -> link.replace("https://app.vidyalayaa.com", "vidyalayaa://open")
+                }
+                data = android.net.Uri.parse(resolved)
             }
         }
         val pending = PendingIntent.getActivity(

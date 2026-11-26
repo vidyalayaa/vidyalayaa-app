@@ -107,6 +107,14 @@ data class Me(
 ) {
     val isSuperAdmin: Boolean get() = platformRole == "SUPER_ADMIN"
     val role: String? get() = school?.role
+    val isLeadership: Boolean get() = role == "school_admin" || role == "principal"
+    val isPlatformOnly: Boolean get() = isSuperAdmin && school == null
+
+    fun can(permission: String?): Boolean =
+        permission == null || (school?.permissions?.contains(permission) == true)
+
+    fun featureOn(feature: String?): Boolean =
+        feature == null || features[feature] != false
 
     companion object {
         fun from(json: JsonObject): Me {

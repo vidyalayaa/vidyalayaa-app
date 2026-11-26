@@ -312,8 +312,393 @@ class SchoolRepository(
 
     suspend fun exportFiles(id: String): JsonObject = api.get("/exports/$id").jsonObject
 
+    // --- Account activity, preferences, staff/student photos & uploads ---
+
+    suspend fun reportSessionActivity() {
+        runCatching { api.post("/account/sessions/activity", buildJsonObject { }) }
+    }
+
+    suspend fun profilePreferences(): JsonObject = api.get("/profile/preferences").jsonObject
+
+    suspend fun updateProfilePreferences(body: JsonObject): JsonObject =
+        api.put("/profile/preferences", body).jsonObject
+
+    suspend fun staffProfile(id: String = "me"): JsonObject = api.get("/profiles/staff/$id").jsonObject
+
+    suspend fun updateStaffProfile(id: String, body: JsonObject): JsonObject =
+        api.patch("/profiles/staff/$id", body).jsonObject
+
+    suspend fun createStaffProfileFromMembership(membershipId: String): JsonObject =
+        api.post("/profiles/staff/from-membership/$membershipId", buildJsonObject { }).jsonObject
+
+    suspend fun uploadProfilePhoto(kind: String, id: String, jpegBytes: ByteArray): JsonObject =
+        api.uploadBytes("PUT", "/profiles/$kind/$id/photo", "image/jpeg", jpegBytes).jsonObject
+
+    suspend fun deleteProfilePhoto(kind: String, id: String): JsonObject =
+        api.delete("/profiles/$kind/$id/photo").jsonObject
+
+    suspend fun photoCandidates(kind: String, search: String? = null): JsonObject =
+        api.get("/profiles/$kind/candidates", mapOf("search" to search, "page_size" to "100")).jsonObject
+
+    suspend fun previewPhotoImport(kind: String, zipBytes: ByteArray, fileName: String): JsonObject =
+        api.upload(
+            "/profiles/$kind/photos/preview",
+            listOf(com.vidyalayaa.app.data.net.MultipartPart("archive", bytes = zipBytes, fileName = fileName, mediaType = "application/zip")),
+        ).jsonObject
+
+    suspend fun commitPhotoImport(kind: String, zipBytes: ByteArray, fileName: String, manifestJson: String): JsonObject =
+        api.upload(
+            "/profiles/$kind/photos/import",
+            listOf(
+                com.vidyalayaa.app.data.net.MultipartPart("archive", bytes = zipBytes, fileName = fileName, mediaType = "application/zip"),
+                com.vidyalayaa.app.data.net.MultipartPart("manifest", value = manifestJson),
+            ),
+        ).jsonObject
+
+    // --- Resources retire & lookups ---
+
+    suspend fun retireResource(resource: String, id: String, reason: String): JsonObject =
+        api.post("/resources/$resource/$id/retire", buildJsonObject {
+            put("reason", reason)
+        }).jsonObject
+
+    // --- Attendance events, reviews, manual & bulk write ---
+
+    suspend fun attendanceEvents(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/attendance/events", query).jsonObject
+
+    suspend fun reconcileAttendanceEvent(id: String, reason: String): JsonObject =
+        api.post("/attendance/events/$id/reconcile", buildJsonObject { put("reason", reason) }).jsonObject
+
+    suspend fun attendanceReviews(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/attendance/reviews", query).jsonObject
+
+    suspend fun manualAttendance(body: JsonObject, classTeacherQuery: Boolean = false): JsonObject {
+        val suffix = if (classTeacherQuery) "?class_teacher=1" else ""
+        return api.post("/attendance/manual$suffix", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+    }
+
+    suspend fun bulkAttendance(body: JsonObject): JsonObject =
+        api.post("/attendance/bulk", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+
+    suspend fun dailyAttendance(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/attendance", query).jsonObject
+
+    // --- Academics, Promotion & Year History ---
+
+    suspend fun academicsClasses(sessionId: String? = null): JsonObject =
+        api.get("/academics/classes", mapOf("page_size" to "100", "session_id" to sessionId)).jsonObject
+
+    suspend fun classTeachersLookup(classId: String): JsonObject =
+        api.get("/lookups/class-teachers", mapOf("class_id" to classId)).jsonObject
+
+    suspend fun assignableTeachers(): JsonObject =
+        api.get("/resources/teachers", mapOf("assignable" to "1", "page_size" to "100")).jsonObject
+
+    suspend fun classSubjectChoices(classId: String): JsonObject =
+        api.get("/academics/classes/$classId/subject-choices").jsonObject
+
+    suspend fun classSubjects(classId: String): JsonObject =
+        api.get("/academics/classes/$classId/subjects").jsonObject
+
+    suspend fun addClassSubject(classId: String, body: JsonObject): JsonObject =
+        api.post("/academics/classes/$classId/subjects", body).jsonObject
+
+    suspend fun unconfiguredAssignments(classId: String): JsonObject =
+        api.get("/academics/classes/$classId/unconfigured-assignments").jsonObject
+
+    suspend fun promotionWorkspace(): JsonObject = api.get("/promotion/workspace").jsonObject
+
+    suspend fun promotionPrepare(body: JsonObject): JsonObject =
+        api.post("/promotion/prepare", body).jsonObject
+
+    suspend fun promotionStudents(sessionId: String, page: Int = 1): JsonObject =
+        api.get("/promotion/$sessionId/students", mapOf("page" to page.toString(), "page_size" to "100")).jsonObject
+
+    suspend fun promotionPreview(body: JsonObject): JsonObject =
+        api.post("/promotion/preview", body).jsonObject
+
+    suspend fun promotionActivate(body: JsonObject): JsonObject =
+        api.post("/promotion/activate", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+
+    suspend fun yearHistory(sessionId: String, section: String, classId: String? = null, page: Int = 1): JsonObject =
+        api.get("/promotion/history/$sessionId", mapOf("section" to section, "class_id" to classId, "page" to page.toString())).jsonObject
+
+    // --- Results Policy, Bulk/Roll Marks & AI Academic Intelligence ---
+
+    suspend fun resultsPolicy(): JsonObject = api.get("/results/policy").jsonObject
+
+    suspend fun updateResultsPolicy(body: JsonObject): JsonObject = api.put("/results/policy", body).jsonObject
+
+    suspend fun marksEntrySheet(examId: String): JsonObject =
+        api.get("/marks/entry-sheet", mapOf("exam_id" to examId)).jsonObject
+
+    suspend fun marksEntrySingle(body: JsonObject): JsonObject =
+        api.post("/marks/entry", body).jsonObject
+
+    suspend fun marksBulkUpload(body: JsonObject): JsonObject =
+        api.post("/marks/bulk", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+
+    suspend fun aiCohort(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/academic-intelligence/cohort", query).jsonObject
+
+    suspend fun aiCohortInsights(body: JsonObject): JsonObject =
+        api.post("/academic-intelligence/cohort/insights", body).jsonObject
+
+    suspend fun aiSharing(): JsonObject = api.get("/academic-intelligence/sharing").jsonObject
+
+    suspend fun updateAiSharing(shareWithFamilies: Boolean): JsonObject =
+        api.put("/academic-intelligence/sharing", buildJsonObject { put("share_class_averages", shareWithFamilies) }).jsonObject
+
+    suspend fun aiAssistant(query: Map<String, String?>, body: JsonObject): JsonObject =
+        api.post("/academic-intelligence/assistant${queryString(query)}", body).jsonObject
+
+    suspend fun aiProgress(body: JsonObject): JsonObject =
+        api.put("/academic-intelligence/progress", body).jsonObject
+
+    suspend fun resultsInsights(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/results/insights", query).jsonObject
+
+    // --- Operations Assistant, Security Policy, Retention, Offboarding & Deletion ---
+
+    suspend fun operationsAssistant(body: JsonObject): JsonObject =
+        api.post("/operations-assistant", body).jsonObject
+
+    suspend fun updateSecurityPolicy(body: JsonObject): JsonObject =
+        api.put("/school/security", body).jsonObject
+
+    suspend fun securityPolicyHistory(): JsonObject = api.get("/school/security/history").jsonObject
+
+    suspend fun securityAudit(): JsonObject = api.get("/school/security/audit").jsonObject
+
+    suspend fun retentionPolicy(): JsonObject = api.get("/school/retention").jsonObject
+
+    suspend fun updateRetentionPolicy(body: JsonObject): JsonObject = api.put("/school/retention", body).jsonObject
+
+    suspend fun deleteRetentionOverride(): JsonObject = api.delete("/school/retention").jsonObject
+
+    suspend fun offboardingList(): JsonObject = api.get("/offboarding").jsonObject
+
+    suspend fun approveOffboarding(id: String, body: JsonObject): JsonObject =
+        api.post("/offboarding/$id/approve", body).jsonObject
+
+    suspend fun deletionApproval(): JsonObject = api.get("/offboarding/deletion-approval").jsonObject
+
+    suspend fun respondDeletionApproval(jobId: String, body: JsonObject): JsonObject =
+        api.post("/offboarding/deletion-approval/$jobId", body).jsonObject
+
+    suspend fun supportGrantDecision(id: String, approve: Boolean): JsonObject =
+        api.post("/support-grants/$id/decision", buildJsonObject { put("approve", approve) }).jsonObject
+
+    // --- Materials Upload/Download, Homework, Timetable & Calendar ---
+
+    suspend fun requestMaterialUpload(body: JsonObject): JsonObject =
+        api.post("/materials/upload", body).jsonObject
+
+    suspend fun materialDownloadUrl(id: String): JsonObject =
+        api.get("/materials/$id/download").jsonObject
+
+    suspend fun deleteHomework(id: String): JsonObject =
+        api.delete("/homework/$id").jsonObject
+
+    suspend fun timetableClock(basePath: String = "/timetable"): JsonObject =
+        api.get("$basePath/clock").jsonObject
+
+    suspend fun timetableSettings(basePath: String = "/timetable"): JsonObject =
+        api.get("$basePath/settings").jsonObject
+
+    suspend fun updateTimetableSettings(body: JsonObject): JsonObject =
+        api.put("/timetable/settings", body).jsonObject
+
+    suspend fun timetableClassAssignments(classId: String): JsonObject =
+        api.get("/timetable/classes/$classId/assignments").jsonObject
+
+    suspend fun createCalendarEvent(body: JsonObject): JsonObject =
+        api.post("/calendar/events", body).jsonObject
+
+    suspend fun updateCalendarEvent(id: String, body: JsonObject): JsonObject =
+        api.patch("/calendar/events/$id", body).jsonObject
+
+    suspend fun deleteCalendarEvent(id: String): JsonObject =
+        api.delete("/calendar/events/$id").jsonObject
+
+    // --- Fees Structures, Assessments, Payments & Transport ---
+
+    suspend fun feeStructures(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/fees/structures", query).jsonObject
+
+    suspend fun saveFeeStructure(body: JsonObject): JsonObject =
+        api.post("/fees/structures", body).jsonObject
+
+    suspend fun previewFeeAssessment(body: JsonObject): JsonObject =
+        api.post("/fees/assessments/preview", body).jsonObject
+
+    suspend fun assessFees(body: JsonObject): JsonObject =
+        api.post("/fees/assessments", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+
+    suspend fun voidFeeAssessment(id: String, reason: String): JsonObject =
+        api.post("/fees/assessments/$id/void", buildJsonObject { put("reason", reason) }).jsonObject
+
+    suspend fun remindFee(id: String): JsonObject =
+        api.post("/fees/$id/remind", buildJsonObject { }).jsonObject
+
+    suspend fun collectFeePayment(body: JsonObject): JsonObject =
+        api.post("/fees/payments", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+
+    suspend fun reverseFeePayment(id: String, reason: String): JsonObject =
+        api.post("/fees/payments/$id/reverse", buildJsonObject { put("reason", reason) }).jsonObject
+
+    suspend fun feeRoutes(): JsonObject = api.get("/fees/routes").jsonObject
+
+    suspend fun createFeeRoute(body: JsonObject): JsonObject =
+        api.post("/fees/routes", body).jsonObject
+
+    suspend fun updateFeeRoute(id: String, body: JsonObject): JsonObject =
+        api.patch("/fees/routes/$id", body).jsonObject
+
+    suspend fun assignTransport(body: JsonObject): JsonObject =
+        api.post("/fees/transport", body).jsonObject
+
+    suspend fun endTransport(id: String, body: JsonObject): JsonObject =
+        api.post("/fees/transport/$id/end", body).jsonObject
+
+    suspend fun exportFeeReportCsv(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/fees/reports/export", query).jsonObject
+
+    // --- Student Directory, Admissions & Bulk Imports ---
+
+    suspend fun directoryClasses(sessionId: String? = null): JsonObject =
+        api.get("/student-directory/classes", mapOf("session_id" to sessionId)).jsonObject
+
+    suspend fun directoryStudents(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/student-directory/students", query).jsonObject
+
+    suspend fun enrollmentClasses(): JsonObject =
+        api.get("/student-directory/enrollment-classes").jsonObject
+
+    suspend fun directoryParents(search: String? = null): JsonObject =
+        api.get("/student-directory/parents", mapOf("search" to search, "page_size" to "50")).jsonObject
+
+    suspend fun admitStudent(body: JsonObject): JsonObject =
+        api.post("/student-directory/admissions", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+
+    suspend fun exportStudentsCsvText(): Pair<ByteArray, String?> =
+        api.downloadBytes("/student-directory/export.csv")
+
+    suspend fun bulkImportCsv(resource: String, body: JsonObject): JsonObject {
+        val path = if (resource == "students") "/student-directory/imports" else "/imports/$resource"
+        return api.post(path, body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+    }
+
+    suspend fun uploadWorkbook(kind: String, bytes: ByteArray, fileName: String): JsonObject =
+        api.upload(
+            "/profiles/$kind/workbook",
+            listOf(com.vidyalayaa.app.data.net.MultipartPart("workbook", bytes = bytes, fileName = fileName, mediaType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")),
+        ).jsonObject
+
+    // --- School Profile Full & Assets ---
+
+    suspend fun schoolProfileFull(schoolId: String? = null): JsonObject {
+        val base = if (schoolId.isNullOrBlank()) "/school-profile" else "/platform/schools/$schoolId/profile"
+        return api.get(base).jsonObject
+    }
+
+    suspend fun updateSchoolProfile(schoolId: String? = null, body: JsonObject): JsonObject {
+        val base = if (schoolId.isNullOrBlank()) "/school-profile" else "/platform/schools/$schoolId/profile"
+        return api.put(base, body).jsonObject
+    }
+
+    suspend fun updateSchoolProfileTimings(schoolId: String? = null, body: JsonObject): JsonObject {
+        val base = if (schoolId.isNullOrBlank()) "/school-profile/timings" else "/platform/schools/$schoolId/profile/timings"
+        return api.put(base, body).jsonObject
+    }
+
+    suspend fun uploadSchoolAsset(schoolId: String? = null, kind: String, bytes: ByteArray, fileName: String, mime: String): JsonObject {
+        val base = if (schoolId.isNullOrBlank()) "/school-profile/assets" else "/platform/schools/$schoolId/profile/assets"
+        return api.upload(
+            base,
+            listOf(
+                com.vidyalayaa.app.data.net.MultipartPart("kind", value = kind),
+                com.vidyalayaa.app.data.net.MultipartPart("file", bytes = bytes, fileName = fileName, mediaType = mime),
+            ),
+        ).jsonObject
+    }
+
+    suspend fun deleteSchoolAsset(schoolId: String? = null, assetId: String): JsonObject {
+        val base = if (schoolId.isNullOrBlank()) "/school-profile/assets/$assetId" else "/platform/schools/$schoolId/profile/assets/$assetId"
+        return api.delete(base).jsonObject
+    }
+
+    // --- Notifications Composer, History & Automatic Settings ---
+
+    suspend fun notificationsMembers(search: String? = null): JsonObject =
+        api.get("/notifications/members", mapOf("search" to search, "page_size" to "50")).jsonObject
+
+    suspend fun previewNotification(body: JsonObject): JsonObject =
+        api.post("/notifications/preview", body).jsonObject
+
+    suspend fun sendNotification(body: JsonObject): JsonObject =
+        api.post("/notifications/messages", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+
+    suspend fun notificationHistory(query: Map<String, String?> = emptyMap()): JsonObject =
+        api.get("/notifications/messages", query).jsonObject
+
+    suspend fun notificationDeliveries(id: String): JsonObject =
+        api.get("/notifications/messages/$id/deliveries").jsonObject
+
+    suspend fun cancelNotification(id: String, reason: String): JsonObject =
+        api.post("/notifications/messages/$id/cancel", buildJsonObject { put("reason", reason) }).jsonObject
+
+    suspend fun retryNotification(id: String, reason: String): JsonObject =
+        api.post("/notifications/$id/retry", buildJsonObject { put("reason", reason) }).jsonObject
+
+    suspend fun notificationSettings(): JsonObject = api.get("/notifications/settings").jsonObject
+
+    suspend fun updateNotificationSettings(body: JsonObject): JsonObject =
+        api.put("/notifications/settings", body).jsonObject
+
+    // --- NFC Cards & Devices Management ---
+
+    suspend fun issueCard(body: JsonObject): JsonObject =
+        api.post("/cards/issue", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+
+    suspend fun blockCard(id: String, body: JsonObject): JsonObject =
+        api.post("/cards/$id/block", body).jsonObject
+
+    suspend fun claimDevice(body: JsonObject): JsonObject =
+        api.post("/devices/claim", body).jsonObject
+
+    suspend fun updateDevice(id: String, body: JsonObject): JsonObject =
+        api.patch("/devices/$id", body).jsonObject
+
+    suspend fun deviceConfigurations(id: String): JsonObject =
+        api.get("/devices/$id/configurations").jsonObject
+
+    suspend fun updateDeviceConfiguration(id: String, body: JsonObject): JsonObject =
+        api.put("/devices/$id/configurations", body).jsonObject
+
+    // --- Super Admin Platform Console ---
+
     suspend fun platformGet(path: String, query: Map<String, String?> = emptyMap()): JsonObject =
         api.get("/platform$path", query).jsonObject
+
+    suspend fun platformPost(path: String, body: JsonObject = buildJsonObject { }): JsonObject =
+        api.post("/platform$path", body).jsonObject
+
+    suspend fun platformPatch(path: String, body: JsonObject): JsonObject =
+        api.patch("/platform$path", body).jsonObject
+
+    suspend fun platformPut(path: String, body: JsonObject): JsonObject =
+        api.put("/platform$path", body).jsonObject
+
+    suspend fun uploadFirmwareRelease(bytes: ByteArray, fileName: String, manifestJson: String): JsonObject =
+        api.upload(
+            "/platform/firmware-releases",
+            listOf(
+                com.vidyalayaa.app.data.net.MultipartPart("manifest", value = manifestJson),
+                com.vidyalayaa.app.data.net.MultipartPart("image", bytes = bytes, fileName = fileName, mediaType = "application/octet-stream"),
+            ),
+        ).jsonObject
 
     private fun queryString(query: Map<String, String?>): String {
         val parts = query.filter { !it.value.isNullOrBlank() }
