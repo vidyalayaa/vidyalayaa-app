@@ -165,4 +165,9 @@ class ParityUnitTest {
         assertEquals(64, digest.length)
         assertTrue(digest.all { it in '0'..'9' || it in 'a'..'f' })
     }
+
+    @Test
+    fun repositoryMaxPageSizeStaysWithinApiContractLimit() {
+        assertTrue(com.vidyalayaa.app.data.repo.SchoolRepository.MAX_PAGE_SIZE in 1..100)
+    }
 }

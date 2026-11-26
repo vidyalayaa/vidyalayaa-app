@@ -136,12 +136,27 @@ fun StudentDirectoryScreen(container: AppContainer, me: Me, nav: NavHostControll
         loading = true
         error = null
         try {
-            val res = container.api.get(
-                "/student-directory/classes",
-                mapOf("page_size" to "200", "search" to search.trim()),
-            ).jsonObject
-            classes = res.objects("data")
-            unassignedCount = res.int("unassigned_count") ?: 0
+            val allClasses = mutableListOf<JsonObject>()
+            var page = 1
+            var unassigned = 0
+            while (true) {
+                val res = container.api.get(
+                    "/student-directory/classes",
+                    mapOf(
+                        "page" to page.toString(),
+                        "page_size" to com.vidyalayaa.app.data.repo.SchoolRepository.MAX_PAGE_SIZE.toString(),
+                        "search" to search.trim(),
+                    ),
+                ).jsonObject
+                if (page == 1) unassigned = res.int("unassigned_count") ?: 0
+                val data = res.objects("data")
+                allClasses.addAll(data)
+                val total = res.int("total") ?: data.size
+                if (data.isEmpty() || allClasses.size >= total) break
+                page++
+            }
+            classes = allClasses
+            unassignedCount = unassigned
         } catch (e: Throwable) {
             offline = e.isOffline()
             error = e.friendlyMessage()

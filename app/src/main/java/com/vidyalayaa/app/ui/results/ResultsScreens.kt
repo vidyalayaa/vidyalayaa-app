@@ -134,19 +134,6 @@ private fun positionLabel(position: JsonObject?): String {
 private fun fmtNum(value: Double?, suffix: String = ""): String =
     if (value == null) "—" else "${formatNumber(value)}$suffix"
 
-private suspend fun fetchAllPages(container: AppContainer, path: String): List<JsonObject> {
-    val rows = mutableListOf<JsonObject>()
-    var page = 1
-    while (true) {
-        val obj = container.api.get(path, mapOf("page_size" to "100", "page" to page.toString())).jsonObject
-        val data = obj.objects("data")
-        rows.addAll(data)
-        val total = obj.int("total") ?: data.size
-        if (data.isEmpty() || rows.size >= total) return rows
-        page++
-    }
-}
-
 private fun expandSubjectTokens(text: String, subjects: List<JsonObject>): String =
     Regex("\\[S(\\d+)]").replace(text) { m ->
         val idx = (m.groupValues[1].toIntOrNull() ?: 0) - 1
@@ -208,8 +195,8 @@ fun ResultsScreen(container: AppContainer, me: Me, nav: NavHostController) {
         metaError = null
         try {
             coroutineScope {
-                val c = async { fetchAllPages(container, "/resources/classes") }
-                val s = async { fetchAllPages(container, "/resources/academic_sessions") }
+                val c = async { container.repo.fetchAllPages("/resources/classes") }
+                val s = async { container.repo.fetchAllPages("/resources/academic_sessions") }
                 classes = c.await()
                 sessions = s.await()
             }
@@ -229,7 +216,7 @@ fun ResultsScreen(container: AppContainer, me: Me, nav: NavHostController) {
         examsLoading = true
         examsError = null
         try {
-            exams = fetchAllPages(container, "/resources/exams?class_id=$classId")
+            exams = container.repo.fetchAllPages("/resources/exams", mapOf("class_id" to classId))
         } catch (e: Throwable) {
             examsError = e.friendlyMessage()
         } finally {
@@ -246,14 +233,8 @@ fun ResultsScreen(container: AppContainer, me: Me, nav: NavHostController) {
         marksLoading = true
         runCatching {
             coroutineScope {
-                val s = async {
-                    container.api.get("/results/exams/$examId/students", mapOf("page_size" to "200"))
-                        .jsonObject.objects("data")
-                }
-                val m = async {
-                    container.api.get("/resources/marks", mapOf("exam_id" to examId, "page_size" to "200"))
-                        .jsonObject.objects("data")
-                }
+                val s = async { container.repo.fetchAllPages("/results/exams/$examId/students") }
+                val m = async { container.repo.fetchAllPages("/resources/marks", mapOf("exam_id" to examId)) }
                 students = s.await()
                 marksRows = m.await()
             }

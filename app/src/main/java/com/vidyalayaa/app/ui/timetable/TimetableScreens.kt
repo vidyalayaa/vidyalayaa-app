@@ -178,7 +178,7 @@ fun TimetableScreen(
         error = null
         try {
             coroutineScope {
-                val c = async { container.api.get("$basePath/classes", mapOf("page_size" to "200")).jsonObject.objects("data") }
+                val c = async { container.repo.fetchAllPages("$basePath/classes") }
                 val s = async { container.repo.timetableSettings(basePath) }
                 val k = async { runCatching { container.repo.timetableClock(basePath) }.getOrNull() }
                 classes = c.await()
@@ -207,7 +207,7 @@ fun TimetableScreen(
         error = null
         try {
             val path = if (mine) "$basePath/mine" else "$basePath/classes/$classId/entries"
-            entries = container.api.get(path, mapOf("page_size" to "200")).jsonObject.objects("data")
+            entries = container.repo.fetchAllPages(path)
         } catch (e: Throwable) {
             offline = e.isOffline()
             error = e.friendlyMessage()
@@ -882,7 +882,7 @@ fun CalendarScreen(
     var deletingBusy by remember { mutableStateOf(false) }
 
     LaunchedEffect(basePath) {
-        classes = runCatching { container.api.get("$basePath/classes", mapOf("page_size" to "200")).jsonObject.objects("data") }
+        classes = runCatching { container.repo.fetchAllPages("$basePath/classes") }
             .getOrDefault(emptyList())
     }
 

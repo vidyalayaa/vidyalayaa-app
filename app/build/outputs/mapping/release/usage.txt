@@ -41253,6 +41253,7 @@ com.vidyalayaa.app.data.repo.SchoolRepository$updateDeviceConfiguration$1
 com.vidyalayaa.app.data.repo.SchoolRepository$updateSchoolProfileTimings$1
 com.vidyalayaa.app.data.repo.SchoolRepository$voidFeeAssessment$1
 com.vidyalayaa.app.data.repo.SchoolRepository:
+    public static final int MAX_PAGE_SIZE
     public final java.lang.Object academicIntelligence(java.util.Map,kotlin.coroutines.Continuation)
     public static synthetic java.lang.Object academicIntelligence$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.util.Map,kotlin.coroutines.Continuation,int,java.lang.Object)
     public static synthetic java.lang.Object academicsClasses$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,kotlin.coroutines.Continuation,int,java.lang.Object)
@@ -75109,6 +75110,8 @@ com.vidyalayaa.app.data.repo.SchoolRepository$feeStructures$1:
 com.vidyalayaa.app.data.repo.SchoolRepository$feeStudent$1:
     public java.lang.Object L$0
     public java.lang.Object L$1
+com.vidyalayaa.app.data.repo.SchoolRepository$fetchAllPages$1:
+    public java.lang.Object L$4
 com.vidyalayaa.app.data.repo.SchoolRepository$invitationCandidates$1:
     public java.lang.Object L$0
     public java.lang.Object L$1
@@ -75292,7 +75295,6 @@ com.vidyalayaa.app.data.repo.SchoolRepository$yearHistory$1:
     public java.lang.Object L$2
 com.vidyalayaa.app.data.repo.SchoolRepository:
     public static final int $stable
-    static void <clinit>()
     public static synthetic java.lang.Object analyticsOverview$default(com.vidyalayaa.app.data.repo.SchoolRepository,kotlin.coroutines.jvm.internal.SuspendLambda)
     public static synthetic java.lang.Object attendanceStudents$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,kotlin.coroutines.jvm.internal.SuspendLambda)
     public final java.lang.Object classes(kotlin.coroutines.jvm.internal.SuspendLambda)
@@ -75304,6 +75306,7 @@ com.vidyalayaa.app.data.repo.SchoolRepository:
     public static java.lang.Object endOtherSessions()
     public static java.lang.Object endSession()
     public static java.lang.Object exportStudentsCsvText()
+    public static synthetic java.lang.Object fetchAllPages$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,kotlin.coroutines.jvm.internal.SuspendLambda)
     public static synthetic java.lang.Object lookup$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,kotlin.coroutines.jvm.internal.SuspendLambda)
     public static synthetic java.lang.Object platformGet$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,kotlin.coroutines.jvm.internal.SuspendLambda)
     public final java.lang.Object subjects(kotlin.coroutines.jvm.internal.SuspendLambda)
@@ -75410,28 +75413,10 @@ com.vidyalayaa.app.ui.ComposableSingletons$AppRootKt:
     public static kotlin.jvm.functions.Function2 getLambda$-1363608135$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1705207864$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1273919774$app_release()
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$10$1dcec27566f0f1cc352ea7da662048f6f141a7914ac53e2f2a5df47fb546b19b$3:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$10$5f4a596734649bdae9be85ebd563922dadb8aa99d739d2cbd5e4bbb168e1d575$7:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$10$77efa3212bc57cf5fab86ed4312a58d22f354865f0f6e30dd668ef705e3e7339$5:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$10$7e45bb4c24ee05c13819f73f98bf26450f6d4c1a4ceaa5be6365fe17150b8515$3:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$10$82851bcfe170dc4f30765e2530f9dbe56a0c645ff1b0515dc6333b3a2806ea2f$3:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$10$fb32f42a33c5406ae478bb3dfc47c8d9552e0335251afbf2f1e3a01c39fceb1c$6:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$11$660ae80d743cc47893d1479bbd8d3d3246e76e23ce7d6a71f9cf4805e849716a$0:
     public final synthetic int f$2
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$11$660ae80d743cc47893d1479bbd8d3d3246e76e23ce7d6a71f9cf4805e849716a$8:
     public final synthetic int f$2
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$9$660f8168ecb5029246f3e438ac3da76f1e8afc2e30d9015ee7a72f0456feedfc$1:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$9$9a7f830087ddb4c585708347ff1ce118e7c13054c1e84c3d027f3cc95787d486$5:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$9$b01ce28a266a7a65dea3253a385d927f97fba7a3c60be5abe7cb4ddd2eb73f8f$9:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$5$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$6$1$5$1$2$1$7$1$1:
@@ -75632,36 +75617,14 @@ com.vidyalayaa.app.ui.academics.ComposableSingletons$AcademicsScreensKt:
     public static kotlin.jvm.functions.Function3 getLambda$484461817$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$556525540$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$739769643$app_release()
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$10$02d3feb512a81be5fa27db5e074650e5543827a3c8ff5a00478b0aa7d2f3d66a$1:
-    public final synthetic int f$1
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$10$2a2828466af3c2aa591d4cf11e32c2d6af49f4c04900645efc3d0e2ae02ae211$1:
     public final synthetic androidx.compose.foundation.layout.RowScopeInstance f$0
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$10$53dd629fe59797ad78cee989e482bed7c7158b595601d1a590de66423a9df82a$1:
-    public final synthetic int f$1
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$10$dcb88e2e9ec973136d2f2e70c77c86e223f6ea980f5ff839095de88d712c2c3e$0:
-    public final synthetic int f$1
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$10$dcb88e2e9ec973136d2f2e70c77c86e223f6ea980f5ff839095de88d712c2c3e$2:
-    public final synthetic int f$1
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$10$f75dd0ae25df3310f0deea7318622b57c9d0b8447a17376f7eb54a6471cb0c3f$1:
-    public final synthetic int f$2
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$11$149d6b9e9d43dca6c1f4fd55d3466136f3825ef224c9d62dc2c462b1438d55b5$0:
     public final synthetic int f$1
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$11$149d6b9e9d43dca6c1f4fd55d3466136f3825ef224c9d62dc2c462b1438d55b5$6:
     public final synthetic int f$1
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$11$5b62a6f1a46600c6f06dde4f59ef9f9b7af85757108ad5dd6ea06c4330dca835$2:
     public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$9$1c8ee29562eaa12fa11d0e71868124915b712b85b57eb2cef89da079220de71c$7:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$9$2ee296fbe3d93c26f4212dcefb1921323f97146719a3e3920474c705698055f9$1:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$9$44c88604ea920113066f19707b7f497d33c12a56e5445400fd85a1d5f109c314$1:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$9$7af8c358306bc6ee2a61b1600d66dc8dd935025ce5bf05de137a032162c372b4$10:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$9$adee8b5172b6ea80183aa85c3d884a2d3f8caa471dcf10512efcca038a6d18f1$3:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$9$cee5bf38b9f72e2260058bd69c45996188a33fb38f7523fbcc00afa39935b21b$6:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$2$2$1$7$1$1:
@@ -75823,30 +75786,6 @@ com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt:
     public static final void access$SecurityScreen$lambda$5(androidx.compose.runtime.MutableState,boolean)
     public static final void access$SupportScreen$lambda$5(androidx.compose.runtime.MutableState,boolean)
     public static final kotlinx.serialization.json.JsonObject objField(kotlinx.serialization.json.JsonObject,java.lang.String)
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$10$00e0234c55ee1633bcb060aa6d6506d4f1b5dd87d586b87d2bc30fc0a8a9da4c$5:
-    public final synthetic int f$5
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$10$44dbc2d6e9fda8bc6c645e887ac961e06410a188c36f1acd412fc9dc871699b7$6:
-    public final synthetic int f$6
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$10$4f2cdd4b2903a5236678b7d1b631437df1a2ac5b29a51bcc488409602bf97812$4:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$10$7367f1b6f3f561c62ad9133c719fc92f799aebf8a85d4a3b02baaac888504592$5:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$10$aceb88e6f44acd849778b235f32abe842045ed69dbf1937c763e574cc84c9d7e$4:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$10$e9915697b46d37affa28c0bf2f09b2b5f5fdcd6119f958130d1995d91cd5ffe9$5:
-    public final synthetic int f$5
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$9$2d7626202060a8f3a62416dbd2fdb6b6c9edf22f9f3d9aa6f98d9eb98dc507f6$9:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$9$4c782acdeb28f163a2f40269ca05031835449ac483e5360422f5ff808401f0de$4:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$9$5ca6824b67f2645d9954328b10dafa03ae2b0fc8a443f5204c95c16010099f7c$4:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$9$a6a52e7fdfa7950f4191d4e728c588a87c66e00b2c7dc2dcf223c6e020a1dc21$4:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$9$b82688176097e401b12f3bf56a94c8b730e43a5e908779622ed408659b98c94b$10:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.admin.AdminScreensKt$$InternalSyntheticLambda$9$ccb6834a49a9e80778dedee15fdae64be872d0c3630c6f3e841ad28b945f1fe5$8:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.admin.AdminScreensKt$AuditScreen$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.admin.AdminScreensKt$ClaimDeviceDialog$2$1$1$1:
@@ -76098,26 +76037,14 @@ com.vidyalayaa.app.ui.admin.ComposableSingletons$AdminScreensKt:
     public static kotlin.jvm.functions.Function2 getLambda$992994979$app_release()
 com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$10$5a85e93a7284a7b6e4dcaa100e5c2f64a7f00c7e3238508c042f56c8ea8fb129$1:
     public final synthetic int f$3
-com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$10$9ef5b68c24bac42a10461775020b14c4860704029dc1dcce3013f58d414a8d81$4:
-    public final synthetic int f$7
-com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$10$d16f1955f4ecd314d201fa4f991029dedbd22c5e6ae6e682881fb1a00af54664$2:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$10$f1ca068976d6edf16d0455bc2aad9271f44e03bfba388a03b0da63a8a149d041$2:
     public final synthetic int f$2
 com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$12$6a3241951159aa009b01874ffd3c86c00e8d57ce1d2fd3ffab824d607b63df93$1:
     public final synthetic int f$2
-com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$9$62580da24ae0b977155cd81d1afa0ac00b9ce146f10ed17d9169e453b9ee9235$15:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$9$62580da24ae0b977155cd81d1afa0ac00b9ce146f10ed17d9169e453b9ee9235$6:
     public final synthetic androidx.compose.foundation.layout.RowScopeInstance f$0
 com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$9$62580da24ae0b977155cd81d1afa0ac00b9ce146f10ed17d9169e453b9ee9235$7:
     public final synthetic androidx.compose.foundation.layout.RowScopeInstance f$0
-com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$9$683b7cc0fbd978210fddfc537d8b43c367d44d0536125b51c8bd0f10e038d99f$7:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$9$8b6b6431185ccc2f94bb8060debcbcd21fb1b22d176433373a23d7ccc9421b89$18:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$$InternalSyntheticLambda$9$98beff7f6e6d4a36486d0bb02da59937cb67f64b3fbe8b6f05a45a626728aa45$20:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$AttendanceCalendarScreen$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.attendance.AttendanceScreensKt$AttendanceCalendarScreen$3$7$1$1$1:
@@ -76484,7 +76411,6 @@ com.vidyalayaa.app.ui.components.LoadState$Failed:
     public final boolean getOffline()
 com.vidyalayaa.app.ui.components.LoadState$Ready:
     static void <clinit>()
-    public final java.lang.Object getValue()
 com.vidyalayaa.app.ui.components.MediaComponentsKt$$InternalSyntheticLambda$11$c58d5d92e7d95f781d3be616e9e27c0806777f8805b93c7895cb889107f8df95$3:
     public final synthetic int f$3
 com.vidyalayaa.app.ui.components.MediaComponentsKt$$InternalSyntheticLambda$11$ce34facb1299e529feb08e99368c182d482f66c130a85a52f37249d2a1e1ec7b$0:
@@ -76588,8 +76514,6 @@ com.vidyalayaa.app.ui.fees.FeesScreensKt$$InternalSyntheticLambda$10$2c8122baa06
     public final synthetic int f$12
 com.vidyalayaa.app.ui.fees.FeesScreensKt$$InternalSyntheticLambda$10$b743e11f7738885ce72c5394591ffcba19b8839c32cc586af932cc6044294ee9$0:
     public final synthetic int f$1
-com.vidyalayaa.app.ui.fees.FeesScreensKt$$InternalSyntheticLambda$9$590c856bbbe4ddf94c9d20016d03dcfa0b2704d4a6b37caafa767f81484822ca$18:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.fees.FeesScreensKt$CollectPaymentDialog$2$1$1$1:
     public int I$0
     public java.lang.Object L$1
@@ -76943,14 +76867,6 @@ com.vidyalayaa.app.ui.notifications.ComposableSingletons$NotificationsScreensKt:
     public static kotlin.jvm.functions.Function3 getLambda$1766717044$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$345277447$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$928561538$app_release()
-com.vidyalayaa.app.ui.notifications.NotificationsScreensKt$$InternalSyntheticLambda$10$07dd439043bec02cd96637ddfd9e73ff099409f89772feb7453a43c00189c03a$10:
-    public final synthetic int f$5
-com.vidyalayaa.app.ui.notifications.NotificationsScreensKt$$InternalSyntheticLambda$10$f0b28ebf20a779b3c2646c49c2d5c9625348687567027109a6a3bf2aad98c6e5$5:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.notifications.NotificationsScreensKt$$InternalSyntheticLambda$10$f738e08222d7a58d98d2b68911cb217a502aeb06556ccd91c9f39bb077ef1146$2:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.notifications.NotificationsScreensKt$$InternalSyntheticLambda$9$99c7a906c3113bb4cc750c2270f63e4840ee91df533bbd4ea5b5ce05866f651b$12:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.notifications.NotificationsScreensKt$AlertSettingsTab$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.notifications.NotificationsScreensKt$AlertSettingsTab$3$5$1$1$1:
@@ -77134,44 +77050,10 @@ com.vidyalayaa.app.ui.platform.ComposableSingletons$PlatformScreensKt:
     public static kotlin.jvm.functions.Function3 getLambda$740775757$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$76983297$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$991027604$app_release()
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$2141b5033e410af0701314a8832a00cad5b9faf1eaed3c2fbf6163ffec6c8053$3:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$4ea4958156f13ce0afc002a434c9064f70a24b1f7160f03d111b059ed5b1fc06$3:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$52aff29e51842b7138d37ceb2ef780726dae6d46ee1d39a5faf672b088a97096$4:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$5e2269458c110f12ed0b826657571b4ec5c9bffa35e2bad2d75269a029fe07da$2:
     public final synthetic int f$2
 com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$7ca0892147106796c6070234d456f13f680cb7a75f98d2ebee7151057c50ab3a$27:
     public final synthetic int f$12
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$8ac3922d706aeb1e3b7061cb1005f26bd3fe89da08b5c6c5d17da5404ba04a89$3:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$9cc2e57aa66dc47ceafae1ba42b8549e6e83fdb5543390489be4915f66cbb15f$3:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$d386d09066edf9cd36bd87493edca5e84e459d719b0d95a8a1563751500aa224$4:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$d779a3c1a612802655cd04ce31d5318f20380103be822baf18cc02673afca3b6$2:
-    public final synthetic int f$2
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$f71199a2f431e378f44afece66337406edea9cf938f5a2db5fd738cd2eae9c74$3:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$11$1bf581c90426399c8fdda5ce4061899524aea4a16dd00c059ff3baf32d04060d$3:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$11$42da8439ad4f312d1104b8362abbad59ce786f8c8dfad125a46e9094fdd8755f$4:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$11$5f5b37d87e501a3bd4a84f552a3c8966586cd93f230d16dd308f5159f16ec740$4:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$11$8760e25901712b2f0f0dd0c84635edc991bd2b0cc32c10da061c76bb39795559$4:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$11$bcdcd8fbc266ba4cb168db59b55b08b647e3a988d6281ac4adc10c56476d38cc$4:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$11$f02534f3eb89af9f47fa8f9c5c56d20e5e18216d248d75ad53ef89179427baab$3:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$11$faf396d1b33763ac7daa69eb76f7c7dc31f65f888b5032279e10c005a75f9adf$4:
-    public final synthetic int f$5
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$9$43625b58301b355b34c19c3cde60d1aee020bfdd71d1f96e76dcdd2b2a26c70c$0:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$9$43625b58301b355b34c19c3cde60d1aee020bfdd71d1f96e76dcdd2b2a26c70c$28:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.platform.PlatformScreensKt$AssignCampusDialog$1$1:
     public int I$0
     public java.lang.Object L$1
@@ -77333,24 +77215,10 @@ com.vidyalayaa.app.ui.resources.ComposableSingletons$ResourceScreensKt:
     public static kotlin.jvm.functions.Function3 getLambda$-649692150$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-763147185$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$504533749$app_release()
-com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$10$45669a0d61ecfba739f4b5902a4634cf5a166384d416c386bf488a30f4b44a70$4:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$10$9a126f0410e1936b2294ae2b0fabea555073b500c03b6876bc67061b42269e95$4:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$12$9c61fff18cf8fe4367374c55ace76e258c2c714d4f76947f2a89cae6a4d62b91$2:
     public final synthetic int f$8
-com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$9$165d550a3e44b6856a0bde9d3bc8646a9c2cfa9886a6268dfd7b114c51845ba0$0:
-    public final synthetic int f$5
-com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$9$165d550a3e44b6856a0bde9d3bc8646a9c2cfa9886a6268dfd7b114c51845ba0$10:
-    public final synthetic int f$5
-com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$9$4d07811c9fac4027d00dd02d59da2e93437cf97af816131f50b9d29330c4c7cd$0:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$9$4d07811c9fac4027d00dd02d59da2e93437cf97af816131f50b9d29330c4c7cd$1:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$9$4d07811c9fac4027d00dd02d59da2e93437cf97af816131f50b9d29330c4c7cd$2:
     public final synthetic com.vidyalayaa.app.data.repo.ResourceSpec f$2
-com.vidyalayaa.app.ui.resources.ResourceScreensKt$$InternalSyntheticLambda$9$4d07811c9fac4027d00dd02d59da2e93437cf97af816131f50b9d29330c4c7cd$8:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.resources.ResourceScreensKt$BlockCardResourceDialog$2$1$1$1:
     public int I$0
     public java.lang.Object L$1
@@ -77460,10 +77328,6 @@ com.vidyalayaa.app.ui.results.ComposableSingletons$ResultsScreensKt:
     public static kotlin.jvm.functions.Function2 getLambda$967532727$app_release()
 com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$10$2424f4b41af19e8aa3bdd536633245edc45c37fb38d4a669aba6573a2cd719ff$1:
     public final synthetic int f$5
-com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$10$2c1bb3cd743952f99f96526f6ac35c6a03dfe39de52c69aae767e4459323f8fa$10:
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$10$6abc5993ad11b5a37e732522191a2d2a9b99e1715679a120e46b8fda56208d61$3:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$11$50447a4e23e04c1b17436308f375d52d1e80118c25ca1bcc74e2266600f6cef0$0:
     public final synthetic java.lang.String f$1
 com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$11$50447a4e23e04c1b17436308f375d52d1e80118c25ca1bcc74e2266600f6cef0$1:
@@ -77472,16 +77336,6 @@ com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$11$8758c
     public final synthetic int f$2
 com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$11$9d6c570eac63414b06726a6720d84b42f9dffb59732ed1564b21e0c36a2f6b46$1:
     public final synthetic int f$4
-com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$9$33070c68acabf2e56c49d2438dd78dab20f44d465b4742f379edac6f8ce918ee$14:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$9$33070c68acabf2e56c49d2438dd78dab20f44d465b4742f379edac6f8ce918ee$1:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$9$4ca2dbe82888558ad2ea9676677eea8121936972c8d43f64e8fc51401eaf9146$1:
-    public final synthetic int f$5
-com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$9$af3e86ac8727be466da76b6fb1c4c33bfce9d112869f2e8764e84bff35af4b0f$0:
-    public final synthetic int f$3
-com.vidyalayaa.app.ui.results.ResultsScreensKt$$InternalSyntheticLambda$9$af3e86ac8727be466da76b6fb1c4c33bfce9d112869f2e8764e84bff35af4b0f$21:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.results.ResultsScreensKt$AcademicAnalyticsSection$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.results.ResultsScreensKt$AcademicAnalyticsSection$3$1:
@@ -77634,10 +77488,6 @@ com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$5$d306f6cb412a78c17
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$5$d306f6cb412a78c179c52dd63fc85826b630663df54df9543dd6534e51850626$1
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$5$ef773a06cf91bcd8966f3649fc7864452d738a582ea7c9c87ff1e2a91386fbfc$4:
     public final synthetic int f$3
-com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$6$215d357d98fe7ee21b5b500f6193af2c59eefd93fea696eaf2440b2043cfa36c$6:
-    public final synthetic int f$9
-com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$7$c83a477f4de3054fc1e3df4b80274eb659b4414672749b6fc60d145f11703120$1:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$8$14032b6b2d64901f43ead49ce132d0fc9c5de1570bfe6ead79c3c39c863faef9$12
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$8$14032b6b2d64901f43ead49ce132d0fc9c5de1570bfe6ead79c3c39c863faef9$19
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$8$14032b6b2d64901f43ead49ce132d0fc9c5de1570bfe6ead79c3c39c863faef9$26
@@ -77718,7 +77568,6 @@ com.vidyalayaa.app.ui.shell.ShellKt:
     public static final void access$SchoolDeletionApprovalDialog$lambda$5(androidx.compose.runtime.MutableState,boolean)
 com.vidyalayaa.app.ui.state.AppUiState:
     public static final int $stable
-    static void <clinit>()
     public static com.vidyalayaa.app.ui.state.AppUiState copy()
     public static java.lang.String getError()
     public static com.vidyalayaa.app.data.model.Me getMe()
@@ -77790,10 +77639,8 @@ com.vidyalayaa.app.ui.student.StudentScreensKt$$InternalSyntheticLambda$10$5e45d
     public final synthetic int f$4
     public final synthetic int f$5
 com.vidyalayaa.app.ui.student.StudentScreensKt$$InternalSyntheticLambda$9$f2ed7ece93e70445b935db7b512cff9896570422c8448258d21e1944c9a96a33$0:
-    public final synthetic int f$4
     public final synthetic int f$5
 com.vidyalayaa.app.ui.student.StudentScreensKt$$InternalSyntheticLambda$9$f2ed7ece93e70445b935db7b512cff9896570422c8448258d21e1944c9a96a33$10:
-    public final synthetic int f$4
     public final synthetic int f$5
 com.vidyalayaa.app.ui.student.StudentScreensKt$StudentLearningScreen$1$1$1$a$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -77843,13 +77690,10 @@ com.vidyalayaa.app.ui.students.ComposableSingletons$StudentDirectoryScreensKt:
     public static kotlin.jvm.functions.Function2 getLambda$902962226$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$946451990$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$980952497$app_release()
-com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$10$172912123378a01aad9f54a568f1938ba14832f9bf1f803a9d63d7844b7e2dc8$6:
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$10$428c56cc8ecd11cc1d1aecd1bc4bba55f6897a2970b974b998d3a831eac0a21c$2:
     public final synthetic java.lang.String f$3
 com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$10$428c56cc8ecd11cc1d1aecd1bc4bba55f6897a2970b974b998d3a831eac0a21c$5:
     public final synthetic java.lang.String f$1
-    public final synthetic int f$4
 com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$10$4aa5195c45d8f78dac537da5be62270c259c723c8bd0666d9eec22f1875e76f7$0:
     public final synthetic java.lang.String f$4
 com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$10$4aa5195c45d8f78dac537da5be62270c259c723c8bd0666d9eec22f1875e76f7$2:
@@ -77858,15 +77702,10 @@ com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambd
     public final synthetic java.lang.String f$0
 com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$10$4aa5195c45d8f78dac537da5be62270c259c723c8bd0666d9eec22f1875e76f7$6:
     public final synthetic java.lang.String f$1
-    public final synthetic int f$4
-com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$10$8f8b4a1807b253509310b57ab09eba7eec42db532624a143d7f2da42bc11868e$13:
-    public final synthetic int f$5
 com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$11$0faa43509d3d1a4b02fb3041e766a93095c1a025e5e9cdbe0fec18602121bba8$0:
     public final synthetic java.lang.String f$4
 com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$11$a7704215fd8f6229106fc5e4ac12ad5fc8895a53c0fbfc3b4758f26e1471b26c$0:
     public final synthetic java.lang.String f$5
-com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$$InternalSyntheticLambda$9$32f1f7e35dd996663c1599a0a879d99e1237cb384eb0c3e6bbf55318768912bb$10:
-    public final synthetic int f$3
 com.vidyalayaa.app.ui.students.StudentDirectoryScreensKt$PhotoImportDialog$2$1$1$1:
     public final synthetic java.lang.String $kind
     public int I$0

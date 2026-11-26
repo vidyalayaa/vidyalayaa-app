@@ -700,9 +700,35 @@ class SchoolRepository(
             ),
         ).jsonObject
 
+    /** Loads all pages from any backend endpoint bounded by the API max page_size (100). */
+    suspend fun fetchAllPages(
+        path: String,
+        query: Map<String, String?> = emptyMap(),
+    ): List<JsonObject> {
+        val rows = mutableListOf<JsonObject>()
+        var page = 1
+        while (true) {
+            val pagedQuery = LinkedHashMap<String, String?>(query.size + 2).apply {
+                putAll(query)
+                put("page", page.toString())
+                put("page_size", MAX_PAGE_SIZE.toString())
+            }
+            val obj = api.get(path, pagedQuery).jsonObject
+            val data = obj.objects("data")
+            rows.addAll(data)
+            val total = (obj["total"] as? kotlinx.serialization.json.JsonPrimitive)?.content?.toIntOrNull() ?: data.size
+            if (data.isEmpty() || rows.size >= total) return rows
+            page++
+        }
+    }
+
     private fun queryString(query: Map<String, String?>): String {
         val parts = query.filter { !it.value.isNullOrBlank() }
             .map { (k, v) -> "$k=${java.net.URLEncoder.encode(v, "UTF-8")}" }
         return if (parts.isEmpty()) "" else "?" + parts.joinToString("&")
+    }
+
+    companion object {
+        const val MAX_PAGE_SIZE = 100
     }
 }
