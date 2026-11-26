@@ -155,4 +155,14 @@ class ParityUnitTest {
         assertNull(normalizeRoute("   "))
         assertNull(normalizeRoute(null))
     }
+
+    @Test
+    fun googleNonceHashMatchesSupabaseSha256HexContract() {
+        val raw = "vidyalayaa-sample-nonce-123"
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(raw.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+        assertEquals(64, digest.length)
+        assertTrue(digest.all { it in '0'..'9' || it in 'a'..'f' })
+    }
 }

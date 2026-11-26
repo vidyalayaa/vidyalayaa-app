@@ -24,6 +24,13 @@ Public client build configuration is read from [`gradle.properties`](../gradle.p
 
 > **Security Note**: Do **not** embed any Supabase `service_role` key, API admin secret, or signing keystore passphrase in source control or `gradle.properties`. All four Firebase client properties must be populated with your `:android:` Firebase app credentials to activate FCM device push registration on Android (`PushRegistrar`).
 
+## 2.1 Google Sign-In Configuration (Native & Fallback PKCE)
+For one-tap native Android Google Sign-In (`CredentialManager` / `GetSignInWithGoogleOption`) to return ID tokens directly without falling back to browser PKCE OAuth:
+1. In **Google Cloud Console -> APIs & Services -> Credentials** (the same Google Cloud project owning `VIDYALAYAA_GOOGLE_WEB_CLIENT_ID`), create **Android OAuth 2.0 Client ID(s)** for:
+   - Debug build package name `com.vidyalayaa.app.debug` with your local `debug.keystore` SHA-1 (`keytool -list -v -keystore ~/.android/debug.keystore`)
+   - Release build package name `com.vidyalayaa.app` with your Play App Signing / release keystore SHA-1
+2. In **Supabase Dashboard -> Authentication -> URL Configuration -> Redirect URLs**, add `vidyalayaa://auth/callback` so Custom Tab PKCE OAuth fallback returns directly into the Android app instead of opening the website.
+
 ## 3. Release Signing (`keystore.properties`)
 [`app/build.gradle.kts`](../app/build.gradle.kts) reads release signing credentials from an untracked root [`keystore.properties`](../keystore.properties) file if present:
 

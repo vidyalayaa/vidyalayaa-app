@@ -4,8 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Build
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -92,10 +94,15 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import androidx.credentials.Credential
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.credentials.exceptions.GetCredentialUnsupportedException
+import androidx.credentials.exceptions.NoCredentialException
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.zxing.BarcodeFormat
@@ -212,6 +219,7 @@ fun LoginScreen(
     var recovery by remember(startRecovery) { mutableStateOf(startRecovery) }
     var busy by remember { mutableStateOf(false) }
     var googleBusy by remember { mutableStateOf(false) }
+    var googleError by remember { mutableStateOf<String?>(null) }
     var error by remember(initialError) { mutableStateOf(initialError) }
     var message by remember { mutableStateOf<String?>(null) }
 
@@ -328,53 +336,126 @@ fun LoginScreen(
         }
     }
 
+    fun extractGoogleCredential(credential: Credential?): GoogleIdTokenCredential? = when {
+        credential is GoogleIdTokenCredential -> credential
+        credential is CustomCredential && (
+            credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL ||
+                credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_SIWG_CREDENTIAL
+            ) -> runCatching { GoogleIdTokenCredential.createFrom(credential.data) }.getOrNull()
+        else -> null
+    }
+
+    suspend fun exchangeGoogleIdToken(
+        idToken: String,
+        rawNonce: String,
+        tokenOverride: String? = captchaToken,
+    ) {
+        try {
+            val res = container.auth.signInWithGoogleIdToken(idToken, tokenOverride, rawNonce)
+            captchaToken = null
+            challengeCounter += 1
+            if (res.needsMfa) {
+                val factor = res.factors.firstOrNull { it.verified }
+                if (factor != null) onMfaRequired(factor.id) else onAuthenticated()
+            } else {
+                onAuthenticated()
+            }
+        } catch (e: Exception) {
+            if (e is AuthException && e.isCaptchaRequired) {
+                pendingCaptchaAction = { freshToken ->
+                    if (!googleBusy) {
+                        googleBusy = true
+                        googleError = null
+                        scope.launch {
+                            try {
+                                exchangeGoogleIdToken(idToken, rawNonce, freshToken)
+                            } finally {
+                                googleBusy = false
+                            }
+                        }
+                    }
+                }
+                showTurnstileModal = true
+                googleError = "Complete the security check to finish signing in with Google."
+            } else {
+                googleError = e.message ?: "Google sign-in could not be completed."
+                captchaToken = null
+                challengeCounter += 1
+            }
+        }
+    }
+
     fun signInGoogle() {
         if (googleBusy || busy) return
         googleBusy = true
+        googleError = null
         error = null
         message = null
         scope.launch {
             try {
                 if (!container.auth.googleEnabled()) {
-                    error = "Google sign-in is not available yet. Use email and password or contact your administrator."
+                    googleError = "Google sign-in is not available yet. Use email and password or contact your administrator."
                     return@launch
                 }
                 val activity = context.findActivity()
                 val webClientId = BuildConfig.GOOGLE_WEB_CLIENT_ID.trim()
-                if (activity != null && webClientId.isNotBlank()) {
-                    // Try native in-app Android Credential Manager first (zero browser / website redirect).
-                    val credResult = runCatching {
-                        val cm = CredentialManager.create(activity)
-                        val option = GetSignInWithGoogleOption.Builder(webClientId).build()
-                        val req = GetCredentialRequest.Builder().addCredentialOption(option).build()
+                if (activity == null) {
+                    googleError = "Google sign-in requires an active screen context. Try again."
+                    return@launch
+                }
+                if (webClientId.isBlank()) {
+                    googleError = "Google client configuration is missing in this build."
+                    return@launch
+                }
+
+                // Pure in-app Google Sign-In via Android Credential Manager (never opens external browser/website).
+                val (rawNonce, hashedNonce) = container.auth.generateGoogleNonce()
+                val cm = CredentialManager.create(activity)
+                var credResult = runCatching {
+                    val option = GetSignInWithGoogleOption.Builder(webClientId)
+                        .setNonce(hashedNonce)
+                        .build()
+                    val req = GetCredentialRequest.Builder().addCredentialOption(option).build()
+                    cm.getCredential(activity, req)
+                }
+
+                val firstErr = credResult.exceptionOrNull()
+                if (firstErr is NoCredentialException || firstErr is GetCredentialUnsupportedException) {
+                    credResult = runCatching {
+                        val googleIdOption = GetGoogleIdOption.Builder()
+                            .setFilterByAuthorizedAccounts(false)
+                            .setServerClientId(webClientId)
+                            .setAutoSelectEnabled(false)
+                            .setNonce(hashedNonce)
+                            .build()
+                        val req = GetCredentialRequest.Builder().addCredentialOption(googleIdOption).build()
                         cm.getCredential(activity, req)
                     }
-                    val credential = credResult.getOrNull()?.credential
-                    if (credential is CustomCredential &&
-                        credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-                    ) {
-                        val googleCred = GoogleIdTokenCredential.createFrom(credential.data)
-                        val res = container.auth.signInWithGoogleIdToken(googleCred.idToken, captchaToken)
-                        captchaToken = null
-                        challengeCounter += 1
-                        if (res.needsMfa) {
-                            val factor = res.factors.firstOrNull { it.verified }
-                            if (factor != null) onMfaRequired(factor.id) else onAuthenticated()
-                        } else {
-                            onAuthenticated()
-                        }
-                        return@launch
-                    }
-                    val err = credResult.exceptionOrNull()
-                    if (err is GetCredentialCancellationException) {
-                        return@launch
-                    }
                 }
-                // Fallback to PKCE OAuth using app deep-link redirect (vidyalayaa://auth/callback).
-                val url = container.auth.beginGoogleSignIn()
-                openCustomTab(context, url)
+
+                val googleCred = extractGoogleCredential(credResult.getOrNull()?.credential)
+                if (googleCred != null) {
+                    exchangeGoogleIdToken(googleCred.idToken, rawNonce, captchaToken)
+                    return@launch
+                }
+
+                val err = credResult.exceptionOrNull()
+                val rawErrMsg = err?.message.orEmpty()
+                val looksLikeConfigError = listOf("16", "10", "28444", "developer", "caller", "reauth", "configuration")
+                    .any { rawErrMsg.contains(it, ignoreCase = true) }
+                val sha1 = appSigningSha1(context)
+                googleError = when {
+                    err is GetCredentialCancellationException && !looksLikeConfigError ->
+                        "Google sign-in did not complete in the Google account prompt (package ${context.packageName}, SHA-1 ${sha1 ?: "unavailable"}). Ensure this app SHA-1 is added as an Android OAuth client in Google Cloud Console, or sign in with email & password below."
+                    err is NoCredentialException ->
+                        "No eligible Google account credential was returned. Sign in with your email and password or email code below."
+                    err is GetCredentialException ->
+                        "Google Play Services could not verify this app (${err.message ?: err.type}). Package ${context.packageName}, SHA-1 ${sha1 ?: "unavailable"}."
+                    else ->
+                        "Could not read a Google ID token on this device. Please try again or sign in with email and password."
+                }
             } catch (e: Exception) {
-                error = e.message ?: "Could not start Google sign-in. Please try again."
+                googleError = e.message ?: "Could not complete Google sign-in. Please try again."
             } finally {
                 googleBusy = false
             }
@@ -643,6 +724,23 @@ fun LoginScreen(
                         fontWeight = FontWeight.SemiBold,
                         color = palette.ink,
                     )
+                }
+
+                if (googleError != null) {
+                    Spacer(Modifier.height(10.dp))
+                    Surface(
+                        color = palette.dangerSoft,
+                        border = BorderStroke(1.dp, palette.dangerLine),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            googleError!!,
+                            color = palette.dangerInk,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(12.dp),
+                        )
+                    }
                 }
 
                 Spacer(Modifier.height(18.dp))
@@ -1820,10 +1918,14 @@ internal fun openCustomTab(context: Context, url: String) {
     val intent = CustomTabsIntent.Builder()
         .setShowTitle(true)
         .build()
-    intent.intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    if (context !is Activity) {
+        intent.intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
     runCatching { intent.launchUrl(context, Uri.parse(url)) }
         .onFailure {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            val viewIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            if (context !is Activity) viewIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(viewIntent)
         }
 }
 
@@ -1832,3 +1934,17 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     is ContextWrapper -> baseContext.findActivity()
     else -> null
 }
+
+@Suppress("DEPRECATION")
+private fun appSigningSha1(context: Context): String? = runCatching {
+    val pm = context.packageManager
+    val certs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        val info = pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+        info.signingInfo?.apkContentsSigners
+    } else {
+        pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNATURES).signatures
+    }
+    val certBytes = certs?.firstOrNull()?.toByteArray() ?: return null
+    val digest = java.security.MessageDigest.getInstance("SHA-1").digest(certBytes)
+    digest.joinToString(":") { "%02X".format(it) }
+}.getOrNull()

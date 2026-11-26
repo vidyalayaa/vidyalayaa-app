@@ -228,7 +228,7 @@ fun AppRoot(container: AppContainer, vm: AppViewModel) {
                         container = container,
                         themeMode = themeMode,
                         onThemeChange = { vm.setThemeMode(it) },
-                        initialError = linkError,
+                        initialError = linkError ?: state.error,
                         startRecovery = startRecovery,
                         onMfaRequired = { factor ->
                             mfaFactor = factor

@@ -53,7 +53,7 @@ class SecureStore(context: Context) {
             val payload = ByteArray(cipher.iv.size + encrypted.size)
             cipher.iv.copyInto(payload)
             encrypted.copyInto(payload, cipher.iv.size)
-            prefs.edit().putString(key, Base64.encodeToString(payload, Base64.NO_WRAP)).apply()
+            prefs.edit().putString(key, Base64.encodeToString(payload, Base64.NO_WRAP)).commit()
         }
     }
 
@@ -68,17 +68,17 @@ class SecureStore(context: Context) {
             cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, iv))
             String(cipher.doFinal(body), Charsets.UTF_8)
         }.getOrElse {
-            prefs.edit().remove(key).apply()
+            prefs.edit().remove(key).commit()
             null
         }
     }
 
     fun remove(key: String) {
-        prefs.edit().remove(key).apply()
+        prefs.edit().remove(key).commit()
     }
 
     fun clearSession() {
-        prefs.edit().remove(SESSION_KEY).apply()
+        prefs.edit().remove(SESSION_KEY).commit()
     }
 
     fun clearCache() {

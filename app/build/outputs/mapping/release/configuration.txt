@@ -189,9 +189,12 @@
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
 
-# Firebase Messaging
+# Firebase Messaging & Google Identity Credential Manager
 -keep class com.google.firebase.** { *; }
 -keep class com.google.android.gms.** { *; }
+-keep class androidx.credentials.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-dontwarn androidx.credentials.**
 
 # Coil
 -dontwarn coil.**

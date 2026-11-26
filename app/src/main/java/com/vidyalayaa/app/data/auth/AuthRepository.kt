@@ -83,12 +83,26 @@ class AuthRepository(
             SignInResult(session, loadFactors(session))
         }
 
-    suspend fun signInWithGoogleIdToken(idToken: String, captchaToken: String? = null): SignInResult =
+    fun generateGoogleNonce(): Pair<String, String> {
+        val raw = base64Url(ByteArray(32).also(SecureRandom()::nextBytes))
+        val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+        val hashed = digest.joinToString("") { "%02x".format(it) }
+        return raw to hashed
+    }
+
+    suspend fun signInWithGoogleIdToken(
+        idToken: String,
+        captchaToken: String? = null,
+        nonce: String? = null,
+    ): SignInResult =
         withContext(Dispatchers.IO) {
             requireConfigured()
             val payload = buildJsonObject {
                 put("provider", "google")
                 put("id_token", idToken)
+                if (!nonce.isNullOrBlank()) {
+                    put("nonce", nonce)
+                }
                 if (!captchaToken.isNullOrBlank()) {
                     put("gotrue_meta_security", buildJsonObject {
                         put("captcha_token", captchaToken)
