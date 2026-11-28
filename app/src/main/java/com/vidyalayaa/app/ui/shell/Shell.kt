@@ -165,6 +165,7 @@ import com.vidyalayaa.app.ui.attendance.AttendanceHistoryScreen
 import com.vidyalayaa.app.ui.attendance.AttendanceScreen
 import com.vidyalayaa.app.ui.components.AskVidyalayaaDialog
 import com.vidyalayaa.app.ui.components.BrandMark
+import com.vidyalayaa.app.ui.components.PersonAvatar
 import com.vidyalayaa.app.ui.components.ThemeToggleButton
 import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.fees.FeeStudentScreen
@@ -199,7 +200,7 @@ import kotlinx.serialization.json.put
 import java.time.Instant
 import java.util.Locale
 
-private data class DrawerEntry(
+internal data class DrawerEntry(
     val route: String,
     val label: String,
     val icon: ImageVector,
@@ -207,7 +208,7 @@ private data class DrawerEntry(
     val badgeCount: Int = 0,
 )
 
-private data class BottomTab(
+internal data class BottomTab(
     val route: String,
     val label: String,
     val icon: ImageVector,
@@ -253,6 +254,8 @@ fun SchoolShell(
     var pendingDeletion by remember { mutableStateOf<JsonObject?>(null) }
     var showDeletionDialog by remember { mutableStateOf(false) }
     var showAskDialog by remember { mutableStateOf(false) }
+    var myPhoto by remember { mutableStateOf<JsonObject?>(null) }
+    var orgCampuses by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
 
     val role = me.role.orEmpty().lowercase(Locale.US)
     val isStaffPortal = role in listOf("school_admin", "principal", "teacher", "finance_staff")
@@ -271,6 +274,13 @@ fun SchoolShell(
     }
 
     LaunchedEffect(me.id, me.school?.schoolId, isAdmin) {
+        myPhoto = if (me.school != null && role != "parent") {
+            container.repo.myPhotoReference()
+        } else null
+        orgCampuses = if (me.school != null && me.featureOn("multi_campus") && me.can("subscription.read")) {
+            runCatching { container.repo.organizationCampuses().objects("data") }.getOrDefault(emptyList())
+        } else emptyList()
+
         if (isAdmin && me.school != null) {
             pendingDeletion = runCatching {
                 val res = container.repo.deletionApproval()
@@ -280,9 +290,7 @@ fun SchoolShell(
                 req
             }.getOrNull()
             activeSupportGrant = runCatching {
-                container.repo.supportAccess().objects("grants").any {
-                    !it.nonBlank("approved_by").isNullOrBlank() && it.nonBlank("revoked_at").isNullOrBlank()
-                }
+                container.repo.activeSupportAccess().objects("data").isNotEmpty()
             }.getOrDefault(false)
         } else {
             pendingDeletion = null
@@ -342,6 +350,7 @@ fun SchoolShell(
     val drawerBody: @Composable () -> Unit = {
         SchoolDrawerContent(
             me = me,
+            campuses = orgCampuses,
             currentRoute = currentRoute,
             entries = drawerEntries,
             wide = wide,
@@ -369,6 +378,8 @@ fun SchoolShell(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 ShellTopBar(
+                    container = container,
+                    myPhoto = myPhoto,
                     title = me.school?.schoolName ?: "Vidyalayaa",
                     subtitle = role.roleLabel(),
                     showMenu = !wide,
@@ -382,6 +393,7 @@ fun SchoolShell(
                     onSearch = {
                         when {
                             (role == "school_admin" || role == "principal") && me.can("students.read") -> navigateTo("directory")
+                            role == "teacher" && me.can("classrooms.read") -> navigateTo("teacher/roster")
                             me.can("students.read") -> navigateTo("resource/students")
                             me.can("assignments.read") -> navigateTo("materials")
                             else -> showAskDialog = true
@@ -390,7 +402,7 @@ fun SchoolShell(
                     onAsk = { showAskDialog = true },
                     onThemeChange = { vm.setThemeMode(it) },
                     onNotifications = { navigateTo("notifications") },
-                    onProfile = { navigateTo("profile") },
+                    onProfile = { navigateTo(if (role == "student") "student/profile" else "profile") },
                 )
             },
             bottomBar = {
@@ -510,6 +522,8 @@ fun SchoolShell(
 
 @Composable
 private fun ShellTopBar(
+    container: AppContainer,
+    myPhoto: JsonObject?,
     title: String,
     subtitle: String,
     showMenu: Boolean,
@@ -590,21 +604,37 @@ private fun ShellTopBar(
                     }
                 }
                 Spacer(Modifier.width(2.dp))
-                Surface(
-                    shape = CircleShape,
-                    color = palette.accent,
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .clickable(onClick = onProfile),
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(
-                            initials,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = palette.onAccent,
+                val pKind = myPhoto?.nonBlank("kind")
+                val pId = myPhoto?.nonBlank("id")
+                val pRev = myPhoto?.nonBlank("photo_id")
+                if (!pKind.isNullOrBlank() && !pId.isNullOrBlank() && !pRev.isNullOrBlank()) {
+                    Box(modifier = Modifier.clip(CircleShape).clickable(onClick = onProfile)) {
+                        PersonAvatar(
+                            container = container,
+                            kind = pKind,
+                            personId = pId,
+                            name = title,
+                            revision = pRev,
+                            size = 36.dp,
                         )
+                    }
+                } else {
+                    Surface(
+                        shape = CircleShape,
+                        color = palette.accent,
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .clickable(onClick = onProfile),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                initials,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = palette.onAccent,
+                            )
+                        }
                     }
                 }
                 Spacer(Modifier.width(4.dp))
@@ -617,6 +647,7 @@ private fun ShellTopBar(
 @Composable
 private fun SchoolDrawerContent(
     me: Me,
+    campuses: List<JsonObject>,
     currentRoute: String,
     entries: List<DrawerEntry>,
     wide: Boolean,
@@ -634,7 +665,7 @@ private fun SchoolDrawerContent(
             .navigationBarsPadding()
             .verticalScroll(rememberScrollState()),
     ) {
-        DrawerHeader(me = me, onSwitch = onSwitchSchool)
+        DrawerHeader(me = me, campuses = campuses, onSwitch = onSwitchSchool)
         if (onSwitchToPlatform != null) {
             Surface(
                 shape = RoundedCornerShape(14.dp),
@@ -739,9 +770,28 @@ private fun SchoolDrawerContent(
 }
 
 @Composable
-private fun DrawerHeader(me: Me, onSwitch: (String) -> Unit) {
+private fun DrawerHeader(
+    me: Me,
+    campuses: List<JsonObject> = emptyList(),
+    onSwitch: (String) -> Unit,
+) {
     val palette = MaterialTheme.brand
     var expanded by remember { mutableStateOf(false) }
+    val switchableSchools = remember(me.memberships, campuses) {
+        val seen = linkedMapOf<String, Triple<String, String, String>>()
+        me.memberships.forEach { m ->
+            seen[m.schoolId] = Triple(m.schoolId, m.schoolName, m.role)
+        }
+        campuses.forEach { c ->
+            val sid = c.string("school_id").orEmpty()
+            val sname = c.nonBlank("school_name") ?: sid
+            val r = c.nonBlank("role") ?: "school_admin"
+            if (sid.isNotBlank() && sid !in seen) {
+                seen[sid] = Triple(sid, sname, r)
+            }
+        }
+        seen.values.toList()
+    }
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             BrandMark(size = 34.dp)
@@ -768,7 +818,7 @@ private fun DrawerHeader(me: Me, onSwitch: (String) -> Unit) {
             border = BorderStroke(1.dp, palette.line),
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(enabled = me.memberships.size > 1) { expanded = true },
+                .clickable(enabled = switchableSchools.size > 1) { expanded = true },
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -790,22 +840,22 @@ private fun DrawerHeader(me: Me, onSwitch: (String) -> Unit) {
                         color = palette.accentInk,
                     )
                 }
-                if (me.memberships.size > 1) {
+                if (switchableSchools.size > 1) {
                     Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Switch school", tint = palette.muted)
                 }
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                me.memberships.forEach { m ->
+                switchableSchools.forEach { (sid, sname, r) ->
                     DropdownMenuItem(
                         text = {
                             Column {
-                                Text(m.schoolName, fontWeight = FontWeight.SemiBold)
-                                Text(m.role.roleLabel(), style = MaterialTheme.typography.bodySmall, color = palette.muted)
+                                Text(sname, fontWeight = FontWeight.SemiBold)
+                                Text(r.roleLabel(), style = MaterialTheme.typography.bodySmall, color = palette.muted)
                             }
                         },
                         onClick = {
                             expanded = false
-                            if (m.schoolId != me.school?.schoolId) onSwitch(m.schoolId)
+                            if (sid != me.school?.schoolId) onSwitch(sid)
                         },
                     )
                 }
@@ -1016,7 +1066,13 @@ private fun AppNavHost(
             TeacherAssessmentsScreen(container, me, kind, nav)
         }
         composable("subject-tests") { TeacherAssessmentsScreen(container, me, "SUBJECT_TEST", nav) }
-        composable("official-results") { ResultsScreen(container, me, nav) }
+        composable("official-results") {
+            if (me.role.equals("teacher", ignoreCase = true)) {
+                TeacherAssessmentsScreen(container, me, "OFFICIAL", nav)
+            } else {
+                ResultsScreen(container, me, nav)
+            }
+        }
 
         composable("attendance") { AttendanceScreen(container, me, nav) }
         composable("attendance-calendar") { AttendanceCalendarScreen(container, me, nav) }
@@ -1303,6 +1359,8 @@ private fun PlatformShell(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 ShellTopBar(
+                    container = container,
+                    myPhoto = null,
                     title = "Platform Console",
                     subtitle = if (me.school != null) "Super Admin • ${me.school.schoolName}" else "Super Admin",
                     showMenu = !wide,
@@ -1405,13 +1463,13 @@ private fun PlatformShell(
     }
 }
 
-private fun buildBottomTabs(me: Me): List<BottomTab> {
+internal fun buildBottomTabs(me: Me): List<BottomTab> {
     val role = me.role.orEmpty().lowercase(Locale.US)
     if (role == "student") {
         val tabs = mutableListOf(BottomTab("home", "Overview", Icons.Rounded.Home))
         tabs += BottomTab("student/learning", "Learning", Icons.Rounded.AutoStories)
         if (me.can("assignments.read")) tabs += BottomTab("homework", "Homework", Icons.AutoMirrored.Rounded.Assignment)
-        if (me.can("results.read") && me.featureOn("results")) tabs += BottomTab("results", "Results", Icons.AutoMirrored.Rounded.FactCheck)
+        if (me.can("marks.read")) tabs += BottomTab("results", "Results", Icons.AutoMirrored.Rounded.FactCheck)
         tabs += BottomTab("_drawer", "More", Icons.Rounded.MoreHoriz, opensDrawer = true)
         return tabs.take(5)
     }
@@ -1426,28 +1484,30 @@ private fun buildBottomTabs(me: Me): List<BottomTab> {
     val tabs = mutableListOf(BottomTab("home", "Overview", Icons.Rounded.Home))
     when (role) {
         "finance_staff" -> {
-            if (me.can("fees.read") && me.featureOn("fees")) tabs += BottomTab("fees", "Fees", Icons.Rounded.AccountBalanceWallet)
+            if (me.can("fees.read")) tabs += BottomTab("fees", "Fees", Icons.Rounded.AccountBalanceWallet)
             if (me.can("notifications.read")) tabs += BottomTab("notifications", "Alerts", Icons.Rounded.Notifications)
-            if (me.can("reports.read") && me.featureOn("reports")) tabs += BottomTab("reports", "Reports", Icons.Rounded.Assessment)
+            if (me.can("reports.export")) tabs += BottomTab("reports", "Reports", Icons.Rounded.Assessment)
         }
         else -> {
-            if (me.can("attendance.read") && me.featureOn("attendance")) {
+            if (me.can("attendance.read")) {
                 tabs += BottomTab("attendance", "Attendance", Icons.Rounded.Schedule)
             }
             when {
                 me.isLeadership && me.can("students.read") -> tabs += BottomTab("directory", "Students", Icons.Rounded.School)
-                role == "teacher" && me.can("academics.read") && me.featureOn("academics") ->
-                    tabs += BottomTab("academics", "Academics", Icons.Rounded.Class)
-                me.can("results.read") && me.featureOn("results") ->
+                role == "teacher" && me.can("classrooms.read") ->
+                    tabs += BottomTab("teacher/roster", "Classes", Icons.Rounded.Class)
+                me.can("marks.read") ->
                     tabs += BottomTab("results", "Results", Icons.AutoMirrored.Rounded.FactCheck)
             }
             when {
                 role == "teacher" && me.can("assignments.read") ->
                     tabs += BottomTab("homework", "Homework", Icons.AutoMirrored.Rounded.Assignment)
-                me.can("fees.read") && me.featureOn("fees") ->
+                me.can("fees.read") ->
                     tabs += BottomTab("fees", "Fees", Icons.Rounded.AccountBalanceWallet)
-                me.can("results.read") && me.featureOn("results") && tabs.none { it.route == "results" } ->
+                me.can("marks.read") && role != "teacher" && tabs.none { it.route == "results" } ->
                     tabs += BottomTab("results", "Results", Icons.AutoMirrored.Rounded.FactCheck)
+                me.can("marks.read") && role == "teacher" ->
+                    tabs += BottomTab("teacher/assessments/SUBJECT_TEST", "Marks", Icons.AutoMirrored.Rounded.FactCheck)
                 me.can("notifications.read") ->
                     tabs += BottomTab("notifications", "Alerts", Icons.Rounded.Notifications)
             }
@@ -1457,7 +1517,7 @@ private fun buildBottomTabs(me: Me): List<BottomTab> {
     return tabs.distinctBy { it.route }.take(5)
 }
 
-private fun buildDrawerEntries(me: Me, unreadCount: Int): List<DrawerEntry> {
+internal fun buildDrawerEntries(me: Me, unreadCount: Int): List<DrawerEntry> {
     val role = me.role.orEmpty().lowercase(Locale.US)
     val list = mutableListOf<DrawerEntry>()
 
@@ -1469,11 +1529,11 @@ private fun buildDrawerEntries(me: Me, unreadCount: Int): List<DrawerEntry> {
         if (me.can("assignments.read")) list += DrawerEntry("materials", "Study Materials", Icons.Rounded.CloudDownload, "Learning")
         if (me.can("timetable.read") && me.featureOn("timetable")) list += DrawerEntry("timetable", "Timetable", Icons.Rounded.Schedule, "Schedule")
         if (me.can("calendar.read")) list += DrawerEntry("calendar", "Academic Calendar", Icons.Rounded.CalendarMonth, "Schedule")
-        if (me.can("results.read") && me.featureOn("results")) list += DrawerEntry("results", "Examinations & Results", Icons.AutoMirrored.Rounded.FactCheck, "Learning")
-        if (me.can("attendance.read") && me.featureOn("attendance")) {
+        if (me.can("marks.read")) list += DrawerEntry("results", "Examinations & Results", Icons.AutoMirrored.Rounded.FactCheck, "Learning")
+        if (me.can("attendance.read")) {
             list += DrawerEntry("attendance-calendar", "My Attendance Calendar", Icons.Rounded.EditCalendar, "Attendance")
         }
-        if (me.can("fees.read") && me.featureOn("fees")) list += DrawerEntry("fees", "Fees & Receipts", Icons.Rounded.AccountBalanceWallet, "Finance")
+        if (me.can("fees.read")) list += DrawerEntry("fees", "Fees & Receipts", Icons.Rounded.AccountBalanceWallet, "Finance")
         if (me.can("notifications.read")) list += DrawerEntry("notifications", "Notifications", Icons.Rounded.Notifications, "Updates", badgeCount = unreadCount)
         if (me.can("announcements.read")) list += DrawerEntry("resource/announcements", "Announcements", Icons.Rounded.Campaign, "Updates")
         list += DrawerEntry("student/profile", "Student Profile", Icons.Rounded.Person, "Account")
@@ -1490,10 +1550,10 @@ private fun buildDrawerEntries(me: Me, unreadCount: Int): List<DrawerEntry> {
                 list += DrawerEntry("resource/students", "Students", Icons.Rounded.School, "People")
             }
         }
-        if (me.can("parents.read")) list += DrawerEntry("resource/parents", "Parents", Icons.Rounded.Groups, "People")
-        if (me.can("teachers.read")) list += DrawerEntry("resource/teachers", "Teachers & Staff", Icons.Rounded.Badge, "People")
+        if (role != "teacher" && me.can("parents.read")) list += DrawerEntry("resource/parents", "Parents", Icons.Rounded.Groups, "People")
+        if (role != "teacher" && me.can("teachers.read")) list += DrawerEntry("resource/teachers", "Teachers & Staff", Icons.Rounded.Badge, "People")
 
-        if (me.can("attendance.read") && me.featureOn("attendance")) {
+        if (me.can("attendance.read")) {
             list += DrawerEntry("attendance", "Attendance Register", Icons.Rounded.Schedule, "Attendance")
             list += DrawerEntry("attendance-history", "Tap & Check-in History", Icons.Rounded.History, "Attendance")
             list += DrawerEntry("attendance-calendar", "Attendance Calendar", Icons.Rounded.EditCalendar, "Attendance")
@@ -1503,36 +1563,40 @@ private fun buildDrawerEntries(me: Me, unreadCount: Int): List<DrawerEntry> {
         }
 
         if (role == "teacher") {
-            list += DrawerEntry("teacher/roster", "My Assigned Classes", Icons.Rounded.Class, "Academics")
-            if (me.can("results.write") && me.featureOn("results")) {
+            if (me.can("classrooms.read")) {
+                list += DrawerEntry("teacher/roster", "My Assigned Classes", Icons.Rounded.Class, "Academics")
+            }
+            if (me.can("marks.write") || me.can("assessments.write")) {
                 list += DrawerEntry("teacher/assessments/SUBJECT_TEST", "Subject Tests & Marks", Icons.AutoMirrored.Rounded.FactCheck, "Academics")
+                list += DrawerEntry("teacher/assessments/OFFICIAL", "Official Exam Marks", Icons.AutoMirrored.Rounded.FactCheck, "Academics")
+            }
+        } else {
+            if (me.can("academics.read")) {
+                list += DrawerEntry("academics", "Academics & Curriculum", Icons.Rounded.AutoStories, "Academics")
+            }
+            if (me.isLeadership && me.can("academics.read")) {
+                list += DrawerEntry("academic-years", "Academic Years", Icons.Rounded.Domain, "Academics")
+            }
+            if (me.can("academics.read")) {
+                list += DrawerEntry("resource/classes", "Classes & Sections", Icons.Rounded.Apartment, "Academics")
+                list += DrawerEntry("resource/subjects", "Subjects", Icons.Rounded.Info, "Academics")
             }
         }
-        if (me.can("academics.read") && me.featureOn("academics")) {
-            list += DrawerEntry("academics", "Academics & Curriculum", Icons.Rounded.AutoStories, "Academics")
-        }
-        if (me.isLeadership && me.can("academic_sessions.read")) {
-            list += DrawerEntry("academic-years", "Academic Years", Icons.Rounded.Domain, "Academics")
-        }
-        if (me.can("classes.read")) list += DrawerEntry("resource/classes", "Classes & Sections", Icons.Rounded.Apartment, "Academics")
-        if (me.can("subjects.read")) list += DrawerEntry("resource/subjects", "Subjects", Icons.Rounded.Info, "Academics")
         if (me.can("timetable.read") && me.featureOn("timetable")) list += DrawerEntry("timetable", "Timetable", Icons.Rounded.Schedule, "Academics")
         if (me.can("calendar.read")) list += DrawerEntry("calendar", "Academic Calendar", Icons.Rounded.CalendarMonth, "Academics")
         if (me.can("assignments.read")) {
             list += DrawerEntry("homework", "Homework Diary", Icons.AutoMirrored.Rounded.Assignment, "Academics")
             list += DrawerEntry("materials", "Study Materials", Icons.Rounded.CloudDownload, "Academics")
         }
-        if (me.can("examinations.read") && me.featureOn("results")) {
-            list += DrawerEntry("resource/examinations", "Examinations", Icons.Rounded.Assessment, "Results")
-        }
-        if (me.can("results.read") && me.featureOn("results")) {
+        if (role != "teacher" && me.can("marks.read")) {
+            list += DrawerEntry("resource/exams", "Examinations", Icons.Rounded.Assessment, "Results")
             list += DrawerEntry("results", "Results & Analytics", Icons.Rounded.Analytics, "Results")
         }
-        if (me.can("intelligence.read") && me.featureOn("academic_intelligence")) {
+        if (me.can("marks.read")) {
             list += DrawerEntry("intelligence", "Academic Intelligence", Icons.Rounded.Psychology, "Results")
         }
 
-        if (me.can("fees.read") && me.featureOn("fees")) {
+        if (me.can("fees.read")) {
             list += DrawerEntry("fees", "Fees & Transport", Icons.Rounded.AccountBalanceWallet, "Finance")
         }
 
@@ -1543,28 +1607,30 @@ private fun buildDrawerEntries(me: Me, unreadCount: Int): List<DrawerEntry> {
             list += DrawerEntry("resource/announcements", "Announcements", Icons.Rounded.Campaign, "Communication")
         }
 
-        if (me.can("nfc.read") && me.featureOn("nfc_attendance")) {
+        if (me.can("cards.read") && me.featureOn("nfc_attendance")) {
             list += DrawerEntry("resource/nfc_cards", "NFC ID Cards", Icons.Rounded.CreditCard, "Hardware & Rules")
         }
         if (me.can("devices.read") && me.featureOn("nfc_attendance")) {
             list += DrawerEntry("devices", "Devices & Gate Readers", Icons.Rounded.Sensors, "Hardware & Rules")
+            list += DrawerEntry("resource/device_locations", "Campus Locations", Icons.Rounded.Place, "Hardware & Rules")
         }
-        if (me.can("attendance_rules.read") && me.featureOn("attendance")) {
-            list += DrawerEntry("resource/attendance_rules", "Attendance Rules", Icons.Rounded.Rule, "Hardware & Rules")
-        }
-        if (me.can("locations.read")) {
-            list += DrawerEntry("resource/locations", "Campus Locations", Icons.Rounded.Place, "Hardware & Rules")
+        if (me.can("rules.read") && me.featureOn("nfc_attendance")) {
+            list += DrawerEntry("resource/attendance_rule_versions", "Attendance Rules", Icons.Rounded.Rule, "Hardware & Rules")
         }
 
-        if (me.can("members.read")) list += DrawerEntry("members", "Members & Roles", Icons.Rounded.People, "Administration")
-        if (me.can("invitations.read")) list += DrawerEntry("invitations", "Pending Invitations", Icons.Rounded.MailOutline, "Administration")
-        if (me.can("reports.read") && me.featureOn("reports")) list += DrawerEntry("reports", "Reports", Icons.Rounded.Assessment, "Administration")
-        if (me.can("exports.read") && me.featureOn("data_exports")) list += DrawerEntry("exports", "Data Exports & Offboarding", Icons.Rounded.CloudDownload, "Administration")
-        if (me.can("audit.read") && me.featureOn("audit_logs")) list += DrawerEntry("audit", "Audit Log", Icons.Rounded.Policy, "Administration")
-        if (me.can("school.read")) list += DrawerEntry("school-info", "School Profile", Icons.Rounded.Info, "Administration")
-        if (me.can("support.read") || me.isLeadership) list += DrawerEntry("support", "Support & Access Grants", Icons.Rounded.SupportAgent, "Administration")
+        if (me.can("users.manage")) {
+            list += DrawerEntry("members", "Members & Roles", Icons.Rounded.People, "Administration")
+            list += DrawerEntry("invitations", "Pending Invitations", Icons.Rounded.MailOutline, "Administration")
+        }
+        if (me.can("reports.export")) list += DrawerEntry("reports", "Reports", Icons.Rounded.Assessment, "Administration")
+        if (me.can("school.manage")) list += DrawerEntry("exports", "Data Exports & Offboarding", Icons.Rounded.CloudDownload, "Administration")
+        if (me.can("audit.read")) list += DrawerEntry("audit", "Audit Log", Icons.Rounded.Policy, "Administration")
+        if (me.can("users.manage")) list += DrawerEntry("support", "Support & Access Grants", Icons.Rounded.SupportAgent, "Administration")
     }
 
+    if (me.school != null) {
+        list += DrawerEntry("school-info", "School Profile", Icons.Rounded.Info, if (role == "student" || role == "parent") "Campus" else "Administration")
+    }
     list += DrawerEntry("profile", "My Profile", Icons.Rounded.AccountCircle, "Account")
     list += DrawerEntry("account", "Account Settings", Icons.Rounded.ManageAccounts, "Account")
     list += DrawerEntry("security", "Security & 2FA", Icons.Rounded.Shield, "Account")

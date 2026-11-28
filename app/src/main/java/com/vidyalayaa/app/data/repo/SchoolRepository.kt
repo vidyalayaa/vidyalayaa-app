@@ -213,6 +213,10 @@ class SchoolRepository(
     suspend fun studentMaterials(query: Map<String, String?> = emptyMap()): JsonObject =
         api.get("/materials", query).jsonObject
 
+    suspend fun activeSupportAccess(): JsonObject = api.get("/support-access").jsonObject
+
+    suspend fun organizationCampuses(): JsonObject = api.get("/organization/campuses").jsonObject
+
     suspend fun supportAccess(): JsonObject =
         try {
             api.get("/support-grants").jsonObject
@@ -323,6 +327,9 @@ class SchoolRepository(
     suspend fun updateProfilePreferences(body: JsonObject): JsonObject =
         api.put("/profile/preferences", body).jsonObject
 
+    suspend fun myPhotoReference(): JsonObject? =
+        runCatching { api.get("/profiles/me/photo-reference") as? JsonObject }.getOrNull()
+
     suspend fun staffProfile(id: String = "me"): JsonObject = api.get("/profiles/staff/$id").jsonObject
 
     suspend fun updateStaffProfile(id: String, body: JsonObject): JsonObject =
@@ -331,11 +338,35 @@ class SchoolRepository(
     suspend fun createStaffProfileFromMembership(membershipId: String): JsonObject =
         api.post("/profiles/staff/from-membership/$membershipId", buildJsonObject { }).jsonObject
 
-    suspend fun uploadProfilePhoto(kind: String, id: String, jpegBytes: ByteArray): JsonObject =
-        api.uploadBytes("PUT", "/profiles/$kind/$id/photo", "image/jpeg", jpegBytes).jsonObject
+    suspend fun uploadProfilePhoto(
+        kind: String,
+        id: String,
+        jpegBytes: ByteArray,
+        expectedPhotoId: String? = null,
+        replace: Boolean = false,
+    ): JsonObject {
+        val parts = buildList {
+            if (!expectedPhotoId.isNullOrBlank()) {
+                add(com.vidyalayaa.app.data.net.MultipartPart("expected_photo_id", value = expectedPhotoId))
+            }
+            add(com.vidyalayaa.app.data.net.MultipartPart("replace", value = if (replace) "true" else "false"))
+            add(
+                com.vidyalayaa.app.data.net.MultipartPart(
+                    name = "image",
+                    bytes = jpegBytes,
+                    fileName = "photo.jpg",
+                    mediaType = "image/jpeg",
+                ),
+            )
+        }
+        return api.upload("/profiles/$kind/$id/photo", parts, method = "PUT").jsonObject
+    }
 
-    suspend fun deleteProfilePhoto(kind: String, id: String): JsonObject =
-        api.delete("/profiles/$kind/$id/photo").jsonObject
+    suspend fun deleteProfilePhoto(kind: String, id: String, expectedPhotoId: String? = null): JsonObject =
+        api.delete(
+            "/profiles/$kind/$id/photo",
+            expectedPhotoId?.takeIf { it.isNotBlank() }?.let { buildJsonObject { put("expected_photo_id", it) } },
+        ).jsonObject
 
     suspend fun photoCandidates(kind: String, search: String? = null): JsonObject =
         api.get("/profiles/$kind/candidates", mapOf("search" to search, "page_size" to "100")).jsonObject
@@ -410,7 +441,7 @@ class SchoolRepository(
     suspend fun promotionWorkspace(): JsonObject = api.get("/promotion/workspace").jsonObject
 
     suspend fun promotionPrepare(body: JsonObject): JsonObject =
-        api.post("/promotion/prepare", body).jsonObject
+        api.post("/promotion/prepare", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
 
     suspend fun promotionStudents(sessionId: String, page: Int = 1): JsonObject =
         api.get("/promotion/$sessionId/students", mapOf("page" to page.toString(), "page_size" to "100")).jsonObject
@@ -514,13 +545,15 @@ class SchoolRepository(
         api.get("/timetable/classes/$classId/assignments").jsonObject
 
     suspend fun createCalendarEvent(body: JsonObject): JsonObject =
-        api.post("/calendar/events", body).jsonObject
+        api.post("/calendar/events", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
 
     suspend fun updateCalendarEvent(id: String, body: JsonObject): JsonObject =
-        api.patch("/calendar/events/$id", body).jsonObject
+        api.patch("/calendar/events/$id", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
 
-    suspend fun deleteCalendarEvent(id: String): JsonObject =
-        api.delete("/calendar/events/$id").jsonObject
+    suspend fun deleteCalendarEvent(id: String, expectedVersion: Int? = null): JsonObject {
+        val body = expectedVersion?.let { buildJsonObject { put("expected_version", it) } }
+        return api.delete("/calendar/events/$id", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
+    }
 
     // --- Fees Structures, Assessments, Payments & Transport ---
 
@@ -528,7 +561,7 @@ class SchoolRepository(
         api.get("/fees/structures", query).jsonObject
 
     suspend fun saveFeeStructure(body: JsonObject): JsonObject =
-        api.post("/fees/structures", body).jsonObject
+        api.post("/fees/structures", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
 
     suspend fun previewFeeAssessment(body: JsonObject): JsonObject =
         api.post("/fees/assessments/preview", body).jsonObject
@@ -546,18 +579,22 @@ class SchoolRepository(
         api.post("/fees/payments", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
 
     suspend fun reverseFeePayment(id: String, reason: String): JsonObject =
-        api.post("/fees/payments/$id/reverse", buildJsonObject { put("reason", reason) }).jsonObject
+        api.post(
+            "/fees/payments/$id/reverse",
+            buildJsonObject { put("reason", reason) },
+            idempotencyKey = java.util.UUID.randomUUID().toString(),
+        ).jsonObject
 
     suspend fun feeRoutes(): JsonObject = api.get("/fees/routes").jsonObject
 
     suspend fun createFeeRoute(body: JsonObject): JsonObject =
-        api.post("/fees/routes", body).jsonObject
+        api.post("/fees/routes", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
 
     suspend fun updateFeeRoute(id: String, body: JsonObject): JsonObject =
         api.patch("/fees/routes/$id", body).jsonObject
 
     suspend fun assignTransport(body: JsonObject): JsonObject =
-        api.post("/fees/transport", body).jsonObject
+        api.post("/fees/transport", body, idempotencyKey = java.util.UUID.randomUUID().toString()).jsonObject
 
     suspend fun endTransport(id: String, body: JsonObject): JsonObject =
         api.post("/fees/transport/$id/end", body).jsonObject
@@ -675,15 +712,19 @@ class SchoolRepository(
         api.get("/devices/$id/configurations").jsonObject
 
     suspend fun updateDeviceConfiguration(id: String, body: JsonObject): JsonObject =
-        api.put("/devices/$id/configurations", body).jsonObject
+        updateDevice(id, body)
 
     // --- Super Admin Platform Console ---
 
     suspend fun platformGet(path: String, query: Map<String, String?> = emptyMap()): JsonObject =
         api.get("/platform$path", query).jsonObject
 
-    suspend fun platformPost(path: String, body: JsonObject = buildJsonObject { }): JsonObject =
-        api.post("/platform$path", body).jsonObject
+    suspend fun platformPost(
+        path: String,
+        body: JsonObject = buildJsonObject { },
+        idempotencyKey: String? = if (path.startsWith("/notifications")) java.util.UUID.randomUUID().toString() else null,
+    ): JsonObject =
+        api.post("/platform$path", body, idempotencyKey = idempotencyKey).jsonObject
 
     suspend fun platformPatch(path: String, body: JsonObject): JsonObject =
         api.patch("/platform$path", body).jsonObject

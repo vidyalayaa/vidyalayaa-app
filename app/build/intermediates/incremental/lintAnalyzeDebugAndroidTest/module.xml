@@ -1,0 +1,17 @@
+<lint-module
+    format="1"
+    dir="D:\AI\vidyalayaa-app\app"
+    name=":app"
+    type="APP"
+    maven="Vidyalayaa:app:unspecified"
+    agpVersion="8.13.2"
+    buildFolder="build"
+    bootClassPath="C:\Users\anubh\AppData\Local\Android\Sdk\platforms\android-36\android.jar;C:\Users\anubh\AppData\Local\Android\Sdk\build-tools\35.0.0\core-lambda-stubs.jar"
+    javaSourceLevel="17"
+    compileTarget="android-36">
+  <lintOptions
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="debug"/>
+</lint-module>

@@ -144,6 +144,10 @@ private fun expandSubjectTokens(text: String, subjects: List<JsonObject>): Strin
 fun ResultsScreen(container: AppContainer, me: Me, nav: NavHostController) {
     val palette = MaterialTheme.brand
     val role = me.school?.role ?: me.role
+    if (role == "teacher") {
+        com.vidyalayaa.app.ui.academics.TeacherAssessmentsScreen(container, me, "SUBJECT_TEST", nav)
+        return
+    }
     if (role == "student" || role == "parent") {
         Column(
             Modifier

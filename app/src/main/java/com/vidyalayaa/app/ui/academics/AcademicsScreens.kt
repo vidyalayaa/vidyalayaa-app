@@ -83,14 +83,18 @@ import com.vidyalayaa.app.ui.components.StatusBadge
 import com.vidyalayaa.app.ui.components.SurfaceCard
 import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.components.isOffline
+import com.vidyalayaa.app.ui.resources.SelectField
 import com.vidyalayaa.app.ui.theme.brand
 import com.vidyalayaa.app.util.formatDate
 import com.vidyalayaa.app.util.pretty
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import java.time.LocalDate
 import java.util.Locale
 
 @Composable
@@ -429,34 +433,54 @@ fun AcademicYearsScreen(container: AppContainer, me: Me, nav: NavHostController)
     var error by remember { mutableStateOf<String?>(null) }
     var workspace by remember { mutableStateOf<JsonObject?>(null) }
     var feedback by remember { mutableStateOf<String?>(null) }
+    var reloadKey by remember { mutableIntStateOf(0) }
 
-    // Wizard states
-    var preparedSessionId by remember { mutableStateOf<String?>(null) }
+    // Prepare Step 1 state
+    var selectedRunId by remember { mutableStateOf("") }
+    var targetSessionChoice by remember { mutableStateOf("") }
     var newSessionName by remember { mutableStateOf("") }
     var newStart by remember { mutableStateOf("") }
     var newEnd by remember { mutableStateOf("") }
     var showStartPicker by remember { mutableStateOf(false) }
     var showEndPicker by remember { mutableStateOf(false) }
+    var showActPicker by remember { mutableStateOf(false) }
     var copyTeaching by remember { mutableStateOf(true) }
     var copyTimetable by remember { mutableStateOf(true) }
     var copyFees by remember { mutableStateOf(true) }
+
+    // Plan Step 2 state
+    var runStudents by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var loadingStudents by remember { mutableStateOf(false) }
+    var activationOn by remember { mutableStateOf("") }
     var rollMode by remember { mutableStateOf("KEEP") }
-    var generateFees by remember { mutableStateOf(false) }
+    var generateFees by remember { mutableStateOf(true) }
+    // mapping: source_class_id -> Triple(outcome, target_class_id?, fee_structure_id?)
+    var classMappings by remember { mutableStateOf<Map<String, Triple<String, String?, String?>>>(emptyMap()) }
     var previewResult by remember { mutableStateOf<JsonObject?>(null) }
     var confirmText by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
 
-    if (showStartPicker) {
-        ShowDatePickerDialog(newStart, { showStartPicker = false }) { newStart = it }
-    }
-    if (showEndPicker) {
-        ShowDatePickerDialog(newEnd, { showEndPicker = false }) { newEnd = it }
-    }
+    val timetableAvailable = me.featureOn("timetable") && me.can("timetable.write")
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(reloadKey) {
         loading = true
+        error = null
         try {
-            workspace = container.repo.promotionWorkspace()
+            val ws = container.repo.promotionWorkspace()
+            workspace = ws
+            val years = ws.objects("years")
+            val runs = ws.objects("runs")
+            val source = years.firstOrNull { it.bool("is_current") == true && it.nonBlank("closed_at") == null }
+            if (newStart.isBlank() && source != null) {
+                runCatching { LocalDate.parse(source.nonBlank("ends_on")).plusDays(1) }
+                    .onSuccess { d ->
+                        newStart = d.toString()
+                        newEnd = d.plusDays(364).toString()
+                    }
+            }
+            if (selectedRunId.isBlank()) {
+                selectedRunId = runs.firstOrNull { it.nonBlank("status") == "PREPARED" }?.string("id").orEmpty()
+            }
         } catch (t: Throwable) {
             error = t.friendlyMessage()
         } finally {
@@ -464,12 +488,64 @@ fun AcademicYearsScreen(container: AppContainer, me: Me, nav: NavHostController)
         }
     }
 
+    val runs = workspace?.objects("runs").orEmpty()
+    val years = workspace?.objects("years").orEmpty()
+    val allClasses = workspace?.objects("classes").orEmpty()
+    val structures = workspace?.objects("structures").orEmpty()
+    val currentSourceYear = years.firstOrNull { it.bool("is_current") == true && it.nonBlank("closed_at") == null }
+    val selectedRun = runs.firstOrNull { it.string("id") == selectedRunId }
+
+    LaunchedEffect(selectedRun?.string("id"), selectedRun?.string("status")) {
+        previewResult = null
+        confirmText = ""
+        val run = selectedRun
+        if (run == null || run.nonBlank("status") != "PREPARED") {
+            runStudents = emptyList()
+            classMappings = emptyMap()
+            return@LaunchedEffect
+        }
+        val rid = run.string("id").orEmpty()
+        val srcId = run.string("source_session_id").orEmpty()
+        val tgtId = run.string("target_session_id").orEmpty()
+        val tgtYear = years.firstOrNull { it.string("id") == tgtId }
+        activationOn = tgtYear?.nonBlank("starts_on") ?: workspace?.nonBlank("today") ?: LocalDate.now().toString()
+        val oldClasses = allClasses.filter { it.string("academic_session_id") == srcId }
+        val nextClasses = allClasses.filter { it.string("academic_session_id") == tgtId }
+        fun latestFeeFor(classId: String?): String? {
+            if (classId.isNullOrBlank()) return null
+            return structures.firstOrNull {
+                it.string("academic_session_id") == tgtId && classId in it.strings("class_ids")
+            }?.string("id")
+        }
+        classMappings = oldClasses.associate { c ->
+            val g = c.nonBlank("grade").orEmpty()
+            val sec = c.nonBlank("section").orEmpty()
+            val nextGrade = g.toIntOrNull()?.plus(1)?.toString()
+            val dest = nextClasses.firstOrNull { it.nonBlank("grade") == nextGrade && it.nonBlank("section") == sec }?.string("id")
+            c.string("id").orEmpty() to Triple("PROMOTE", dest, latestFeeFor(dest))
+        }
+        loadingStudents = true
+        runStudents = runCatching { container.repo.fetchAllPages("/promotion/$rid/students") }
+            .getOrElse { workspace?.objects("students").orEmpty() }
+        loadingStudents = false
+    }
+
+    if (showStartPicker) {
+        ShowDatePickerDialog(newStart, { showStartPicker = false }) { newStart = it }
+    }
+    if (showEndPicker) {
+        ShowDatePickerDialog(newEnd, { showEndPicker = false }) { newEnd = it }
+    }
+    if (showActPicker) {
+        ShowDatePickerDialog(activationOn, { showActPicker = false }) { activationOn = it; previewResult = null }
+    }
+
     LazyColumn(Modifier.fillMaxSize().background(brand.canvas)) {
         item {
             PageHeading(
                 eyebrow = "ACADEMIC YEARS",
                 title = "Year promotion & archive",
-                subtitle = "Roll forward classes cleanly or inspect archived past academic years",
+                subtitle = "Prepare → Map classes & students → Review & activate",
                 onBack = { nav.popBackStack() },
             )
         }
@@ -489,101 +565,274 @@ fun AcademicYearsScreen(container: AppContainer, me: Me, nav: NavHostController)
         if (loading) {
             item { InlineLoading() }
         } else if (error != null) {
-            item { ErrorState(error!!) }
+            item { ErrorState(error!!) { reloadKey++ } }
         } else if (activeTab == "promote") {
-            val currentSession = workspace?.obj("current_session")
-            val futureSessions = workspace?.objects("future_sessions").orEmpty()
             item {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SurfaceCard {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("CURRENT SESSION", style = MaterialTheme.typography.labelSmall, color = brand.muted, fontWeight = FontWeight.Bold)
-                            Text(currentSession?.nonBlank("name") ?: "No active session", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            Text("${formatDate(currentSession?.nonBlank("starts_on"))} – ${formatDate(currentSession?.nonBlank("ends_on"))}", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                            Text("CURRENT OPEN SESSION", style = MaterialTheme.typography.labelSmall, color = brand.muted, fontWeight = FontWeight.Bold)
+                            Text(currentSourceYear?.nonBlank("name") ?: "No active session", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            if (currentSourceYear != null) {
+                                Text("${formatDate(currentSourceYear.nonBlank("starts_on"))} – ${formatDate(currentSourceYear.nonBlank("ends_on"))}", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                            }
                         }
                     }
 
-                    SurfaceCard {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text("STEP 1 · PREPARE NEXT YEAR", style = MaterialTheme.typography.labelSmall, color = brand.accentInk, fontWeight = FontWeight.Bold)
-                            if (futureSessions.isNotEmpty()) {
-                                Text("Or pick prepared session:", style = MaterialTheme.typography.labelSmall, color = brand.muted)
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    futureSessions.forEach { fs ->
-                                        val fid = fs.string("id").orEmpty()
-                                        FilterChip(selected = preparedSessionId == fid, onClick = { preparedSessionId = fid }, label = { Text(fs.nonBlank("name") ?: "Future") })
-                                    }
+                    if (runs.isNotEmpty()) {
+                        SurfaceCard {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("PREPARED / COMPLETED RUNS", style = MaterialTheme.typography.labelSmall, color = brand.muted, fontWeight = FontWeight.Bold)
+                                val runLabels = mapOf("" to "Prepare another year") + runs.associate { r ->
+                                    val rid = r.string("id").orEmpty()
+                                    val srcName = years.firstOrNull { it.string("id") == r.string("source_session_id") }?.nonBlank("name") ?: "Source"
+                                    val tgtName = years.firstOrNull { it.string("id") == r.string("target_session_id") }?.nonBlank("name") ?: "Target"
+                                    val st = if (r.nonBlank("status") == "COMPLETED") "Completed" else "Prepared"
+                                    rid to "$srcName → $tgtName · $st"
                                 }
+                                SelectField(
+                                    label = "Active promotion run",
+                                    value = selectedRunId,
+                                    options = listOf("") + runs.mapNotNull { it.string("id") },
+                                    labels = runLabels,
+                                    onChange = { selectedRunId = it },
+                                )
                             }
-                            LabeledField("New session name (e.g. 2027-28)", newSessionName, { newSessionName = it })
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedButton(onClick = { showStartPicker = true }, modifier = Modifier.weight(1f)) { Text(newStart.ifBlank { "Starts on" }) }
-                                OutlinedButton(onClick = { showEndPicker = true }, modifier = Modifier.weight(1f)) { Text(newEnd.ifBlank { "Ends on" }) }
-                            }
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text("Copy teaching assignments", style = MaterialTheme.typography.bodySmall)
-                                Switch(checked = copyTeaching, onCheckedChange = { copyTeaching = it })
-                            }
-                            if (me.featureOn("timetable")) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Copy timetable entries", style = MaterialTheme.typography.bodySmall)
-                                    Switch(checked = copyTimetable, onCheckedChange = { copyTimetable = it })
-                                }
-                            }
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text("Copy class fee structures", style = MaterialTheme.typography.bodySmall)
-                                Switch(checked = copyFees, onCheckedChange = { copyFees = it })
-                            }
-                            Button(
-                                onClick = {
-                                    scope.launch {
-                                        busy = true; error = null
-                                        try {
-                                            val res = container.repo.promotionPrepare(buildJsonObject {
-                                                preparedSessionId?.let { put("target_session_id", it) }
-                                                if (newSessionName.isNotBlank()) put("name", newSessionName.trim())
-                                                if (newStart.isNotBlank()) put("starts_on", newStart)
-                                                if (newEnd.isNotBlank()) put("ends_on", newEnd)
-                                                put("copy_teaching", copyTeaching)
-                                                put("copy_timetable", copyTimetable && me.featureOn("timetable"))
-                                                put("copy_fees", copyFees)
-                                            })
-                                            preparedSessionId = res.obj("target_session")?.string("id") ?: res.string("target_session_id") ?: preparedSessionId
-                                            feedback = "Next year workspace prepared."
-                                        } catch (t: Throwable) {
-                                            error = t.friendlyMessage()
-                                        } finally { busy = false }
-                                    }
-                                },
-                                enabled = !busy,
-                                colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
-                                modifier = Modifier.fillMaxWidth(),
-                            ) { Text("Prepare session") }
                         }
                     }
 
-                    if (preparedSessionId != null) {
+                    if (selectedRun == null) {
+                        val existingTargets = if (currentSourceYear != null) {
+                            val srcEnd = currentSourceYear.nonBlank("ends_on").orEmpty()
+                            years.filter {
+                                it.bool("is_current") != true &&
+                                    it.nonBlank("closed_at") == null &&
+                                    (it.nonBlank("starts_on").orEmpty() > srcEnd) &&
+                                    runs.none { r -> r.string("target_session_id") == it.string("id") }
+                            }
+                        } else emptyList()
+
                         SurfaceCard {
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Text("STEP 2 · PREVIEW ROLLOVER", style = MaterialTheme.typography.labelSmall, color = brand.accentInk, fontWeight = FontWeight.Bold)
+                                Text("STEP 1 · PREPARE NEXT YEAR", style = MaterialTheme.typography.labelSmall, color = brand.accentInk, fontWeight = FontWeight.Bold)
+                                if (currentSourceYear == null) {
+                                    Text("Set an initial current academic year in Academic Sessions first.", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                                } else {
+                                    if (existingTargets.isNotEmpty()) {
+                                        SelectField(
+                                            label = "Target academic year",
+                                            value = targetSessionChoice,
+                                            options = listOf("") + existingTargets.mapNotNull { it.string("id") },
+                                            labels = mapOf("" to "Create a new academic year") + existingTargets.associate {
+                                                (it.string("id") ?: "") to "${it.nonBlank("name") ?: "Year"} (${formatDate(it.nonBlank("starts_on"))})"
+                                            },
+                                            onChange = { chosen ->
+                                                targetSessionChoice = chosen
+                                                if (chosen.isNotBlank() && allClasses.any { it.string("academic_session_id") == chosen }) {
+                                                    copyTeaching = false
+                                                    copyTimetable = false
+                                                    copyFees = false
+                                                }
+                                            },
+                                        )
+                                    }
+                                    if (targetSessionChoice.isBlank()) {
+                                        LabeledField("New year name (e.g. 2027-2028)", newSessionName, { newSessionName = it })
+                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            OutlinedButton(onClick = { showStartPicker = true }, modifier = Modifier.weight(1f)) { Text(newStart.ifBlank { "Starts on" }) }
+                                            OutlinedButton(onClick = { showEndPicker = true }, modifier = Modifier.weight(1f)) { Text(newEnd.ifBlank { "Ends on" }) }
+                                        }
+                                    }
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Copy subjects & teacher assignments", style = MaterialTheme.typography.bodySmall)
+                                        Switch(
+                                            checked = copyTeaching,
+                                            onCheckedChange = {
+                                                copyTeaching = it
+                                                if (!it) copyTimetable = false
+                                            },
+                                        )
+                                    }
+                                    if (timetableAvailable) {
+                                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                            Text("Copy class timetables", style = MaterialTheme.typography.bodySmall)
+                                            Switch(
+                                                checked = copyTimetable && copyTeaching,
+                                                enabled = copyTeaching,
+                                                onCheckedChange = { copyTimetable = it },
+                                            )
+                                        }
+                                    }
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Copy class fee structures", style = MaterialTheme.typography.bodySmall)
+                                        Switch(checked = copyFees, onCheckedChange = { copyFees = it })
+                                    }
+                                    Button(
+                                        onClick = {
+                                            scope.launch {
+                                                busy = true; error = null; feedback = null
+                                                try {
+                                                    val body = buildJsonObject {
+                                                        put("source_session_id", currentSourceYear.string("id").orEmpty())
+                                                        if (targetSessionChoice.isNotBlank()) {
+                                                            put("target_session_id", targetSessionChoice)
+                                                        } else {
+                                                            put(
+                                                                "new_year",
+                                                                buildJsonObject {
+                                                                    put("name", newSessionName.trim())
+                                                                    put("starts_on", newStart)
+                                                                    put("ends_on", newEnd)
+                                                                },
+                                                            )
+                                                        }
+                                                        put("copy_teaching", copyTeaching)
+                                                        put("copy_timetable", copyTeaching && copyTimetable && timetableAvailable)
+                                                        put("copy_fees", copyFees)
+                                                    }
+                                                    val res = container.repo.promotionPrepare(body)
+                                                    selectedRunId = res.string("id").orEmpty()
+                                                    feedback = "Next year workspace prepared."
+                                                    reloadKey++
+                                                } catch (t: Throwable) {
+                                                    error = t.friendlyMessage()
+                                                } finally { busy = false }
+                                            }
+                                        },
+                                        enabled = !busy && (targetSessionChoice.isNotBlank() || (newSessionName.isNotBlank() && newStart.isNotBlank() && newEnd.isNotBlank())),
+                                        colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) { Text(if (busy) "Preparing…" else "Prepare year") }
+                                }
+                            }
+                        }
+                    } else if (selectedRun.nonBlank("status") == "COMPLETED") {
+                        SurfaceCard {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("ACADEMIC YEAR ACTIVATED", style = MaterialTheme.typography.labelSmall, color = brand.successInk, fontWeight = FontWeight.Bold)
+                                Text("This promotion run is complete. Historical attendance, marks, and balances stay connected.", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                                OutlinedButton(onClick = { activeTab = "archive" }) { Text("View past year archive") }
+                            }
+                        }
+                    } else {
+                        val srcId = selectedRun.string("source_session_id").orEmpty()
+                        val tgtId = selectedRun.string("target_session_id").orEmpty()
+                        val oldClasses = allClasses.filter { it.string("academic_session_id") == srcId }
+                        val nextClasses = allClasses.filter { it.string("academic_session_id") == tgtId }
+                        val targetLabels = mapOf("" to "None / Leaving") + nextClasses.associate {
+                            (it.string("id") ?: "") to "Class ${it.nonBlank("grade") ?: ""} · ${it.nonBlank("section") ?: ""}"
+                        }
+                        val outcomes = listOf("PROMOTE", "REPEAT", "GRADUATED", "TRANSFERRED", "WITHDRAWN")
+
+                        fun buildPlan(): JsonObject = buildJsonObject {
+                            put("promotion_id", selectedRun.string("id").orEmpty())
+                            put("activation_on", activationOn)
+                            put("generate_fees", generateFees)
+                            put("roll_numbers", rollMode)
+                            put(
+                                "mappings",
+                                buildJsonArray {
+                                    oldClasses.forEach { c ->
+                                        val cid = c.string("id").orEmpty()
+                                        val (outcome, targetCid, feeId) = classMappings[cid] ?: Triple("PROMOTE", null, null)
+                                        add(
+                                            buildJsonObject {
+                                                put("source_class_id", cid)
+                                                put("outcome", outcome)
+                                                if (!targetCid.isNullOrBlank()) put("target_class_id", targetCid) else put("target_class_id", JsonNull)
+                                                if (generateFees && !feeId.isNullOrBlank()) put("fee_structure_id", feeId) else put("fee_structure_id", JsonNull)
+                                            },
+                                        )
+                                    }
+                                },
+                            )
+                            put("exceptions", buildJsonArray { })
+                        }
+
+                        SurfaceCard {
+                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("STEP 2 · MAP CLASSES & SETTINGS", style = MaterialTheme.typography.labelSmall, color = brand.accentInk, fontWeight = FontWeight.Bold)
+                                OutlinedButton(onClick = { showActPicker = true }, modifier = Modifier.fillMaxWidth()) {
+                                    Text("Activation date: ${formatDate(activationOn)}")
+                                }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    FilterChip(selected = rollMode == "KEEP", onClick = { rollMode = "KEEP" }, label = { Text("Keep roll #") })
-                                    FilterChip(selected = rollMode == "RENUMBER", onClick = { rollMode = "RENUMBER" }, label = { Text("Renumber") })
+                                    FilterChip(selected = rollMode == "KEEP", onClick = { rollMode = "KEEP"; previewResult = null }, label = { Text("Keep roll #") })
+                                    FilterChip(selected = rollMode == "RENUMBER", onClick = { rollMode = "RENUMBER"; previewResult = null }, label = { Text("Renumber") })
                                 }
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Generate fee assessments", style = MaterialTheme.typography.bodySmall)
-                                    Switch(checked = generateFees, onCheckedChange = { generateFees = it })
+                                    Text("Generate destination fee assessments", style = MaterialTheme.typography.bodySmall)
+                                    Switch(checked = generateFees, onCheckedChange = { generateFees = it; previewResult = null })
+                                }
+                                if (loadingStudents) {
+                                    Text("Loading source roster…", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                                } else {
+                                    Text("${runStudents.size} active students in source year", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                                }
+                                oldClasses.forEach { c ->
+                                    val cid = c.string("id").orEmpty()
+                                    val cur = classMappings[cid] ?: Triple("PROMOTE", null, null)
+                                    HorizontalDivider(color = brand.line)
+                                    Text("Class ${c.nonBlank("grade") ?: ""} · Section ${c.nonBlank("section") ?: ""}", style = MaterialTheme.typography.titleSmall, color = brand.ink)
+                                    SelectField(
+                                        label = "Outcome",
+                                        value = cur.first,
+                                        options = outcomes,
+                                        labels = outcomes.associateWith { it.pretty() },
+                                        onChange = { nextOut ->
+                                            val newTarget = when (nextOut) {
+                                                "REPEAT" -> nextClasses.firstOrNull {
+                                                    it.nonBlank("grade") == c.nonBlank("grade") && it.nonBlank("section") == c.nonBlank("section")
+                                                }?.string("id")
+                                                "PROMOTE" -> cur.second
+                                                else -> null
+                                            }
+                                            val feeId = newTarget?.let { tId ->
+                                                structures.firstOrNull { it.string("academic_session_id") == tgtId && tId in it.strings("class_ids") }?.string("id")
+                                            }
+                                            classMappings = classMappings + (cid to Triple(nextOut, newTarget, feeId))
+                                            previewResult = null
+                                        },
+                                    )
+                                    if (cur.first in listOf("PROMOTE", "REPEAT")) {
+                                        SelectField(
+                                            label = "Destination class",
+                                            value = cur.second.orEmpty(),
+                                            options = listOf("") + nextClasses.mapNotNull { it.string("id") },
+                                            labels = targetLabels,
+                                            onChange = { tid ->
+                                                val chosen = tid.takeIf { it.isNotBlank() }
+                                                val feeId = chosen?.let { tId ->
+                                                    structures.firstOrNull { it.string("academic_session_id") == tgtId && tId in it.strings("class_ids") }?.string("id")
+                                                }
+                                                classMappings = classMappings + (cid to Triple(cur.first, chosen, feeId))
+                                                previewResult = null
+                                            },
+                                        )
+                                        val destStructures = structures.filter {
+                                            it.string("academic_session_id") == tgtId && !cur.second.isNullOrBlank() && cur.second!! in it.strings("class_ids")
+                                        }
+                                        if (generateFees && destStructures.isNotEmpty()) {
+                                            SelectField(
+                                                label = "Fee structure",
+                                                value = cur.third.orEmpty(),
+                                                options = listOf("") + destStructures.mapNotNull { it.string("id") },
+                                                labels = mapOf("" to "None") + destStructures.associate {
+                                                    (it.string("id") ?: "") to "Grade ${it.nonBlank("grade") ?: ""} · v${it.int("version") ?: 1}"
+                                                },
+                                                onChange = { fid ->
+                                                    classMappings = classMappings + (cid to Triple(cur.first, cur.second, fid.takeIf { it.isNotBlank() }))
+                                                    previewResult = null
+                                                },
+                                            )
+                                        }
+                                    }
                                 }
                                 OutlinedButton(
                                     onClick = {
                                         scope.launch {
                                             busy = true; error = null
                                             try {
-                                                previewResult = container.repo.promotionPreview(buildJsonObject {
-                                                    put("target_session_id", preparedSessionId)
-                                                    put("roll_numbers", rollMode)
-                                                    put("generate_fees", generateFees)
-                                                })
+                                                previewResult = container.repo.promotionPreview(buildPlan())
                                             } catch (t: Throwable) {
                                                 error = t.friendlyMessage()
                                             } finally { busy = false }
@@ -591,24 +840,29 @@ fun AcademicYearsScreen(container: AppContainer, me: Me, nav: NavHostController)
                                     },
                                     enabled = !busy,
                                     modifier = Modifier.fillMaxWidth(),
-                                ) { Text("Run promotion preview") }
+                                ) { Text("Preview promotion") }
 
                                 previewResult?.let { prev ->
                                     val blockers = prev.strings("blockers")
                                     val warnings = prev.strings("warnings")
-                                    blockers.forEach { b ->
-                                        Text("Blocker: $b", color = brand.dangerInk, style = MaterialTheme.typography.bodySmall)
-                                    }
-                                    warnings.forEach { w ->
-                                        Text("Warning: $w", color = brand.warningInk, style = MaterialTheme.typography.bodySmall)
-                                    }
+                                    blockers.forEach { b -> Text("Blocker: $b", color = brand.dangerInk, style = MaterialTheme.typography.bodySmall) }
+                                    warnings.forEach { w -> Text("Warning: $w", color = brand.warningInk, style = MaterialTheme.typography.bodySmall) }
                                     val counts = prev.obj("counts")
                                     if (counts != null) {
                                         Text(
-                                            "Students to promote: ${counts.int("promoted") ?: 0} · Repeat: ${counts.int("repeated") ?: 0} · Graduated: ${counts.int("graduated") ?: 0}",
+                                            "Promote: ${counts.int("promoted") ?: 0} · Repeat: ${counts.int("repeating") ?: 0} · Graduated: ${counts.int("graduated") ?: 0} · Total: ${counts.int("total") ?: 0}",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = brand.ink,
                                         )
+                                    }
+                                    prev.obj("fees")?.let { fObj ->
+                                        if ((fObj.int("installments") ?: 0) > 0) {
+                                            Text(
+                                                "New-year fees: ${fObj.nonBlank("currency") ?: "INR"} ${fObj.nonBlank("amount") ?: "0"} (${fObj.int("installments") ?: 0} installments)",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = brand.muted,
+                                            )
+                                        }
                                     }
                                     val token = prev.string("token").orEmpty()
                                     if (blockers.isEmpty() && token.isNotBlank()) {
@@ -618,13 +872,17 @@ fun AcademicYearsScreen(container: AppContainer, me: Me, nav: NavHostController)
                                                 scope.launch {
                                                     busy = true; error = null
                                                     try {
-                                                        container.repo.promotionActivate(buildJsonObject {
-                                                            put("target_session_id", preparedSessionId)
-                                                            put("token", token)
-                                                        })
+                                                        container.repo.promotionActivate(
+                                                            buildJsonObject {
+                                                                put("plan", buildPlan())
+                                                                put("token", token)
+                                                                put("confirmation", "ACTIVATE")
+                                                            },
+                                                        )
                                                         feedback = "New academic year activated!"
                                                         previewResult = null
                                                         confirmText = ""
+                                                        reloadKey++
                                                     } catch (t: Throwable) {
                                                         error = t.friendlyMessage()
                                                     } finally { busy = false }
@@ -642,7 +900,10 @@ fun AcademicYearsScreen(container: AppContainer, me: Me, nav: NavHostController)
                 }
             }
         } else {
-            val pastSessions = workspace?.objects("past_sessions").orEmpty().ifEmpty { workspace?.objects("sessions").orEmpty() }
+            val todayStr = workspace?.nonBlank("today") ?: LocalDate.now().toString()
+            val pastSessions = years.filter {
+                !it.nonBlank("closed_at").isNullOrBlank() || (it.bool("is_current") != true && it.nonBlank("ends_on").orEmpty() <= todayStr)
+            }.ifEmpty { years.filter { it.bool("is_current") != true } }
             item { YearHistoryPanel(container = container, pastSessions = pastSessions) }
         }
     }
@@ -752,9 +1013,9 @@ fun TeacherRosterScreen(container: AppContainer, me: Me, nav: NavHostController)
                 val sid = st.string("id").orEmpty()
                 val fullName = "${st.nonBlank("first_name").orEmpty()} ${st.nonBlank("last_name").orEmpty()}".trim().ifBlank { st.nonBlank("student_code") ?: "Student" }
                 Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
-                    SurfaceCard(onClick = { if (sid.isNotBlank()) nav.navigate("resource-detail/students/$sid") }) {
+                    SurfaceCard(onClick = { if (sid.isNotBlank()) nav.navigate("resource/students/$sid") }) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            PersonAvatar(container, "student", sid, fullName, st.nonBlank("photo_revision"), size = 40.dp)
+                            PersonAvatar(container, "student", sid, fullName, st.nonBlank("profile_photo_id") ?: st.nonBlank("photo_revision"), size = 40.dp)
                             Column(Modifier.weight(1f)) {
                                 Text(fullName, style = MaterialTheme.typography.titleMedium, color = brand.ink)
                                 Text(st.nonBlank("student_code").orEmpty(), style = MaterialTheme.typography.bodySmall, color = brand.muted)
@@ -815,7 +1076,7 @@ fun TeacherAssessmentsScreen(container: AppContainer, me: Me, kind: String, nav:
                 onBack = { nav.popBackStack() },
                 action = {
                     if (kind == "SUBJECT_TEST" && me.can("assessments.write")) {
-                        TextButton(onClick = { nav.navigate("resource-detail/exams/new") }) { Text("+ New test") }
+                        TextButton(onClick = { nav.navigate("resource/exams/new") }) { Text("+ New test") }
                     }
                 },
             )
@@ -857,7 +1118,7 @@ fun TeacherAssessmentsScreen(container: AppContainer, me: Me, kind: String, nav:
                                 OutlinedButton(onClick = { bulkExamTarget = exam }, shape = RoundedCornerShape(10.dp)) {
                                     Text("Upload CSV")
                                 }
-                                OutlinedButton(onClick = { nav.navigate("results") }, shape = RoundedCornerShape(10.dp)) {
+                                OutlinedButton(onClick = { nav.navigate("intelligence") }, shape = RoundedCornerShape(10.dp)) {
                                     Text("View sheet")
                                 }
                             }
@@ -1141,12 +1402,19 @@ private fun AddClassSubjectDialog(
     var newCode by remember { mutableStateOf("") }
     var newName by remember { mutableStateOf("") }
     var selectedTeacherId by remember { mutableStateOf("") }
+    var startsOn by remember { mutableStateOf(LocalDate.now().toString()) }
+    var showStartsPicker by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(cid) {
         subjects = runCatching { container.repo.classSubjectChoices(cid).objects("data") }.getOrElse { container.repo.subjects() }
         teachers = runCatching { container.repo.assignableTeachers().objects("data") }.getOrElse { container.repo.lookup("teachers") }
         selectedTeacherId = teachers.firstOrNull()?.string("id").orEmpty()
+    }
+
+    if (showStartsPicker) {
+        ShowDatePickerDialog(startsOn, { showStartsPicker = false }) { startsOn = it }
     }
 
     AlertDialog(
@@ -1158,19 +1426,25 @@ private fun AddClassSubjectDialog(
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     subjects.forEach { s ->
                         val sid = s.string("id").orEmpty()
-                        FilterChip(selected = selectedSubjectId == sid, onClick = { selectedSubjectId = sid }, label = { Text(s.nonBlank("name") ?: "Subject") })
+                        FilterChip(selected = selectedSubjectId == sid, onClick = { selectedSubjectId = if (selectedSubjectId == sid) "" else sid }, label = { Text(s.nonBlank("name") ?: "Subject") })
                     }
                 }
-                Text("Or create subject:", style = MaterialTheme.typography.labelSmall)
-                LabeledField("Subject code", newCode, { newCode = it })
-                LabeledField("Subject name", newName, { newName = it })
+                if (selectedSubjectId.isBlank()) {
+                    Text("Or create subject:", style = MaterialTheme.typography.labelSmall)
+                    LabeledField("Subject code", newCode, { newCode = it; error = null })
+                    LabeledField("Subject name", newName, { newName = it; error = null })
+                }
                 Text("Assign teacher", style = MaterialTheme.typography.labelSmall)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     teachers.forEach { t ->
                         val tid = t.string("id").orEmpty()
-                        FilterChip(selected = selectedTeacherId == tid, onClick = { selectedTeacherId = tid }, label = { Text(t.nonBlank("full_name") ?: "Teacher") })
+                        FilterChip(selected = selectedTeacherId == tid, onClick = { selectedTeacherId = tid; error = null }, label = { Text(t.nonBlank("full_name") ?: "Teacher") })
                     }
                 }
+                OutlinedButton(onClick = { showStartsPicker = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Effective from: ${formatDate(startsOn)}")
+                }
+                error?.let { Text(it, color = MaterialTheme.brand.dangerInk, style = MaterialTheme.typography.bodySmall) }
             }
         },
         confirmButton = {
@@ -1178,21 +1452,29 @@ private fun AddClassSubjectDialog(
                 onClick = {
                     scope.launch {
                         busy = true
+                        error = null
                         runCatching {
                             container.repo.addClassSubject(cid, buildJsonObject {
-                                if (selectedSubjectId.isNotBlank()) put("subject_id", selectedSubjectId)
-                                else {
-                                    put("code", newCode.trim())
-                                    put("name", newName.trim())
+                                if (selectedSubjectId.isNotBlank()) {
+                                    put("subject_id", selectedSubjectId)
+                                } else {
+                                    put(
+                                        "subject",
+                                        buildJsonObject {
+                                            put("code", newCode.trim())
+                                            put("name", newName.trim())
+                                        },
+                                    )
                                 }
                                 put("teacher_id", selectedTeacherId)
+                                put("starts_on", startsOn)
                             })
-                            onSaved(cid)
-                        }
+                        }.onSuccess { onSaved(cid) }
+                            .onFailure { error = it.friendlyMessage() }
                         busy = false
                     }
                 },
-                enabled = !busy && selectedTeacherId.isNotBlank() && (selectedSubjectId.isNotBlank() || (newCode.isNotBlank() && newName.isNotBlank())),
+                enabled = !busy && selectedTeacherId.isNotBlank() && startsOn.isNotBlank() && (selectedSubjectId.isNotBlank() || (newCode.isNotBlank() && newName.isNotBlank())),
             ) { Text("Assign") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
@@ -1207,6 +1489,8 @@ private fun QuickCreateSessionDialog(container: AppContainer, onDismiss: () -> U
     var endsOn by remember { mutableStateOf("") }
     var showStart by remember { mutableStateOf(false) }
     var showEnd by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
     if (showStart) ShowDatePickerDialog(startsOn, { showStart = false }) { startsOn = it }
     if (showEnd) ShowDatePickerDialog(endsOn, { showEnd = false }) { endsOn = it }
 
@@ -1215,26 +1499,30 @@ private fun QuickCreateSessionDialog(container: AppContainer, onDismiss: () -> U
         title = { Text("New academic session") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                LabeledField("Session name (e.g. 2026-27)", name, { name = it })
+                LabeledField("Session name (e.g. 2026-27)", name, { name = it; error = null })
                 OutlinedButton(onClick = { showStart = true }, modifier = Modifier.fillMaxWidth()) { Text(startsOn.ifBlank { "Starts on (date)" }) }
                 OutlinedButton(onClick = { showEnd = true }, modifier = Modifier.fillMaxWidth()) { Text(endsOn.ifBlank { "Ends on (date)" }) }
+                error?.let { Text(it, color = MaterialTheme.brand.dangerInk, style = MaterialTheme.typography.bodySmall) }
             }
         },
         confirmButton = {
             Button(
                 onClick = {
                     scope.launch {
+                        busy = true
+                        error = null
                         runCatching {
                             container.repo.create("academic_sessions", buildJsonObject {
                                 put("name", name.trim())
                                 put("starts_on", startsOn)
                                 put("ends_on", endsOn)
                             })
-                            onSaved()
-                        }
+                        }.onSuccess { onSaved() }
+                            .onFailure { error = it.friendlyMessage() }
+                        busy = false
                     }
                 },
-                enabled = name.isNotBlank() && startsOn.isNotBlank() && endsOn.isNotBlank(),
+                enabled = !busy && name.isNotBlank() && startsOn.isNotBlank() && endsOn.isNotBlank(),
             ) { Text("Create") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
@@ -1246,30 +1534,53 @@ private fun QuickCreateClassDialog(container: AppContainer, sessionId: String, o
     val scope = rememberCoroutineScope()
     var grade by remember { mutableStateOf("") }
     var section by remember { mutableStateOf("") }
+    var teachers by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var teacherId by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        teachers = runCatching { container.repo.assignableTeachers().objects("data") }
+            .getOrElse { runCatching { container.repo.lookup("teachers") }.getOrDefault(emptyList()) }
+        if (teacherId.isBlank()) teacherId = teachers.firstOrNull()?.string("id").orEmpty()
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("New class section") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                LabeledField("Grade (e.g. 10)", grade, { grade = it })
-                LabeledField("Section (e.g. A)", section, { section = it })
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LabeledField("Grade (e.g. 10)", grade, { grade = it; error = null })
+                LabeledField("Section (e.g. A)", section, { section = it; error = null })
+                SelectField(
+                    label = "Class Teacher",
+                    value = teacherId,
+                    options = teachers.mapNotNull { it.string("id") }.ifEmpty { listOf("") },
+                    labels = teachers.associate { (it.string("id") ?: "") to (it.nonBlank("full_name") ?: "Teacher") },
+                    onChange = { teacherId = it; error = null },
+                )
+                error?.let { Text(it, color = MaterialTheme.brand.dangerInk, style = MaterialTheme.typography.bodySmall) }
             }
         },
         confirmButton = {
             Button(
                 onClick = {
                     scope.launch {
+                        busy = true
+                        error = null
                         runCatching {
                             container.repo.create("classes", buildJsonObject {
                                 if (sessionId.isNotBlank()) put("academic_session_id", sessionId)
                                 put("grade", grade.trim())
                                 put("section", section.trim())
+                                put("class_teacher_id", teacherId)
                             })
-                            onSaved()
-                        }
+                        }.onSuccess { onSaved() }
+                            .onFailure { error = it.friendlyMessage() }
+                        busy = false
                     }
                 },
-                enabled = grade.isNotBlank() && section.isNotBlank(),
+                enabled = !busy && sessionId.isNotBlank() && grade.isNotBlank() && section.isNotBlank() && teacherId.isNotBlank(),
             ) { Text("Create") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },

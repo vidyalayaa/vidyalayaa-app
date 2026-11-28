@@ -220,6 +220,7 @@ fun PhotoEditorDialog(
     personId: String,
     personName: String,
     hasPhoto: Boolean,
+    currentPhotoId: String? = null,
     onDismiss: () -> Unit,
     onSaved: () -> Unit,
 ) {
@@ -356,7 +357,7 @@ fun PhotoEditorDialog(
                                 busy = true
                                 error = null
                                 try {
-                                    container.repo.deleteProfilePhoto(kind, personId)
+                                    container.repo.deleteProfilePhoto(kind, personId, currentPhotoId)
                                     InMemoryImageCache.invalidatePrefix("/profiles/$kind/$personId/photo/")
                                     onSaved()
                                 } catch (t: Throwable) {
@@ -388,7 +389,13 @@ fun PhotoEditorDialog(
                         error = null
                         try {
                             val bytes = container.files.cropSquareJpeg(uri, zoom, panX, panY, 480)
-                            container.repo.uploadProfilePhoto(kind, personId, bytes)
+                            container.repo.uploadProfilePhoto(
+                                kind = kind,
+                                id = personId,
+                                jpegBytes = bytes,
+                                expectedPhotoId = currentPhotoId,
+                                replace = !currentPhotoId.isNullOrBlank() || hasPhoto,
+                            )
                             InMemoryImageCache.invalidatePrefix("/profiles/$kind/$personId/photo/")
                             onSaved()
                         } catch (t: Throwable) {

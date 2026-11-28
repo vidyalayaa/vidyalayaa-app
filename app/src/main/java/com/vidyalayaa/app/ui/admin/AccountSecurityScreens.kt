@@ -787,6 +787,11 @@ fun ProfileScreen(
 ) {
     val brand = MaterialTheme.brand
     var confirmSignOut by remember { mutableStateOf(false) }
+    var showSupportDialog by remember { mutableStateOf(false) }
+
+    if (showSupportDialog) {
+        SupportContactDialog(onDismiss = { showSupportDialog = false })
+    }
 
     if (confirmSignOut) {
         AlertDialog(
@@ -862,7 +867,7 @@ fun ProfileScreen(
                         )
                         StatusBadge(status = me.role.orEmpty().roleLabel(), roleBadge = true)
                     }
-                    if (isStaff || role == "student") {
+                    if (isStaff) {
                         OutlinedButton(onClick = { showPhotoEditor = true }) { Text("Photo") }
                     }
                 }
@@ -884,6 +889,7 @@ fun ProfileScreen(
                     personId = pid,
                     personName = me.fullName.ifBlank { me.email },
                     hasPhoto = !staffProfile?.strField("photo_id").isNullOrBlank(),
+                    currentPhotoId = staffProfile?.strField("photo_id")?.takeIf { it.isNotBlank() },
                     onDismiss = { showPhotoEditor = false },
                     onSaved = {
                         showPhotoEditor = false
@@ -916,7 +922,9 @@ fun ProfileScreen(
                 LinkRow(
                     title = "Help & Support",
                     subtitle = SUPPORT_EMAIL,
-                    onClick = { nav.navigate("support") },
+                    onClick = {
+                        if (me.can("users.manage")) nav.navigate("support") else showSupportDialog = true
+                    },
                 )
             }
         }
@@ -1483,8 +1491,9 @@ fun SupportScreen(
 ) {
     val brand = MaterialTheme.brand
     val context = LocalContext.current
+    val canManageUsers = me.can("users.manage")
     var supportData by remember { mutableStateOf<JsonObject?>(null) }
-    var loading by remember { mutableStateOf(true) }
+    var loading by remember { mutableStateOf(canManageUsers) }
     var error by remember { mutableStateOf<String?>(null) }
     var offline by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
@@ -1494,7 +1503,13 @@ fun SupportScreen(
         SupportContactDialog(onDismiss = { showContactDialog = false })
     }
 
-    LaunchedEffect(refresh) {
+    LaunchedEffect(refresh, canManageUsers) {
+        if (!canManageUsers) {
+            supportData = null
+            loading = false
+            error = null
+            return@LaunchedEffect
+        }
         loading = true
         error = null
         try {
@@ -1585,142 +1600,144 @@ fun SupportScreen(
             loading -> InlineLoading()
             error != null -> ErrorState(error = error!!, offline = offline, onRetry = { refresh++ })
             else -> {
-                var showRequestTicket by remember { mutableStateOf(false) }
-                var ticketSubj by remember { mutableStateOf("") }
-                var ticketCat by remember { mutableStateOf("ACCOUNT") }
-                var ticketDesc by remember { mutableStateOf("") }
-                var ticketBusy by remember { mutableStateOf(false) }
-                var ticketErr by remember { mutableStateOf<String?>(null) }
-                var tickets by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
-                val ticketScope = rememberCoroutineScope()
+                if (canManageUsers) {
+                    var showRequestTicket by remember { mutableStateOf(false) }
+                    var ticketSubj by remember { mutableStateOf("") }
+                    var ticketCat by remember { mutableStateOf("ACCOUNT") }
+                    var ticketDesc by remember { mutableStateOf("") }
+                    var ticketBusy by remember { mutableStateOf(false) }
+                    var ticketErr by remember { mutableStateOf<String?>(null) }
+                    var tickets by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+                    val ticketScope = rememberCoroutineScope()
 
-                LaunchedEffect(refresh) {
-                    tickets = runCatching { container.repo.supportRequests().arrObjects("data") }.getOrDefault(emptyList())
-                }
+                    LaunchedEffect(refresh) {
+                        tickets = runCatching { container.repo.supportRequests().arrObjects("data") }.getOrDefault(emptyList())
+                    }
 
-                SurfaceCard(modifier = Modifier.fillMaxWidth()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = "SUPPORT TICKETS",
-                                style = MaterialTheme.typography.labelSmall,
-                                letterSpacing = 0.8.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = brand.muted,
-                            )
-                            OutlinedButton(onClick = { showRequestTicket = true }) { Text("New request") }
-                        }
-                        if (tickets.isEmpty()) {
-                            Text("No support requests submitted.", style = MaterialTheme.typography.bodySmall, color = brand.muted)
-                        } else {
-                            tickets.forEachIndexed { idx, t ->
-                                if (idx > 0) HorizontalDivider(color = brand.line)
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                        Text(t.strField("subject").ifBlank { "Support Request" }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                                        StatusBadge(t.strField("status").ifBlank { "OPEN" })
-                                    }
-                                    t.strField("response").takeIf { it.isNotBlank() }?.let {
-                                        Text("Response: $it", style = MaterialTheme.typography.bodySmall, color = brand.accentInk)
+                    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = "SUPPORT TICKETS",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    letterSpacing = 0.8.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = brand.muted,
+                                )
+                                OutlinedButton(onClick = { showRequestTicket = true }) { Text("New request") }
+                            }
+                            if (tickets.isEmpty()) {
+                                Text("No support requests submitted.", style = MaterialTheme.typography.bodySmall, color = brand.muted)
+                            } else {
+                                tickets.forEachIndexed { idx, t ->
+                                    if (idx > 0) HorizontalDivider(color = brand.line)
+                                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                            Text(t.strField("subject").ifBlank { "Support Request" }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                                            StatusBadge(t.strField("status").ifBlank { "OPEN" })
+                                        }
+                                        t.strField("response").takeIf { it.isNotBlank() }?.let {
+                                            Text("Response: $it", style = MaterialTheme.typography.bodySmall, color = brand.accentInk)
+                                        }
                                     }
                                 }
                             }
                         }
                     }
-                }
 
-                if (showRequestTicket) {
-                    AlertDialog(
-                        onDismissRequest = { if (!ticketBusy) showRequestTicket = false },
-                        containerColor = brand.surface,
-                        title = { Text("New support request") },
-                        text = {
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                com.vidyalayaa.app.ui.resources.SelectField("Category", ticketCat, listOf("ACCOUNT", "BILLING", "DEVICE", "OTHER"), onChange = { ticketCat = it })
-                                com.vidyalayaa.app.ui.components.LabeledField("Subject *", ticketSubj, { ticketSubj = it })
-                                com.vidyalayaa.app.ui.components.LabeledField("Description *", ticketDesc, { ticketDesc = it }, singleLine = false)
-                                ticketErr?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = brand.dangerInk) }
-                            }
-                        },
-                        confirmButton = {
-                            Button(
-                                enabled = !ticketBusy && ticketSubj.isNotBlank() && ticketDesc.isNotBlank(),
-                                onClick = {
-                                    ticketBusy = true
-                                    ticketScope.launch {
-                                        runCatching {
-                                            container.repo.createSupportRequest(
-                                                kotlinx.serialization.json.buildJsonObject {
-                                                    put("subject", JsonPrimitive(ticketSubj.trim()))
-                                                    put("category", JsonPrimitive(ticketCat))
-                                                    put("description", JsonPrimitive(ticketDesc.trim()))
-                                                },
-                                            )
-                                        }.onSuccess { showRequestTicket = false; ticketSubj = ""; ticketDesc = ""; refresh++ }
-                                            .onFailure { ticketErr = it.friendlyMessage() }
-                                        ticketBusy = false
-                                    }
-                                },
-                                colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
-                            ) { Text(if (ticketBusy) "Submitting…" else "Submit") }
-                        },
-                        dismissButton = { TextButton(enabled = !ticketBusy, onClick = { showRequestTicket = false }) { Text("Cancel") } },
-                    )
-                }
+                    if (showRequestTicket) {
+                        AlertDialog(
+                            onDismissRequest = { if (!ticketBusy) showRequestTicket = false },
+                            containerColor = brand.surface,
+                            title = { Text("New support request") },
+                            text = {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    com.vidyalayaa.app.ui.resources.SelectField("Category", ticketCat, listOf("ACCOUNT", "BILLING", "DEVICE", "OTHER"), onChange = { ticketCat = it })
+                                    com.vidyalayaa.app.ui.components.LabeledField("Subject *", ticketSubj, { ticketSubj = it })
+                                    com.vidyalayaa.app.ui.components.LabeledField("Description *", ticketDesc, { ticketDesc = it }, singleLine = false)
+                                    ticketErr?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = brand.dangerInk) }
+                                }
+                            },
+                            confirmButton = {
+                                Button(
+                                    enabled = !ticketBusy && ticketSubj.isNotBlank() && ticketDesc.isNotBlank(),
+                                    onClick = {
+                                        ticketBusy = true
+                                        ticketScope.launch {
+                                            runCatching {
+                                                container.repo.createSupportRequest(
+                                                    kotlinx.serialization.json.buildJsonObject {
+                                                        put("subject", JsonPrimitive(ticketSubj.trim()))
+                                                        put("category", JsonPrimitive(ticketCat))
+                                                        put("description", JsonPrimitive(ticketDesc.trim()))
+                                                    },
+                                                )
+                                            }.onSuccess { showRequestTicket = false; ticketSubj = ""; ticketDesc = ""; refresh++ }
+                                                .onFailure { ticketErr = it.friendlyMessage() }
+                                            ticketBusy = false
+                                        }
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+                                ) { Text(if (ticketBusy) "Submitting…" else "Submit") }
+                            },
+                            dismissButton = { TextButton(enabled = !ticketBusy, onClick = { showRequestTicket = false }) { Text("Cancel") } },
+                        )
+                    }
 
-                val grants = supportData?.arrObjects("data") ?: emptyList()
-                SurfaceCard(modifier = Modifier.fillMaxWidth()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(
-                            text = "SUPPORT ACCESS GRANTS",
-                            style = MaterialTheme.typography.labelSmall,
-                            letterSpacing = 0.8.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = brand.muted,
-                        )
-                        Text(
-                            text = "Temporary delegated read-only diagnostics requested or approved for your campus.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = brand.muted,
-                        )
-                        if (grants.isEmpty()) {
+                    val grants = supportData?.arrObjects("data") ?: emptyList()
+                    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(
-                                text = "No support access grants on record.",
+                                text = "SUPPORT ACCESS GRANTS",
+                                style = MaterialTheme.typography.labelSmall,
+                                letterSpacing = 0.8.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = brand.muted,
+                            )
+                            Text(
+                                text = "Temporary delegated read-only diagnostics requested or approved for your campus.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = brand.muted,
                             )
-                        } else {
-                            grants.forEachIndexed { idx, grant ->
-                                if (idx > 0) HorizontalDivider(color = brand.line)
-                                val gid = grant.strField("id")
-                                val reason = grant.strField("reason").ifBlank { "Diagnostics" }
-                                val approved = grant.strField("approved_by").isNotBlank()
-                                val revoked = grant.strField("revoked_at").isNotBlank()
-                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Text(
-                                            text = reason,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            fontWeight = FontWeight.Medium,
-                                            color = brand.ink,
-                                            modifier = Modifier.weight(1f),
-                                        )
-                                        StatusBadge(if (revoked) "REVOKED" else if (approved) "ACTIVE" else "PENDING")
-                                    }
-                                    if (!revoked && gid.isNotBlank()) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            OutlinedButton(onClick = { ticketScope.launch { runCatching { container.repo.supportGrantDecision(gid, false) }; refresh++ } }) {
-                                                Text("Revoke")
-                                            }
-                                            if (!approved) {
-                                                Button(
-                                                    onClick = { ticketScope.launch { runCatching { container.repo.supportGrantDecision(gid, true) }; refresh++ } },
-                                                    colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
-                                                ) { Text("Approve") }
+                            if (grants.isEmpty()) {
+                                Text(
+                                    text = "No support access grants on record.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = brand.muted,
+                                )
+                            } else {
+                                grants.forEachIndexed { idx, grant ->
+                                    if (idx > 0) HorizontalDivider(color = brand.line)
+                                    val gid = grant.strField("id")
+                                    val reason = grant.strField("reason").ifBlank { "Diagnostics" }
+                                    val approved = grant.strField("approved_by").isNotBlank()
+                                    val revoked = grant.strField("revoked_at").isNotBlank()
+                                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            Text(
+                                                text = reason,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = FontWeight.Medium,
+                                                color = brand.ink,
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                            StatusBadge(if (revoked) "REVOKED" else if (approved) "ACTIVE" else "PENDING")
+                                        }
+                                        if (!revoked && gid.isNotBlank()) {
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                OutlinedButton(onClick = { ticketScope.launch { runCatching { container.repo.supportGrantDecision(gid, false) }; refresh++ } }) {
+                                                    Text("Revoke")
+                                                }
+                                                if (!approved) {
+                                                    Button(
+                                                        onClick = { ticketScope.launch { runCatching { container.repo.supportGrantDecision(gid, true) }; refresh++ } },
+                                                        colors = ButtonDefaults.buttonColors(containerColor = brand.accent, contentColor = brand.onAccent),
+                                                    ) { Text("Approve") }
+                                                }
                                             }
                                         }
                                     }
@@ -2093,13 +2110,24 @@ private fun SecurityPolicyPanel(container: AppContainer) {
     )
     var state by remember { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
     var policyRef by remember { mutableStateOf("") }
+    var deviceOfflineMinutes by remember { mutableStateOf("3") }
+    var idleTimeoutMinutes by remember { mutableStateOf("") }
+    var approvalDetails by remember { mutableStateOf("") }
+    var confirmEnforcement by remember { mutableStateOf(false) }
+    var expectedVersion by remember { mutableStateOf<Int?>(null) }
+    var reloadPolicy by remember { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<String?>(null) }
+    var saveError by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(reloadPolicy) {
         runCatching { container.repo.securityPolicy() }.onSuccess { p ->
-            state = controls.associate { (k, _) -> k to (p.boolField(k) ?: (k == "student_login_enabled" || k == "parent_login_enabled" || k == "require_privileged_mfa")) }
+            state = controls.associate { (k, _) -> k to (p.boolField(k) ?: (k == "student_login_enabled" || k == "parent_login_enabled" || k == "require_privileged_mfa" || k == "new_login_alerts")) }
             policyRef = p.strField("policy_ref")
+            deviceOfflineMinutes = (p["device_offline_minutes"] as? JsonPrimitive)?.contentOrNull ?: "3"
+            idleTimeoutMinutes = (p["idle_timeout_minutes"] as? JsonPrimitive)?.contentOrNull.orEmpty()
+            approvalDetails = p.strField("approval_details")
+            expectedVersion = (p["version"] as? JsonPrimitive)?.contentOrNull?.toIntOrNull()
         }
     }
     if (state.isEmpty()) return
@@ -2113,21 +2141,66 @@ private fun SecurityPolicyPanel(container: AppContainer) {
                     Switch(checked = state[k] == true, onCheckedChange = { c -> state = state + (k to c) })
                 }
             }
-            com.vidyalayaa.app.ui.components.LabeledField("Policy reference (optional)", policyRef, { policyRef = it })
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.vidyalayaa.app.ui.components.LabeledField(
+                    label = "Device offline alert (min 1–60) *",
+                    value = deviceOfflineMinutes,
+                    onValueChange = { deviceOfflineMinutes = it },
+                    keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
+                    modifier = Modifier.weight(1f),
+                )
+                com.vidyalayaa.app.ui.components.LabeledField(
+                    label = "Idle timeout (min 5–240)",
+                    value = idleTimeoutMinutes,
+                    onValueChange = { idleTimeoutMinutes = it },
+                    keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            com.vidyalayaa.app.ui.components.LabeledField("Policy reference * (min 5 chars)", policyRef, { policyRef = it })
+            com.vidyalayaa.app.ui.components.LabeledField("Approval notes (optional)", approvalDetails, { approvalDetails = it }, singleLine = false)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("Confirm immediate enforcement changes", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                Switch(checked = confirmEnforcement, onCheckedChange = { confirmEnforcement = it })
+            }
             notice?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = brand.successInk) }
+            saveError?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = brand.dangerInk) }
             Button(
-                enabled = !busy,
+                enabled = !busy && policyRef.trim().length >= 5,
                 onClick = {
+                    val offlineMin = deviceOfflineMinutes.trim().toIntOrNull()
+                    if (offlineMin == null || offlineMin !in 1..60) {
+                        saveError = "Device offline minutes must be between 1 and 60."
+                        return@Button
+                    }
+                    val idleMin = idleTimeoutMinutes.trim().takeIf { it.isNotEmpty() }?.let { raw ->
+                        raw.toIntOrNull()?.takeIf { it in 5..240 } ?: run {
+                            saveError = "Idle timeout must be blank or between 5 and 240 minutes."
+                            return@Button
+                        }
+                    }
                     busy = true
+                    notice = null
+                    saveError = null
                     scope.launch {
                         runCatching {
                             container.repo.updateSecurityPolicy(
                                 kotlinx.serialization.json.buildJsonObject {
                                     state.forEach { (k, v) -> put(k, JsonPrimitive(v)) }
-                                    if (policyRef.isNotBlank()) put("policy_ref", JsonPrimitive(policyRef.trim()))
+                                    put("device_offline_minutes", JsonPrimitive(offlineMin))
+                                    put("policy_ref", JsonPrimitive(policyRef.trim()))
+                                    if (idleMin == null) put("idle_timeout_minutes", kotlinx.serialization.json.JsonNull)
+                                    else put("idle_timeout_minutes", JsonPrimitive(idleMin))
+                                    if (approvalDetails.isNotBlank()) put("approval_details", JsonPrimitive(approvalDetails.trim()))
+                                    if (confirmEnforcement) put("confirm_enforcement", JsonPrimitive(true))
+                                    expectedVersion?.let { put("expected_version", JsonPrimitive(it)) }
                                 },
                             )
-                        }.onSuccess { notice = "Security policy saved." }.onFailure { notice = it.friendlyMessage() }
+                        }.onSuccess {
+                            notice = "Security policy saved."
+                            confirmEnforcement = false
+                            reloadPolicy++
+                        }.onFailure { saveError = it.friendlyMessage() }
                         busy = false
                     }
                 },

@@ -47,6 +47,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -101,8 +102,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import java.time.LocalDate
 
@@ -669,6 +674,7 @@ private fun StaffProfileManageDialog(
             personId = staffId,
             personName = s.nonBlank("full_name") ?: "Staff",
             hasPhoto = !s.nonBlank("photo_id").isNullOrBlank(),
+            currentPhotoId = s.nonBlank("photo_id"),
             onDismiss = { showPhoto = false },
             onSaved = { showPhoto = false; refresh++; onUpdated() },
         )
@@ -1612,7 +1618,8 @@ fun SchoolInfoScreen(
                     val canEdit = p.bool("can_edit") == true
                     val base = if (schoolId.isNullOrBlank()) "/school-profile" else "/platform/schools/$schoolId/profile"
                     val logo = assets.firstOrNull { it.nonBlank("kind") == "LOGO" }
-                    val timetableSettings = p.obj("timetable")
+                    val timetableSettings = p.obj("timings") ?: p.obj("timetable")
+                    val canManageTimings = p.bool("can_manage_timings") ?: canEdit
 
                     SurfaceCard {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1639,7 +1646,7 @@ fun SchoolInfoScreen(
                                     colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
                                     modifier = Modifier.weight(1f),
                                 ) { Text("Edit school profile") }
-                                if (timetableSettings != null) {
+                                if (canManageTimings && timetableSettings != null) {
                                     OutlinedButton(onClick = { editingTimings = true }, modifier = Modifier.weight(1f)) {
                                         Icon(Icons.Filled.Schedule, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(Modifier.width(4.dp))
@@ -1696,13 +1703,13 @@ fun SchoolInfoScreen(
                             val aid = asset.string("id").orEmpty()
                             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(asset.nonBlank("filename") ?: asset.nonBlank("kind") ?: "Asset", style = MaterialTheme.typography.titleSmall)
+                                    Text(asset.nonBlank("title") ?: asset.nonBlank("filename") ?: asset.nonBlank("kind") ?: "Asset", style = MaterialTheme.typography.titleSmall)
                                     Text((asset.nonBlank("kind") ?: "").pretty(), style = MaterialTheme.typography.labelSmall, color = palette.muted)
                                 }
                                 IconButton(onClick = {
                                     scope.launch {
                                         runCatching {
-                                            val name = asset.nonBlank("filename") ?: "school-asset"
+                                            val name = asset.nonBlank("title") ?: asset.nonBlank("filename") ?: "school-asset"
                                             val mime = if (name.endsWith(".pdf", true)) "application/pdf" else "image/png"
                                             container.files.downloadAndOpen(container.api, "$base/assets/$aid/file", name, mime)
                                         }
@@ -1728,17 +1735,18 @@ fun SchoolInfoScreen(
         EditSchoolProfileDialog(
             container = container,
             schoolId = schoolId,
-            details = profile!!.obj("details") ?: JsonObject(emptyMap()),
+            profile = profile!!,
             onDismiss = { editingProfile = false },
             onSaved = { editingProfile = false; notice = "School profile updated."; refresh++ },
         )
     }
 
-    if (editingTimings && profile?.obj("timetable") != null) {
+    val timingsConfig = profile?.obj("timings") ?: profile?.obj("timetable")
+    if (editingTimings && timingsConfig != null) {
         val base = if (schoolId.isNullOrBlank()) "/school-profile/timings" else "/platform/schools/$schoolId/profile/timings"
         TimingFormDialog(
             container = container,
-            initialConfig = profile!!.obj("timetable")!!,
+            initialConfig = timingsConfig,
             endpoint = base,
             onDismiss = { editingTimings = false },
             onSaved = { editingTimings = false; notice = "Timings saved."; refresh++ },
@@ -1750,12 +1758,30 @@ fun SchoolInfoScreen(
 private fun EditSchoolProfileDialog(
     container: AppContainer,
     schoolId: String?,
-    details: JsonObject,
+    profile: JsonObject,
     onDismiss: () -> Unit,
     onSaved: () -> Unit,
 ) {
     val palette = MaterialTheme.brand
     val scope = rememberCoroutineScope()
+    val details = profile.obj("details") ?: JsonObject(emptyMap())
+    val adminOrig = profile.obj("administration")
+    val expectedVersion = profile.int("version") ?: 0
+    val canDelegate = profile.bool("can_delegate") == true
+
+    var schoolName by remember { mutableStateOf(profile.nonBlank("name").orEmpty()) }
+    var timezone by remember { mutableStateOf(profile.nonBlank("timezone") ?: "Asia/Kolkata") }
+    var locale by remember { mutableStateOf(if (profile.nonBlank("locale") == "hi-IN") "hi-IN" else "en-IN") }
+    var principalEditAuthorized by remember { mutableStateOf(profile.bool("principal_edit_authorized") == true) }
+    var facilitiesText by remember {
+        mutableStateOf(
+            (details["facilities"] as? JsonArray)
+                ?.mapNotNull { runCatching { it.jsonPrimitive.contentOrNull }.getOrNull()?.trim()?.takeIf { s -> s.isNotEmpty() } }
+                ?.joinToString(", ")
+                .orEmpty(),
+        )
+    }
+
     val keys = listOf(
         "tagline" to "School tagline",
         "motto" to "Motto",
@@ -1763,28 +1789,53 @@ private fun EditSchoolProfileDialog(
         "established_year" to "Established year",
         "school_type" to "School type",
         "address_line1" to "Street address",
+        "address_line2" to "Address line 2",
+        "locality" to "Locality",
         "city" to "City",
+        "district" to "District",
         "state" to "State",
         "postal_code" to "Postal code",
         "country" to "Country",
         "email" to "School email",
         "phone" to "Official phone",
+        "alternate_phone" to "Alternate phone",
         "website" to "Website",
         "principal_name" to "Principal name",
         "principal_email" to "Principal email",
         "principal_phone" to "Principal phone",
+        "principal_qualification" to "Principal qualification",
         "board" to "Education board",
         "affiliation_number" to "Affiliation number",
+        "recognition_number" to "Recognition number",
+        "recognized_by" to "Recognized by",
+        "recognition_valid_until" to "Recognition valid until (YYYY-MM-DD)",
         "udise_code" to "UDISE code",
         "grades_offered" to "Grades offered",
         "medium" to "Medium of instruction",
+        "academic_pattern" to "Academic pattern",
         "office_hours" to "Office hours",
+        "visiting_hours" to "Visiting hours",
         "infrastructure" to "Infrastructure details",
+        "accessibility" to "Accessibility",
+        "transport_information" to "Transport information",
         "emergency_phone" to "Emergency phone",
         "emergency_instructions" to "Emergency instructions",
+        "policies" to "School policies",
+    )
+    val adminKeys = listOf(
+        "management_name" to "Management / trust name",
+        "management_contact_name" to "Management contact name",
+        "management_email" to "Management email",
+        "management_phone" to "Management phone",
+        "management_address" to "Management address",
+        "internal_emergency_contacts" to "Internal emergency contacts",
+        "internal_policies" to "Internal policies",
     )
     var values by remember {
         mutableStateOf(keys.associate { (k, _) -> k to details.nonBlank(k).orEmpty() })
+    }
+    var adminValues by remember {
+        mutableStateOf(adminKeys.associate { (k, _) -> k to adminOrig?.nonBlank(k).orEmpty() })
     }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -1795,26 +1846,65 @@ private fun EditSchoolProfileDialog(
         title = { Text("Edit school profile") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LabeledField("School name *", schoolName, { schoolName = it })
+                LabeledField("Timezone *", timezone, { timezone = it })
+                SelectField("Locale", locale, listOf("en-IN", "hi-IN"), labels = mapOf("en-IN" to "English (India)", "hi-IN" to "Hindi (India)"), onChange = { locale = it })
+                if (canDelegate) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Allow Principal to edit profile", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Switch(checked = principalEditAuthorized, onCheckedChange = { principalEditAuthorized = it })
+                    }
+                }
                 keys.forEach { (k, lbl) ->
-                    LabeledField(lbl, values[k].orEmpty(), { v -> values = values + (k to v) }, singleLine = k !in listOf("about", "infrastructure", "emergency_instructions"))
+                    LabeledField(lbl, values[k].orEmpty(), { v -> values = values + (k to v) }, singleLine = k !in listOf("about", "infrastructure", "accessibility", "transport_information", "emergency_instructions", "policies"))
+                }
+                LabeledField("Facilities (comma-separated)", facilitiesText, { facilitiesText = it }, singleLine = false)
+                if (adminOrig != null) {
+                    HorizontalDivider(color = palette.line)
+                    Text("Private administration details", style = MaterialTheme.typography.titleSmall)
+                    adminKeys.forEach { (k, lbl) ->
+                        LabeledField(lbl, adminValues[k].orEmpty(), { v -> adminValues = adminValues + (k to v) }, singleLine = k !in listOf("management_address", "internal_emergency_contacts", "internal_policies"))
+                    }
                 }
                 error?.let { Text(it, color = palette.dangerInk, style = MaterialTheme.typography.bodySmall) }
             }
         },
         confirmButton = {
             Button(
-                enabled = !busy,
+                enabled = !busy && schoolName.trim().length >= 2 && timezone.trim().isNotBlank(),
                 onClick = {
                     busy = true
+                    error = null
                     scope.launch {
                         runCatching {
+                            val facilitiesArray = buildJsonArray {
+                                facilitiesText.split(",").map { it.trim() }.filter { it.isNotEmpty() }.take(40).forEach {
+                                    add(JsonPrimitive(it.take(100)))
+                                }
+                            }
                             val body = buildJsonObject {
+                                put("expected_version", expectedVersion)
+                                put("name", schoolName.trim())
+                                put("timezone", timezone.trim())
+                                put("locale", locale)
                                 put(
                                     "details",
                                     buildJsonObject {
-                                        values.forEach { (k, v) -> if (v.isNotBlank()) put(k, v.trim()) }
+                                        values.forEach { (k, v) -> put(k, v.trim()) }
+                                        put("facilities", facilitiesArray)
                                     },
                                 )
+                                if (adminOrig != null) {
+                                    put(
+                                        "administration",
+                                        buildJsonObject {
+                                            adminValues.forEach { (k, v) -> put(k, v.trim()) }
+                                        },
+                                    )
+                                }
+                                if (canDelegate) {
+                                    put("principal_edit_authorized", principalEditAuthorized)
+                                }
                             }
                             container.repo.updateSchoolProfile(schoolId, body)
                         }.onSuccess { onSaved() }.onFailure { error = it.friendlyMessage() }

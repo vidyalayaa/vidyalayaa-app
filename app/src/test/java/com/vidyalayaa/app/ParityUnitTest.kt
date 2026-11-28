@@ -8,13 +8,23 @@ import com.vidyalayaa.app.data.repo.RESOURCE_ORDER
 import com.vidyalayaa.app.data.repo.RESOURCE_SPECS
 import com.vidyalayaa.app.data.repo.RETIRABLE_RESOURCES
 import com.vidyalayaa.app.files.FileStore
+import com.vidyalayaa.app.ui.resources.buildResourceBody
+import com.vidyalayaa.app.ui.shell.buildBottomTabs
+import com.vidyalayaa.app.ui.shell.buildDrawerEntries
 import com.vidyalayaa.app.ui.shell.normalizeRoute
 import com.vidyalayaa.app.ui.theme.Cream
 import com.vidyalayaa.app.ui.theme.Ink
 import com.vidyalayaa.app.ui.theme.Lime
 import com.vidyalayaa.app.ui.theme.LimeDark
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -169,5 +179,159 @@ class ParityUnitTest {
     @Test
     fun repositoryMaxPageSizeStaysWithinApiContractLimit() {
         assertTrue(com.vidyalayaa.app.data.repo.SchoolRepository.MAX_PAGE_SIZE in 1..100)
+    }
+
+    @Test
+    fun shellNavigationMatchesAllSixRolePermissionsAndGuards() {
+        fun roleMe(
+            role: String,
+            perms: List<String>,
+            features: Map<String, Boolean> = mapOf(
+                "academics" to true,
+                "attendance" to true,
+                "assignments" to true,
+                "timetable" to true,
+                "fees" to true,
+                "nfc_attendance" to true,
+                "reports" to true,
+            ),
+        ): Me {
+            val school = buildJsonObject {
+                put("school_id", "sch-1")
+                put("school_name", "Sunrise Public School")
+                put("timezone", "Asia/Kolkata")
+                put("role", role)
+                put("permissions", buildJsonArray { perms.forEach { add(JsonPrimitive(it)) } })
+            }
+            return Me.from(
+                buildJsonObject {
+                    put("id", "u-$role")
+                    put("full_name", "User $role")
+                    put("email", "$role@school.edu")
+                    put("school", school)
+                    put("memberships", buildJsonArray { add(school) })
+                    put("features", buildJsonObject { features.forEach { (k, v) -> put(k, v) } })
+                },
+            )
+        }
+
+        val adminRoutes = buildDrawerEntries(
+            roleMe("school_admin", listOf("school.manage", "users.manage", "students.read", "academics.read", "attendance.read", "rules.read", "cards.read", "devices.read", "fees.read", "marks.read", "reports.export", "audit.read")),
+            unreadCount = 2,
+        ).map { it.route }.toSet()
+        assertTrue(adminRoutes.containsAll(listOf("academics", "directory", "members", "security", "exports", "devices", "school-info", "resource/attendance_rule_versions", "resource/device_locations", "resource/exams")))
+
+        val teacherRoutes = buildDrawerEntries(
+            roleMe("teacher", listOf("classrooms.read", "attendance.read", "assignments.read", "timetable.read", "marks.read", "marks.write", "calendar.read")),
+            unreadCount = 0,
+        ).map { it.route }.toSet()
+        assertTrue(teacherRoutes.containsAll(listOf("teacher/roster", "teacher/assessments/SUBJECT_TEST", "teacher/assessments/OFFICIAL", "homework", "school-info", "intelligence")))
+        assertFalse(teacherRoutes.contains("resource/attendance_rule_versions"))
+        assertFalse(teacherRoutes.contains("resource/device_locations"))
+        assertFalse(teacherRoutes.contains("resource/exams"))
+        assertFalse(teacherRoutes.contains("members"))
+        assertFalse(teacherRoutes.contains("security") && teacherRoutes.contains("exports"))
+
+        val principalTabs = buildBottomTabs(
+            roleMe("principal", listOf("attendance.read", "students.read", "marks.read", "academics.read", "reports.export")),
+        ).map { it.route }.toSet()
+        assertTrue(principalTabs.containsAll(listOf("home", "attendance", "directory", "results", "_drawer")))
+
+        val studentRoutes = buildDrawerEntries(
+            roleMe("student", listOf("assignments.read", "timetable.read", "marks.read", "calendar.read", "notifications.read")),
+            unreadCount = 1,
+        ).map { it.route }.toSet()
+        assertTrue(studentRoutes.containsAll(listOf("student/learning", "homework", "materials", "results", "student/profile", "school-info")))
+        assertFalse(studentRoutes.contains("members"))
+
+        val parentTabs = buildBottomTabs(
+            roleMe("parent", listOf("calendar.read", "notifications.read")),
+        ).map { it.route }.toSet()
+        assertTrue(parentTabs.containsAll(listOf("home", "calendar", "notifications", "settings", "_drawer")))
+
+        val parentRoutes = buildDrawerEntries(
+            roleMe("parent", listOf("calendar.read", "notifications.read", "announcements.read")),
+            unreadCount = 3,
+        ).map { it.route }.toSet()
+        assertTrue(parentRoutes.containsAll(listOf("home", "calendar", "notifications", "resource/announcements", "school-info")))
+
+        val financeRoutes = buildDrawerEntries(
+            roleMe("finance_staff", listOf("fees.read", "reports.export", "notifications.read")),
+            unreadCount = 0,
+        ).map { it.route }.toSet()
+        assertTrue(financeRoutes.containsAll(listOf("fees", "reports", "school-info")))
+        val financeTabs = buildBottomTabs(
+            roleMe("finance_staff", listOf("fees.read", "reports.export", "notifications.read")),
+        ).map { it.route }.toSet()
+        assertTrue(financeTabs.containsAll(listOf("home", "fees", "notifications", "reports", "_drawer")))
+    }
+
+    @Test
+    fun resourceBodyBuilderMatchesBackendZodContracts() {
+        val ruleSpec = RESOURCE_SPECS.getValue("attendance_rule_versions")
+        val ruleBodyCreate = buildResourceBody(
+            spec = ruleSpec,
+            values = mapOf(
+                "day_type" to "REGULAR",
+                "version_no" to "2",
+                "effective_from" to "2026-04-01",
+                "effective_to" to "",
+                "rules" to """{"late_after_minutes":15,"grace_enabled":true}""",
+            ),
+            booleans = emptyMap(),
+            creating = true,
+        )
+        assertTrue(ruleBodyCreate["rules"] is JsonObject)
+        assertEquals(2, ruleBodyCreate["version_no"]?.jsonPrimitive?.int)
+        assertFalse(ruleBodyCreate.containsKey("effective_to"))
+
+        val ruleBodyEditCleared = buildResourceBody(
+            spec = ruleSpec,
+            values = mapOf(
+                "day_type" to "REGULAR",
+                "version_no" to "2",
+                "effective_from" to "2026-04-01",
+                "effective_to" to "",
+                "rules" to """{"late_after_minutes":10}""",
+            ),
+            booleans = emptyMap(),
+            creating = false,
+        )
+        assertEquals(JsonNull, ruleBodyEditCleared["effective_to"])
+
+        val assignSpec = RESOURCE_SPECS.getValue("assignments")
+        val assignEdit = buildResourceBody(
+            spec = assignSpec,
+            values = mapOf(
+                "class_id" to "cls-1",
+                "subject_id" to "",
+                "kind" to "HOMEWORK",
+                "title" to "Algebra sheet",
+                "due_at" to "2026-12-01 08:30",
+                "assigned_on" to "",
+                "storage_path" to "",
+            ),
+            booleans = emptyMap(),
+            creating = false,
+        )
+        assertEquals("2026-12-01T08:30:00Z", assignEdit["due_at"]?.jsonPrimitive?.contentOrNull)
+        assertEquals(JsonNull, assignEdit["subject_id"])
+        assertEquals(JsonNull, assignEdit["storage_path"])
+        assertFalse(assignEdit.containsKey("assigned_on"))
+
+        val ttBody = buildResourceBody(
+            spec = RESOURCE_SPECS.getValue("timetable_entries"),
+            values = mapOf(
+                "class_id" to "c1",
+                "subject_id" to "s1",
+                "teacher_id" to "t1",
+                "weekday" to "3",
+                "starts_at" to "09:00",
+                "ends_at" to "09:45",
+            ),
+            booleans = emptyMap(),
+            creating = true,
+        )
+        assertEquals("3", ttBody["weekday"]?.jsonPrimitive?.contentOrNull)
     }
 }

@@ -98,6 +98,7 @@ import com.vidyalayaa.app.util.pretty
 import com.vidyalayaa.app.util.weekdayName
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -541,8 +542,8 @@ fun ResourceDetailScreen(
                     val clean = rawName.replace(Regex("[^a-zA-Z0-9._-]"), "_").takeLast(100)
                     val ticket = container.repo.requestMaterialUpload(
                         buildJsonObject {
-                            put("class_id", values["class_id"] ?: "")
-                            put("subject_id", values["subject_id"] ?: "")
+                            put("class_id", values["class_id"]?.trim().orEmpty())
+                            values["subject_id"]?.trim()?.takeIf { it.isNotBlank() }?.let { put("subject_id", it) }
                             put("filename", clean)
                         },
                     )
@@ -603,22 +604,7 @@ fun ResourceDetailScreen(
                 }
     }
 
-    fun buildBody(): JsonObject = buildJsonObject {
-        spec.fields.forEach { field ->
-            if (field.type == FieldType.CHECKBOX) {
-                put(field.key, booleans[field.key] == true)
-            } else {
-                val raw = values[field.key]?.trim().orEmpty()
-                if (raw.isBlank()) {
-                    if (!field.optional) put(field.key, "")
-                } else when (field.type) {
-                    FieldType.NUMBER -> put(field.key, raw.toDoubleOrNull() ?: 0.0)
-                    FieldType.DATETIME -> put(field.key, raw.replace(" ", "T").let { if (it.length == 16) "$it:00" else it })
-                    else -> put(field.key, raw)
-                }
-            }
-        }
-    }
+    fun buildBody(): JsonObject = buildResourceBody(spec, values, booleans, creating)
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
@@ -865,6 +851,46 @@ internal fun SelectField(
                         onChange(option)
                     },
                 )
+            }
+        }
+    }
+}
+
+internal fun buildResourceBody(
+    spec: ResourceSpec,
+    values: Map<String, String>,
+    booleans: Map<String, Boolean>,
+    creating: Boolean,
+): JsonObject = buildJsonObject {
+    spec.fields.forEach { field ->
+        if (field.type == FieldType.CHECKBOX) {
+            put(field.key, booleans[field.key] == true)
+        } else {
+            val raw = values[field.key]?.trim().orEmpty()
+            if (raw.isBlank()) {
+                if (!field.optional) {
+                    put(field.key, "")
+                } else if (!creating && field.key != "assigned_on") {
+                    put(field.key, JsonNull)
+                }
+            } else if (spec.key == "attendance_rule_versions" && field.key == "rules") {
+                val parsed = runCatching { Json.parseToJsonElement(raw) }.getOrNull()
+                if (parsed is JsonObject) put(field.key, parsed) else put(field.key, raw)
+            } else when (field.type) {
+                FieldType.NUMBER -> {
+                    val asInt = raw.toIntOrNull()
+                    if (asInt != null) put(field.key, asInt) else put(field.key, raw.toDoubleOrNull() ?: 0.0)
+                }
+                FieldType.DATETIME -> {
+                    val iso = raw.replace(" ", "T")
+                    val withTime = when {
+                        iso.matches(Regex("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$")) -> "${iso}:00Z"
+                        iso.matches(Regex("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$")) -> "${iso}Z"
+                        else -> iso
+                    }
+                    put(field.key, withTime)
+                }
+                else -> put(field.key, raw)
             }
         }
     }

@@ -577,10 +577,11 @@ fun StudentProfileDialog(
                                                             container.repo.manualAttendance(
                                                                 buildJsonObject {
                                                                     put("student_id", studentId)
-                                                                    put("attendance_date", todayIso())
-                                                                    put("attendance_status", st)
+                                                                    put("date", todayIso())
+                                                                    put("status", st)
                                                                     put("reason", "Profile quick mark")
                                                                 },
+                                                                classTeacherQuery = me.role.equals("teacher", ignoreCase = true),
                                                             )
                                                         }.onSuccess { notice = "Marked $st today."; refresh++ }
                                                             .onFailure { notice = it.friendlyMessage() }
@@ -657,6 +658,7 @@ fun StudentProfileDialog(
             personId = studentId,
             personName = fullName,
             hasPhoto = !student.nonBlank("profile_photo_id").isNullOrBlank(),
+            currentPhotoId = student.nonBlank("profile_photo_id"),
             onDismiss = { showPhotoEditor = false },
             onSaved = { showPhotoEditor = false; refresh++; onUpdated() },
         )
@@ -1130,7 +1132,7 @@ private fun PhotoImportDialog(
                                     })
                                 }.toString()
                                 val res = container.repo.commitPhotoImport(kind, bytes, fname, manifest)
-                                val saved = res.int("imported") ?: assignments.size
+                                val saved = res.int("saved") ?: res.int("imported") ?: assignments.size
                                 onDone("$saved profile photo(s) imported.")
                             }
                         }.onFailure { error = it.friendlyMessage() }

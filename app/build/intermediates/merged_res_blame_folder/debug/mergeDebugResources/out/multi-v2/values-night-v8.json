@@ -8,6 +8,61 @@
                     "from": {
                         "startLines": "4",
                         "startColumns": "4",
+                        "startOffsets": "242",
+                        "endLines": "10",
+                        "endColumns": "12",
+                        "endOffsets": "723"
+                    },
+                    "to": {
+                        "startLines": "12",
+                        "startColumns": "4",
+                        "startOffsets": "877",
+                        "endLines": "18",
+                        "endColumns": "12",
+                        "endOffsets": "1356"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\7fff44b4e99c39315afe812afdd76f3b\\transformed\\core-splashscreen-1.2.0\\res\\values-night-v8\\values-night-v8.xml",
+                    "from": {
+                        "startLines": "-1",
+                        "startColumns": "-1",
+                        "startOffsets": "-1"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "100",
+                        "endLines": "4",
+                        "endColumns": "12",
+                        "endOffsets": "240"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\7b9d555647138ea4f6c1901da7e50faf\\transformed\\appcompat-1.7.0\\res\\values-night-v8\\values-night-v8.xml",
+                    "from": {
+                        "startLines": "-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startColumns": "-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startOffsets": "-1,-1,-1,-1,-1,-1,-1,-1"
+                    },
+                    "to": {
+                        "startLines": "5,6,7,8,9,10,11,19",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "245,315,399,483,579,681,783,1361",
+                        "endColumns": "69,83,83,95,101,101,93,88",
+                        "endOffsets": "310,394,478,574,676,778,872,1445"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "C:\\Users\\anubh\\.gradle\\daemon\\8.13\\com.vidyalayaa.app-mergeDebugResources-67:\\values-night-v8\\values-night-v8.xml",
+            "map": [
+                {
+                    "source": "D:\\AI\\vidyalayaa-app\\app\\src\\main\\res\\values-night\\themes.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "4",
                         "startOffsets": "195",
                         "endLines": "10",
                         "endColumns": "12",

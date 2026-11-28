@@ -656,7 +656,8 @@ fun TimingFormDialog(
                             if (endpoint.isNullOrBlank()) {
                                 container.repo.updateTimetableSettings(body)
                             } else {
-                                container.api.put(endpoint, body)
+                                val target = if (endpoint.endsWith("/timings")) endpoint else "${endpoint.trimEnd('/')}/timings"
+                                container.api.put(target, body)
                             }
                             onSaved()
                         } catch (e: Throwable) {
@@ -709,7 +710,7 @@ private fun LectureFormDialog(
 
     var assignments by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
-    var weekday by remember { mutableIntStateOf(existingEntry?.int("weekday") ?: presetDay ?: days.first()) }
+    var weekday by remember { mutableIntStateOf(existingEntry?.int("weekday") ?: presetDay ?: days.firstOrNull() ?: 1) }
     var periodKey by remember {
         mutableStateOf(
             if (existingEntry != null) {
@@ -1104,14 +1105,7 @@ fun CalendarScreen(
                             runCatching {
                                 val id = ev.string("id").orEmpty()
                                 val ver = ev.int("version")
-                                val body = buildJsonObject {
-                                    if (ver != null) put("expected_version", ver)
-                                }
-                                container.api.delete(
-                                    "/calendar/events/$id",
-                                    idempotencyKey = "calendar-delete-$id-${ver ?: 0}",
-                                )
-                                container.repo.deleteCalendarEvent(id)
+                                container.repo.deleteCalendarEvent(id, ver)
                             }.onSuccess {
                                 deletingEvent = null
                                 notice = "Event deleted."

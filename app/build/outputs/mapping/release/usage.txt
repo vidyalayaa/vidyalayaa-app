@@ -41149,6 +41149,7 @@ com.vidyalayaa.app.data.local.SecureStore:
     private static final java.lang.String CACHE_PREFIX
     private static final java.lang.String SESSION_KEY
 com.vidyalayaa.app.data.net.ApiClient$getWithCache$2
+com.vidyalayaa.app.data.net.ApiClient$uploadBytes$2
 com.vidyalayaa.app.data.net.ApiClient$uploadRaw$2
 com.vidyalayaa.app.data.net.ApiClient:
     public static final synthetic java.lang.String access$cacheKey(com.vidyalayaa.app.data.net.ApiClient,java.lang.String,java.util.Map)
@@ -41160,6 +41161,7 @@ com.vidyalayaa.app.data.net.ApiClient:
     public static synthetic java.lang.Object getWithCache$default(com.vidyalayaa.app.data.net.ApiClient,java.lang.String,java.util.Map,kotlin.coroutines.Continuation,int,java.lang.Object)
     public final java.lang.Object me(kotlin.coroutines.Continuation)
     static synthetic java.lang.Object send$default(com.vidyalayaa.app.data.net.ApiClient,java.lang.String,java.lang.String,kotlinx.serialization.json.JsonElement,java.lang.String,kotlin.coroutines.Continuation,int,java.lang.Object)
+    public final java.lang.Object uploadBytes(java.lang.String,java.lang.String,java.lang.String,byte[],kotlin.coroutines.Continuation)
     public final java.lang.Object uploadRaw(java.lang.String,java.lang.String,byte[],java.util.Map,kotlin.coroutines.Continuation)
     public static synthetic java.lang.Object uploadRaw$default(com.vidyalayaa.app.data.net.ApiClient,java.lang.String,java.lang.String,byte[],java.util.Map,kotlin.coroutines.Continuation,int,java.lang.Object)
 com.vidyalayaa.app.data.net.CachedJson
@@ -41249,7 +41251,6 @@ com.vidyalayaa.app.data.repo.SchoolRepository$supportGrants$1
 com.vidyalayaa.app.data.repo.SchoolRepository$timetableClass$1
 com.vidyalayaa.app.data.repo.SchoolRepository$timetableClasses$1
 com.vidyalayaa.app.data.repo.SchoolRepository$timetableMine$1
-com.vidyalayaa.app.data.repo.SchoolRepository$updateDeviceConfiguration$1
 com.vidyalayaa.app.data.repo.SchoolRepository$updateSchoolProfileTimings$1
 com.vidyalayaa.app.data.repo.SchoolRepository$voidFeeAssessment$1
 com.vidyalayaa.app.data.repo.SchoolRepository:
@@ -41265,6 +41266,8 @@ com.vidyalayaa.app.data.repo.SchoolRepository:
     public static synthetic java.lang.Object audit$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.util.Map,kotlin.coroutines.Continuation,int,java.lang.Object)
     public static synthetic java.lang.Object corrections$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.util.Map,kotlin.coroutines.Continuation,int,java.lang.Object)
     public static synthetic java.lang.Object dailyAttendance$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.util.Map,kotlin.coroutines.Continuation,int,java.lang.Object)
+    public static synthetic java.lang.Object deleteCalendarEvent$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,java.lang.Integer,kotlin.coroutines.Continuation,int,java.lang.Object)
+    public static synthetic java.lang.Object deleteProfilePhoto$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,java.lang.String,java.lang.String,kotlin.coroutines.Continuation,int,java.lang.Object)
     public static synthetic java.lang.Object deleteSchoolAsset$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,java.lang.String,kotlin.coroutines.Continuation,int,java.lang.Object)
     public final java.lang.Object deviceHealth(java.lang.String,kotlin.coroutines.Continuation)
     public final java.lang.Object devices(kotlin.coroutines.Continuation)
@@ -41293,6 +41296,7 @@ com.vidyalayaa.app.data.repo.SchoolRepository:
     public static synthetic java.lang.Object intelligence$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.util.Map,kotlin.coroutines.Continuation,int,java.lang.Object)
     public final java.lang.Object intelligenceSelection(kotlin.coroutines.Continuation)
     public static synthetic java.lang.Object invitationCandidates$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,java.lang.String,kotlin.coroutines.Continuation,int,java.lang.Object)
+    public static synthetic java.lang.Object manualAttendance$default(com.vidyalayaa.app.data.repo.SchoolRepository,kotlinx.serialization.json.JsonObject,boolean,kotlin.coroutines.Continuation,int,java.lang.Object)
     public final java.lang.Object members(int,java.lang.String,java.lang.String,kotlin.coroutines.Continuation)
     public static synthetic java.lang.Object members$default(com.vidyalayaa.app.data.repo.SchoolRepository,int,java.lang.String,java.lang.String,kotlin.coroutines.Continuation,int,java.lang.Object)
     public static synthetic java.lang.Object notificationHistory$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.util.Map,kotlin.coroutines.Continuation,int,java.lang.Object)
@@ -41332,6 +41336,7 @@ com.vidyalayaa.app.data.repo.SchoolRepository:
     public static synthetic java.lang.Object updateSchoolProfile$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,kotlinx.serialization.json.JsonObject,kotlin.coroutines.Continuation,int,java.lang.Object)
     public final java.lang.Object updateSchoolProfileTimings(java.lang.String,kotlinx.serialization.json.JsonObject,kotlin.coroutines.Continuation)
     public static synthetic java.lang.Object updateSchoolProfileTimings$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,kotlinx.serialization.json.JsonObject,kotlin.coroutines.Continuation,int,java.lang.Object)
+    public static synthetic java.lang.Object uploadProfilePhoto$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,java.lang.String,byte[],java.lang.String,boolean,kotlin.coroutines.Continuation,int,java.lang.Object)
     public static synthetic java.lang.Object uploadSchoolAsset$default(com.vidyalayaa.app.data.repo.SchoolRepository,java.lang.String,java.lang.String,byte[],java.lang.String,java.lang.String,kotlin.coroutines.Continuation,int,java.lang.Object)
     public final java.lang.Object voidFeeAssessment(java.lang.String,java.lang.String,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.data.repo.WorkspaceSelection$Active:
@@ -41462,6 +41467,7 @@ com.vidyalayaa.app.ui.home.ParentBundle:
     public final kotlinx.serialization.json.JsonObject getProfile()
 com.vidyalayaa.app.ui.resources.ResourceScreensKt$ResourceListScreen$lambda$38$0$4$0$$inlined$items$default$2
 com.vidyalayaa.app.ui.shell.BottomTab:
+    public static final int $stable
     public final java.lang.String component1()
     public final java.lang.String component2()
     public final androidx.compose.ui.graphics.vector.ImageVector component3()
@@ -41469,6 +41475,7 @@ com.vidyalayaa.app.ui.shell.BottomTab:
     public final com.vidyalayaa.app.ui.shell.BottomTab copy(java.lang.String,java.lang.String,androidx.compose.ui.graphics.vector.ImageVector,boolean)
     public static synthetic com.vidyalayaa.app.ui.shell.BottomTab copy$default(com.vidyalayaa.app.ui.shell.BottomTab,java.lang.String,java.lang.String,androidx.compose.ui.graphics.vector.ImageVector,boolean,int,java.lang.Object)
 com.vidyalayaa.app.ui.shell.DrawerEntry:
+    public static final int $stable
     public final java.lang.String component1()
     public final java.lang.String component2()
     public final androidx.compose.ui.graphics.vector.ImageVector component3()
@@ -41723,9 +41730,6 @@ kotlin.SuspendKt
 kotlin.SynchronizedLazyImpl:
     private final java.lang.Object writeReplace()
 kotlin.ThrowsKt
-kotlin.Triple:
-    public final java.lang.Object getFirst()
-    public final java.lang.Object getThird()
 kotlin.TuplesKt:
     public static final java.util.List toList(kotlin.Pair)
     public static final java.util.List toList(kotlin.Triple)
@@ -51849,7 +51853,6 @@ androidx.activity.compose.ActivityResultLauncherHolder:
     public static void unregister()
 androidx.activity.compose.BackHandlerKt$$InternalSyntheticLambda$5$59c3e1f0bdc2070488f66b13a929053919c68fcfd373697ec2f0c0367d83c030$2:
     public final synthetic int f$2
-    public final synthetic int f$3
 androidx.activity.compose.LocalActivityResultRegistryOwner:
     public static final androidx.activity.compose.LocalActivityResultRegistryOwner INSTANCE
     public static synthetic androidx.activity.result.ActivityResultRegistryOwner $r8$lambda$wBFRk42QbGMzH6KGUFS_2JEBCf4()
@@ -74932,14 +74935,8 @@ com.vidyalayaa.app.data.net.ApiClient$send$2:
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.data.net.ApiClient$upload$2:
-    public final synthetic java.lang.String $method
     public java.lang.Object L$0
     public java.lang.Object L$1
-    public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.data.net.ApiClient$uploadBytes$2:
-    public final synthetic java.lang.String $mediaType
-    public final synthetic java.lang.String $method
-    public java.lang.Object L$0
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.data.net.ApiClient$uploadRawAbsoluteUrl$2:
     public int label
@@ -74955,8 +74952,7 @@ com.vidyalayaa.app.data.net.ApiClient:
     public static java.lang.Object patch()
     public static java.lang.Object post()
     public static java.lang.Object put()
-    public static java.lang.Object upload()
-    public static java.lang.Object uploadBytes()
+    public final java.lang.Object upload(java.lang.String,java.util.List,java.lang.String,kotlin.coroutines.jvm.internal.ContinuationImpl)
 com.vidyalayaa.app.data.net.MultipartPart:
     public static final int $stable
     static void <clinit>()
@@ -75082,11 +75078,14 @@ com.vidyalayaa.app.data.repo.SchoolRepository$dailyAttendance$1:
     public java.lang.Object L$0
 com.vidyalayaa.app.data.repo.SchoolRepository$deleteCalendarEvent$1:
     public java.lang.Object L$0
+    public java.lang.Object L$1
+    public java.lang.Object L$2
 com.vidyalayaa.app.data.repo.SchoolRepository$deleteHomework$1:
     public java.lang.Object L$0
 com.vidyalayaa.app.data.repo.SchoolRepository$deleteProfilePhoto$1:
     public java.lang.Object L$0
     public java.lang.Object L$1
+    public java.lang.Object L$2
 com.vidyalayaa.app.data.repo.SchoolRepository$deleteSchoolAsset$1:
     public java.lang.Object L$0
     public java.lang.Object L$1
@@ -75132,6 +75131,9 @@ com.vidyalayaa.app.data.repo.SchoolRepository$marksEntrySingle$1:
     public java.lang.Object L$0
 com.vidyalayaa.app.data.repo.SchoolRepository$materialDownloadUrl$1:
     public java.lang.Object L$0
+com.vidyalayaa.app.data.repo.SchoolRepository$myPhotoReference$1:
+    public int I$0
+    public java.lang.Object L$0
 com.vidyalayaa.app.data.repo.SchoolRepository$notificationDeliveries$1:
     public java.lang.Object L$0
 com.vidyalayaa.app.data.repo.SchoolRepository$notificationHistory$1:
@@ -75157,6 +75159,7 @@ com.vidyalayaa.app.data.repo.SchoolRepository$platformPatch$1:
 com.vidyalayaa.app.data.repo.SchoolRepository$platformPost$1:
     public java.lang.Object L$0
     public java.lang.Object L$1
+    public java.lang.Object L$2
 com.vidyalayaa.app.data.repo.SchoolRepository$platformPut$1:
     public java.lang.Object L$0
     public java.lang.Object L$1
@@ -75277,6 +75280,9 @@ com.vidyalayaa.app.data.repo.SchoolRepository$uploadProfilePhoto$1:
     public java.lang.Object L$0
     public java.lang.Object L$1
     public java.lang.Object L$2
+    public java.lang.Object L$3
+    public java.lang.Object L$4
+    public boolean Z$0
 com.vidyalayaa.app.data.repo.SchoolRepository$uploadSchoolAsset$1:
     public java.lang.Object L$0
     public java.lang.Object L$1
@@ -75417,13 +75423,25 @@ com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$11$6
     public final synthetic int f$2
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$$InternalSyntheticLambda$11$660ae80d743cc47893d1479bbd8d3d3246e76e23ce7d6a71f9cf4805e849716a$8:
     public final synthetic int f$2
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$5$1:
+com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$6$1$5$1$2$1$7$1$1:
+com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$2$1:
+    public int I$0
+    public java.lang.Object L$1
+    public java.lang.Object L$2
+    public java.lang.Object L$3
+    public java.lang.Object L$4
+    public java.lang.Object L$5
+    public java.lang.Object L$6
+    public java.lang.Object L$7
+    public java.lang.Object L$8
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$6$1$5$1$3$1$3$1$1:
+com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$9$1$5$1$3$1$9$1$1:
+    public java.lang.Object L$0
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$6$1$5$1$3$1$4$4$1$1:
+com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$9$1$5$1$5$1$6$1$1:
+    public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
+com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicYearsScreen$9$1$5$1$5$1$7$5$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AcademicsScreen$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -75467,9 +75485,9 @@ com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AddClassSubjectDialog$1$1:
     public int I$0
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AddClassSubjectDialog$2$1$1$1:
+com.vidyalayaa.app.ui.academics.AcademicsScreensKt$AddClassSubjectDialog$4$1$1$1:
     public int I$0
-    public java.lang.Object L$3
+    public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$BulkMarksDialog$2$1$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -75490,13 +75508,18 @@ com.vidyalayaa.app.ui.academics.AcademicsScreensKt$DesignateClassTeacherDialog$2
     public int I$0
     public java.lang.Object L$2
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.academics.AcademicsScreensKt$QuickCreateClassDialog$1$1$1$1:
+com.vidyalayaa.app.ui.academics.AcademicsScreensKt$QuickCreateClassDialog$1$1:
     public int I$0
-    public java.lang.Object L$2
+    public int I$1
+    public java.lang.Object L$1
+    public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
+com.vidyalayaa.app.ui.academics.AcademicsScreensKt$QuickCreateClassDialog$2$1$1$1:
+    public int I$0
+    public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$QuickCreateSessionDialog$5$1$1$1:
     public int I$0
-    public java.lang.Object L$2
+    public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt$RollMarksDialog$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -75544,16 +75567,24 @@ com.vidyalayaa.app.ui.academics.AcademicsScreensKt$YearHistoryPanel$1$1:
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.academics.AcademicsScreensKt:
-    public static final void AcademicYearsScreen$lambda$29(androidx.compose.runtime.MutableState,boolean)
-    public static final void AcademicYearsScreen$lambda$32(androidx.compose.runtime.MutableState,boolean)
-    public static final boolean AcademicYearsScreen$lambda$34(androidx.compose.runtime.MutableState)
-    public static final boolean AcademicYearsScreen$lambda$37(androidx.compose.runtime.MutableState)
-    public static final boolean AcademicYearsScreen$lambda$40(androidx.compose.runtime.MutableState)
+    public static final void AcademicYearsScreen$lambda$17(androidx.compose.runtime.MutableIntState,int)
+    public static final void AcademicYearsScreen$lambda$35(androidx.compose.runtime.MutableState,boolean)
+    public static final void AcademicYearsScreen$lambda$38(androidx.compose.runtime.MutableState,boolean)
+    public static final void AcademicYearsScreen$lambda$41(androidx.compose.runtime.MutableState,boolean)
+    public static final boolean AcademicYearsScreen$lambda$43(androidx.compose.runtime.MutableState)
+    public static final void AcademicYearsScreen$lambda$44(androidx.compose.runtime.MutableState,boolean)
     public static final boolean AcademicYearsScreen$lambda$46(androidx.compose.runtime.MutableState)
-    public static final boolean AcademicYearsScreen$lambda$55(androidx.compose.runtime.MutableState)
+    public static final void AcademicYearsScreen$lambda$47(androidx.compose.runtime.MutableState,boolean)
+    public static final boolean AcademicYearsScreen$lambda$49(androidx.compose.runtime.MutableState)
+    public static final void AcademicYearsScreen$lambda$50(androidx.compose.runtime.MutableState,boolean)
+    public static final java.lang.String AcademicYearsScreen$lambda$61(androidx.compose.runtime.MutableState)
+    public static final boolean AcademicYearsScreen$lambda$64(androidx.compose.runtime.MutableState)
+    public static final java.lang.String AcademicYearsScreen$lambda$73(androidx.compose.runtime.MutableState)
+    public static final boolean AcademicYearsScreen$lambda$76(androidx.compose.runtime.MutableState)
     public static final boolean AcademicsScreen$lambda$22(androidx.compose.runtime.MutableState)
     public static final void AcademicsScreen$lambda$47(androidx.compose.runtime.MutableState,boolean)
     public static final void AcademicsScreen$lambda$50(androidx.compose.runtime.MutableState,boolean)
+    public static final void AddClassSubjectDialog$lambda$23(androidx.compose.runtime.MutableState,boolean)
     public static final boolean BulkMarksDialog$lambda$4(androidx.compose.runtime.MutableState)
     public static final void QuickCreateSessionDialog$lambda$11(androidx.compose.runtime.MutableState,boolean)
     public static final void QuickCreateSessionDialog$lambda$14(androidx.compose.runtime.MutableState,boolean)
@@ -75562,9 +75593,12 @@ com.vidyalayaa.app.ui.academics.AcademicsScreensKt:
     public static final void TeacherAssessmentsScreen$lambda$17(androidx.compose.runtime.MutableIntState,int)
     public static final void YearHistoryPanel$lambda$8(androidx.compose.runtime.MutableIntState,int)
     public static final void access$AcademicYearsScreen$lambda$5(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$AcademicYearsScreen$lambda$56(androidx.compose.runtime.MutableState,boolean)
     public static final void access$AcademicsScreen$lambda$26(androidx.compose.runtime.MutableState,boolean)
-    public static final void access$AddClassSubjectDialog$lambda$20(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$AddClassSubjectDialog$lambda$26(androidx.compose.runtime.MutableState,boolean)
     public static final void access$DesignateClassTeacherDialog$lambda$8(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$QuickCreateClassDialog$lambda$14(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$QuickCreateSessionDialog$lambda$17(androidx.compose.runtime.MutableState,boolean)
     public static final void access$RollMarksDialog$lambda$14(androidx.compose.runtime.MutableState,boolean)
     public static final void access$RollMarksDialog$lambda$17(androidx.compose.runtime.MutableState,boolean)
     public static final void access$TeacherAssessmentsScreen$lambda$11(androidx.compose.runtime.MutableState,boolean)
@@ -75574,18 +75608,17 @@ com.vidyalayaa.app.ui.academics.ComposableSingletons$AcademicsScreensKt:
     public static final com.vidyalayaa.app.ui.academics.ComposableSingletons$AcademicsScreensKt INSTANCE
     public static kotlin.jvm.functions.Function3 getLambda$-1078023795$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1214872207$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$-1320237251$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1427248817$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1498287172$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-151062814$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1591076260$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$-1629278087$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1651005166$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1722081969$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1745373654$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1750742330$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1781264383$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1794669778$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda$-1826771528$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1871056570$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1871555162$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-204055755$app_release()
@@ -75594,7 +75627,7 @@ com.vidyalayaa.app.ui.academics.ComposableSingletons$AcademicsScreensKt:
     public static kotlin.jvm.functions.Function2 getLambda$-333695143$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-37159661$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-432677881$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$-789500965$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda$-764994783$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-846127805$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-853410440$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-98230015$app_release()
@@ -75602,9 +75635,10 @@ com.vidyalayaa.app.ui.academics.ComposableSingletons$AcademicsScreensKt:
     public static kotlin.jvm.functions.Function3 getLambda$1095223612$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$119560510$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$121176301$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda$1348745121$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1365130294$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1384761133$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$1403600934$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$1409172381$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1437754074$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$145481138$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1550707292$app_release()
@@ -75613,8 +75647,8 @@ com.vidyalayaa.app.ui.academics.ComposableSingletons$AcademicsScreensKt:
     public static kotlin.jvm.functions.Function2 getLambda$2025162391$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$2045876909$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$2131886533$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda$354455864$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$465381295$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$484461817$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$556525540$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$739769643$app_release()
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$10$2a2828466af3c2aa591d4cf11e32c2d6af49f4c04900645efc3d0e2ae02ae211$1:
@@ -75625,6 +75659,8 @@ com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$11
     public final synthetic int f$1
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$11$5b62a6f1a46600c6f06dde4f59ef9f9b7af85757108ad5dd6ea06c4330dca835$2:
     public final synthetic int f$3
+com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$11$992be80ef1f5c8c17998945ea5ac677e144aa74b3da5b023d77e41b1299f54d9$6:
+    public final synthetic androidx.compose.foundation.layout.ColumnScopeInstance f$4
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$2$2$1$7$1$1:
@@ -75677,7 +75713,7 @@ com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$OffboardingRequestsCard$4$2
     public int I$0
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$ProfileScreen$4$2$1$1:
+com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$ProfileScreen$5$2$1$1:
     public int I$0
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -75713,7 +75749,7 @@ com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$SecurityPolicyPanel$1$1:
     public int I$0
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$SecurityPolicyPanel$3$1$4$1$1:
+com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$SecurityPolicyPanel$3$1$8$1$1:
     public int I$0
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -75761,12 +75797,15 @@ com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt:
     public static final void OffboardingRequestsCard$lambda$11(androidx.compose.runtime.MutableState,boolean)
     public static final boolean OffboardingRequestsCard$lambda$13(androidx.compose.runtime.MutableState)
     public static final void OffboardingRequestsCard$lambda$14(androidx.compose.runtime.MutableState,boolean)
+    public static final void ProfileScreen$lambda$10$1$2(androidx.compose.runtime.MutableState,boolean)
     public static final void ProfileScreen$lambda$2(androidx.compose.runtime.MutableState,boolean)
-    public static final void ProfileScreen$lambda$6$1$2(androidx.compose.runtime.MutableState,boolean)
+    public static final void ProfileScreen$lambda$5(androidx.compose.runtime.MutableState,boolean)
     public static final void RetentionPanel$lambda$14(androidx.compose.runtime.MutableState,boolean)
     public static final void SchoolExportsScreen$lambda$2(androidx.compose.runtime.MutableIntState,int)
-    public static final boolean SecurityPolicyPanel$lambda$7(androidx.compose.runtime.MutableState)
-    public static final void SecurityPolicyPanel$lambda$8(androidx.compose.runtime.MutableState,boolean)
+    public static final boolean SecurityPolicyPanel$lambda$16(androidx.compose.runtime.MutableState)
+    public static final void SecurityPolicyPanel$lambda$17(androidx.compose.runtime.MutableState,boolean)
+    public static final boolean SecurityPolicyPanel$lambda$25(androidx.compose.runtime.MutableState)
+    public static final void SecurityPolicyPanel$lambda$26(androidx.compose.runtime.MutableState,boolean)
     public static final java.util.List SecurityScreen$lambda$10(androidx.compose.runtime.MutableState)
     public static final void SecurityScreen$lambda$2(androidx.compose.runtime.MutableIntState,int)
     public static final java.lang.String SecurityScreen$lambda$7(androidx.compose.runtime.MutableState)
@@ -75830,6 +75869,7 @@ com.vidyalayaa.app.ui.admin.AdminScreensKt$EditSchoolProfileDialog$2$1$1$1:
     public int I$0
     public java.lang.Object L$1
     public java.lang.Object L$2
+    public java.lang.Object L$3
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.admin.AdminScreensKt$InvitationsScreen$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -75914,8 +75954,9 @@ com.vidyalayaa.app.ui.admin.AdminScreensKt:
     public static final void DevicesScreen$lambda$23(androidx.compose.runtime.MutableState,boolean)
     public static final boolean EditMembershipDialog$lambda$7(androidx.compose.runtime.MutableState)
     public static final void EditMembershipDialog$lambda$8(androidx.compose.runtime.MutableState,boolean)
-    public static final boolean EditSchoolProfileDialog$lambda$4(androidx.compose.runtime.MutableState)
-    public static final void EditSchoolProfileDialog$lambda$5(androidx.compose.runtime.MutableState,boolean)
+    public static final boolean EditSchoolProfileDialog$lambda$10(androidx.compose.runtime.MutableState)
+    public static final boolean EditSchoolProfileDialog$lambda$22(androidx.compose.runtime.MutableState)
+    public static final void EditSchoolProfileDialog$lambda$23(androidx.compose.runtime.MutableState,boolean)
     public static final void InvitationsScreen$lambda$14(androidx.compose.runtime.MutableIntState,int)
     public static final void InvitationsScreen$lambda$20(androidx.compose.runtime.MutableState,boolean)
     public static final boolean InviteMemberDialog$lambda$16(androidx.compose.runtime.MutableState)
@@ -75949,26 +75990,28 @@ com.vidyalayaa.app.ui.admin.ComposableSingletons$AccountSecurityScreensKt:
     public static final com.vidyalayaa.app.ui.admin.ComposableSingletons$AccountSecurityScreensKt INSTANCE
     public static kotlin.jvm.functions.Function3 getLambda$-10213791$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1033689344$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda$-1097221431$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$-136538560$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1440303466$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1566197683$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1608218926$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$-1630413680$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-163547573$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1795695978$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda$-1799156024$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1837546820$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1853169593$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-189802696$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$-1954485531$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$-1942473172$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda$-360792853$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-656026918$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-661386996$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-96556043$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-975651399$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1020631231$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$1303341748$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$1230766685$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1380808220$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$1451475992$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1457367638$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$1544095410$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1553921297$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1718930089$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1805208542$app_release()
@@ -75976,20 +76019,18 @@ com.vidyalayaa.app.ui.admin.ComposableSingletons$AccountSecurityScreensKt:
     public static kotlin.jvm.functions.Function2 getLambda$1997706778$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$2023347341$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$2028434255$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$389538263$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$2101893049$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda$437711217$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$475211849$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$643057219$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$652906823$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$655392670$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda$686989618$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$739013811$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$785407608$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$823498042$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$833646836$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda$85482320$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$865495806$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$910369289$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$948823203$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$987419957$app_release()
 com.vidyalayaa.app.ui.admin.ComposableSingletons$AdminScreensKt:
     public static final com.vidyalayaa.app.ui.admin.ComposableSingletons$AdminScreensKt INSTANCE
     public static kotlin.jvm.functions.Function2 getLambda$-109802223$app_release()
@@ -76382,18 +76423,18 @@ com.vidyalayaa.app.ui.components.ComposableSingletons$CommonKt:
     public static kotlin.jvm.functions.Function2 getLambda$696801817$app_release()
 com.vidyalayaa.app.ui.components.ComposableSingletons$MediaComponentsKt:
     public static final com.vidyalayaa.app.ui.components.ComposableSingletons$MediaComponentsKt INSTANCE
+    public static kotlin.jvm.functions.Function3 getLambda$-1088558381$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1414762545$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1736867903$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$-1877340488$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$-1791967414$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1892848445$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-389480884$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-424835555$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-807369586$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1097569867$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$1189159754$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$1302573607$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$6548993$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$813587319$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$858997281$app_release()
 com.vidyalayaa.app.ui.components.InMemoryImageCache$map$1:
     public static bridge boolean containsKey()
     public static bridge boolean containsValue()
@@ -76417,6 +76458,8 @@ com.vidyalayaa.app.ui.components.MediaComponentsKt$$InternalSyntheticLambda$11$c
     public final synthetic java.lang.String f$2
     public final synthetic int f$5
     public final synthetic int f$6
+com.vidyalayaa.app.ui.components.MediaComponentsKt$$InternalSyntheticLambda$11$d1c5b9a8ffd8e72a0842a2fe47a216635a207c9b69c0d838931698052a06daa1$8:
+    public final synthetic int f$9
 com.vidyalayaa.app.ui.components.MediaComponentsKt$$InternalSyntheticLambda$7$7e932d09c55169e1ece86858530e3aa630d47f3f3879f283246b4f05bc7cacb7$0:
     public final synthetic androidx.compose.foundation.layout.ColumnScopeInstance f$2
 com.vidyalayaa.app.ui.components.MediaComponentsKt$AskVidyalayaaDialog$ask$1:
@@ -76652,8 +76695,9 @@ com.vidyalayaa.app.ui.home.HomeScreensKt$$InternalSyntheticLambda$12$1aac62dfc4b
     public final synthetic int f$2
 com.vidyalayaa.app.ui.home.HomeScreensKt$$InternalSyntheticLambda$12$1fa508c5a9c9a009ead88e1cb15182bbbfe7ceccb9d423f91a92b5c4b718734d$1:
     public final synthetic int f$3
-com.vidyalayaa.app.ui.home.HomeScreensKt$$InternalSyntheticLambda$12$898671fecd39122866dea863c6beebf77442884917ba430fa524b8a206d94685$1:
-    public final synthetic int f$7
+com.vidyalayaa.app.ui.home.HomeScreensKt$$InternalSyntheticLambda$12$7be2989a90e20baa8e4feb9d232f77ba01186d15ab172885e33f83e6113f9845$1:
+    public final synthetic int f$13
+    public final synthetic int f$14
 com.vidyalayaa.app.ui.home.HomeScreensKt$$InternalSyntheticLambda$12$8da053c08f556349f535ec9b58d6aca58cf3bd93f5e0c6646a6b9643e61d0eda$2:
     public final synthetic int f$6
 com.vidyalayaa.app.ui.home.HomeScreensKt$$InternalSyntheticLambda$12$8f8c9df2d68ce66d9751ab9b1435491f41430568b05fc8f7e9532c52afa17a45$1:
@@ -76693,6 +76737,8 @@ com.vidyalayaa.app.ui.home.HomeScreensKt$HomeScreen$5$1$loaded$1$dashJob$1:
 com.vidyalayaa.app.ui.home.HomeScreensKt$HomeScreen$5$1$loaded$1$eventsJob$1:
     public int I$0
     public java.lang.Object L$1
+    public java.lang.Object L$2
+    public java.lang.Object L$3
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.home.HomeScreensKt$HomeScreen$5$1$loaded$1$feesJob$1:
     public int I$0
@@ -76710,6 +76756,8 @@ com.vidyalayaa.app.ui.home.HomeScreensKt$ParentHomeScreen$1$1$loaded$1$anJob$1:
 com.vidyalayaa.app.ui.home.HomeScreensKt$ParentHomeScreen$1$1$loaded$1$evJob$1:
     public int I$0
     public java.lang.Object L$1
+    public java.lang.Object L$2
+    public java.lang.Object L$3
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.home.HomeScreensKt$ParentHomeScreen$1$1$loaded$1$noJob$1:
     public int I$0
@@ -76738,6 +76786,8 @@ com.vidyalayaa.app.ui.home.HomeScreensKt$StudentHomeScreen$1$1$1$anJob$1:
 com.vidyalayaa.app.ui.home.HomeScreensKt$StudentHomeScreen$1$1$1$evJob$1:
     public int I$0
     public java.lang.Object L$1
+    public java.lang.Object L$2
+    public java.lang.Object L$3
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.home.HomeScreensKt$StudentHomeScreen$1$1$1$noJob$1:
     public int I$0
@@ -76915,18 +76965,19 @@ com.vidyalayaa.app.ui.notifications.NotificationsScreensKt$SchoolHistoryTab$6$2$
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.notifications.NotificationsScreensKt:
-    public static final boolean AlertSettingsTab$lambda$1(androidx.compose.runtime.MutableState)
-    public static final boolean AlertSettingsTab$lambda$16(androidx.compose.runtime.MutableState)
-    public static final void AlertSettingsTab$lambda$17(androidx.compose.runtime.MutableState,boolean)
-    public static final void AlertSettingsTab$lambda$2(androidx.compose.runtime.MutableState,boolean)
-    public static final void AlertSettingsTab$lambda$20(androidx.compose.runtime.MutableIntState,int)
+    public static final boolean AlertSettingsTab$lambda$19(androidx.compose.runtime.MutableState)
+    public static final void AlertSettingsTab$lambda$20(androidx.compose.runtime.MutableState,boolean)
+    public static final void AlertSettingsTab$lambda$23(androidx.compose.runtime.MutableIntState,int)
+    public static final boolean AlertSettingsTab$lambda$4(androidx.compose.runtime.MutableState)
+    public static final void AlertSettingsTab$lambda$5(androidx.compose.runtime.MutableState,boolean)
     public static final void ComposeNotificationTab$lambda$29(androidx.compose.runtime.MutableState,boolean)
     public static final void InboxTab$lambda$5(androidx.compose.runtime.MutableState,boolean)
     public static final void NotificationsScreen$lambda$14(androidx.compose.runtime.MutableIntState,int)
     public static final void NotificationsScreen$lambda$5(androidx.compose.runtime.MutableState,boolean)
     public static final boolean SchoolHistoryTab$lambda$28(androidx.compose.runtime.MutableState)
     public static final void SchoolHistoryTab$lambda$29(androidx.compose.runtime.MutableState,boolean)
-    public static final void access$AlertSettingsTab$lambda$11(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$AlertSettingsTab$lambda$14(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$AlertSettingsTab$lambda$2(androidx.compose.runtime.MutableIntState,int)
     public static final void access$ComposeNotificationTab$lambda$23(androidx.compose.runtime.MutableState,boolean)
     public static final void access$InboxTab$lambda$8(androidx.compose.runtime.MutableState,boolean)
     public static final void access$SchoolHistoryTab$lambda$17(androidx.compose.runtime.MutableState,boolean)
@@ -77049,6 +77100,7 @@ com.vidyalayaa.app.ui.platform.ComposableSingletons$PlatformScreensKt:
     public static kotlin.jvm.functions.Function2 getLambda$641371344$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$740775757$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$76983297$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$855939184$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$991027604$app_release()
 com.vidyalayaa.app.ui.platform.PlatformScreensKt$$InternalSyntheticLambda$10$5e2269458c110f12ed0b826657571b4ec5c9bffa35e2bad2d75269a029fe07da$2:
     public final synthetic int f$2
@@ -77109,7 +77161,7 @@ com.vidyalayaa.app.ui.platform.PlatformScreensKt$PlatformFirmwarePanel$2$5$1$1:
     public int I$0
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.platform.PlatformScreensKt$PlatformFirmwarePanel$3$1$2$1$1:
+com.vidyalayaa.app.ui.platform.PlatformScreensKt$PlatformFirmwarePanel$4$2$1$1$1:
     public int I$0
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -77178,7 +77230,6 @@ com.vidyalayaa.app.ui.platform.PlatformScreensKt:
     public static final boolean OffboardingActionDialog$lambda$7(androidx.compose.runtime.MutableState)
     public static final void PlanEditorDialog$lambda$17(androidx.compose.runtime.MutableState,boolean)
     public static final boolean PlanEditorDialog$lambda$4(androidx.compose.runtime.MutableState)
-    public static final boolean PlatformFirmwarePanel$lambda$16(androidx.compose.runtime.MutableState)
     public static final void PlatformFirmwarePanel$lambda$17(androidx.compose.runtime.MutableState,boolean)
     public static final kotlin.Unit PlatformHealthPanel$lambda$10$0()
     public static final boolean PlatformNotificationsPanel$lambda$34(androidx.compose.runtime.MutableState)
@@ -77377,25 +77428,25 @@ com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultReportContent$1$2$1$1$1:
 com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultReportContent$1$2$2$1$1:
     public java.lang.Object L$0
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$3$1$1$c$1:
+com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$4$1$1$c$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$3$1$1$s$1:
+com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$4$1$1$s$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$3$1$1:
+com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$4$1$1:
     public java.lang.Object L$1
-    public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$3$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$4$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$5$1$1$1$m$1:
+com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$5$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$5$1$1$1$s$1:
+com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$6$1$1$1$m$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$5$1$1$1:
+com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$6$1$1$1$s$1:
+    public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
+com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$6$1$1$1:
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$5$1:
+com.vidyalayaa.app.ui.results.ResultsScreensKt$ResultsScreen$6$1:
     public int I$0
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -77431,29 +77482,30 @@ com.vidyalayaa.app.ui.results.ResultsScreensKt:
     public static final void IntelligenceScreen$lambda$64(androidx.compose.runtime.MutableIntState,int)
     public static final boolean ResultPolicyDialog$lambda$10(androidx.compose.runtime.MutableState)
     public static final void ResultPolicyDialog$lambda$11(androidx.compose.runtime.MutableState,boolean)
-    public static final java.util.List ResultsScreen$lambda$12(androidx.compose.runtime.MutableState)
-    public static final java.lang.String ResultsScreen$lambda$18(androidx.compose.runtime.MutableState)
-    public static final java.lang.String ResultsScreen$lambda$27(androidx.compose.runtime.MutableState)
-    public static final java.lang.String ResultsScreen$lambda$3(androidx.compose.runtime.MutableState)
-    public static final java.lang.String ResultsScreen$lambda$33(androidx.compose.runtime.MutableState)
-    public static final java.lang.String ResultsScreen$lambda$36(androidx.compose.runtime.MutableState)
-    public static final java.lang.String ResultsScreen$lambda$39(androidx.compose.runtime.MutableState)
-    public static final java.util.List ResultsScreen$lambda$42(androidx.compose.runtime.MutableState)
-    public static final java.lang.String ResultsScreen$lambda$48(androidx.compose.runtime.MutableState)
-    public static final java.util.List ResultsScreen$lambda$54(androidx.compose.runtime.MutableState)
-    public static final void ResultsScreen$lambda$61(androidx.compose.runtime.MutableIntState,int)
-    public static final void ResultsScreen$lambda$7(androidx.compose.runtime.MutableState,boolean)
+    public static final java.util.List ResultsScreen$lambda$13(androidx.compose.runtime.MutableState)
+    public static final java.lang.String ResultsScreen$lambda$19(androidx.compose.runtime.MutableState)
+    public static final java.lang.String ResultsScreen$lambda$28(androidx.compose.runtime.MutableState)
+    public static final java.lang.String ResultsScreen$lambda$34(androidx.compose.runtime.MutableState)
+    public static final java.lang.String ResultsScreen$lambda$37(androidx.compose.runtime.MutableState)
+    public static final java.lang.String ResultsScreen$lambda$4(androidx.compose.runtime.MutableState)
+    public static final java.lang.String ResultsScreen$lambda$40(androidx.compose.runtime.MutableState)
+    public static final java.util.List ResultsScreen$lambda$43(androidx.compose.runtime.MutableState)
+    public static final java.lang.String ResultsScreen$lambda$49(androidx.compose.runtime.MutableState)
+    public static final java.util.List ResultsScreen$lambda$55(androidx.compose.runtime.MutableState)
+    public static final void ResultsScreen$lambda$62(androidx.compose.runtime.MutableIntState,int)
+    public static final void ResultsScreen$lambda$8(androidx.compose.runtime.MutableState,boolean)
     public static final void access$AcademicAnalyticsSection$lambda$17(androidx.compose.runtime.MutableState,boolean)
     public static final void access$AcademicAnalyticsSection$lambda$23(androidx.compose.runtime.MutableState,boolean)
     public static final void access$AcademicStudentView$lambda$14(androidx.compose.runtime.MutableState,boolean)
     public static final void access$AcademicStudentView$lambda$23(androidx.compose.runtime.MutableState,boolean)
     public static final void access$IntelligenceScreen$lambda$10(androidx.compose.runtime.MutableState,boolean)
     public static final void access$IntelligenceScreen$lambda$40(androidx.compose.runtime.MutableState,boolean)
-    public static final void access$ResultsScreen$lambda$16(androidx.compose.runtime.MutableState,boolean)
-    public static final void access$ResultsScreen$lambda$46(androidx.compose.runtime.MutableState,boolean)
-    public static final void access$ResultsScreen$lambda$58(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$ResultsScreen$lambda$17(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$ResultsScreen$lambda$47(androidx.compose.runtime.MutableState,boolean)
+    public static final void access$ResultsScreen$lambda$59(androidx.compose.runtime.MutableState,boolean)
     public static synthetic java.lang.String fmtNum$default(java.lang.Double)
 com.vidyalayaa.app.ui.shell.BottomTab:
+    static void <clinit>()
     public synthetic void <init>(java.lang.String,java.lang.String,androidx.compose.ui.graphics.vector.ImageVector)
     public static androidx.compose.ui.graphics.vector.ImageVector getIcon()
     public static java.lang.String getLabel()
@@ -77462,15 +77514,17 @@ com.vidyalayaa.app.ui.shell.BottomTab:
 com.vidyalayaa.app.ui.shell.ComposableSingletons$ShellKt:
     public static final com.vidyalayaa.app.ui.shell.ComposableSingletons$ShellKt INSTANCE
     public static kotlin.jvm.functions.Function2 getLambda$-1357023107$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda$-1442569383$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1548816092$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda$-2030517667$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda$-323928115$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$1063777173$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1570678102$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda$1637573449$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$1853760135$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$2071277171$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$581524217$app_release()
 com.vidyalayaa.app.ui.shell.DrawerEntry:
+    static void <clinit>()
+    public synthetic void <init>(java.lang.String,java.lang.String,androidx.compose.ui.graphics.vector.ImageVector,java.lang.String)
     public static int getBadgeCount()
     public static java.lang.String getGroup()
     public static androidx.compose.ui.graphics.vector.ImageVector getIcon()
@@ -77488,6 +77542,8 @@ com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$5$d306f6cb412a78c17
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$5$d306f6cb412a78c179c52dd63fc85826b630663df54df9543dd6534e51850626$1
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$5$ef773a06cf91bcd8966f3649fc7864452d738a582ea7c9c87ff1e2a91386fbfc$4:
     public final synthetic int f$3
+com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$7$70f5b56977c198dc28119aa313457462c5b2ba04c184c84dffceac05451745d8$2:
+    public final synthetic int f$4
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$8$14032b6b2d64901f43ead49ce132d0fc9c5de1570bfe6ead79c3c39c863faef9$12
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$8$14032b6b2d64901f43ead49ce132d0fc9c5de1570bfe6ead79c3c39c863faef9$19
 com.vidyalayaa.app.ui.shell.ShellKt$$InternalSyntheticLambda$8$14032b6b2d64901f43ead49ce132d0fc9c5de1570bfe6ead79c3c39c863faef9$26
@@ -77527,7 +77583,6 @@ com.vidyalayaa.app.ui.shell.ShellKt$SchoolShell$6$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.shell.ShellKt$SchoolShell$7$1:
     public int I$0
-    public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.shell.ShellKt$SchoolShell$8$1:
     public int label
@@ -77867,9 +77922,10 @@ com.vidyalayaa.app.ui.timetable.TimetableScreensKt$CalendarScreen$4$1:
     public java.lang.Object L$0
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.timetable.TimetableScreensKt$CalendarScreen$9$2$1$1$1:
+    public int I$0
+    public java.lang.Object L$1
     public java.lang.Object L$2
-    public java.lang.Object L$4
-    public java.lang.Object L$5
+    public java.lang.Object L$3
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.timetable.TimetableScreensKt$LectureFormDialog$1$1:
     public int I$0
@@ -77900,6 +77956,7 @@ com.vidyalayaa.app.ui.timetable.TimetableScreensKt$TimetableScreen$4$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.timetable.TimetableScreensKt$TimingFormDialog$2$1$1$1:
     public java.lang.Object L$0
+    public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.timetable.TimetableScreensKt:
     public static final boolean CalendarEventEditorDialog$lambda$25(androidx.compose.runtime.MutableState)
@@ -77979,7 +78036,9 @@ kotlin.Triple:
     public final java.lang.Object component2()
     public final java.lang.Object component3()
     public static kotlin.Triple copy()
-    public static java.lang.Object getSecond()
+    public final java.lang.Object getFirst()
+    public final java.lang.Object getSecond()
+    public final java.lang.Object getThird()
 kotlin.UByte$Companion
 kotlin.UByte:
     public static final kotlin.UByte$Companion Companion

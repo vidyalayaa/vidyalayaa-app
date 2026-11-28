@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:ns1="http://schemas.android.com/tools">
     <color name="brand_cream">#F6F7F3</color>
     <color name="brand_ink">#171B16</color>
     <color name="brand_lime">#C7F55B</color>
@@ -13,7 +13,7 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightNavigationBar" ns1:targetApi="27">true</item>
     </style>
     <style name="Theme.Vidyalayaa.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/brand_ink</item>

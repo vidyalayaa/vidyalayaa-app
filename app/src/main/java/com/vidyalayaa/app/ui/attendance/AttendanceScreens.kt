@@ -415,7 +415,7 @@ fun AttendanceScreen(container: AppContainer, me: Me, nav: NavHostController) {
                             val stId = row.string("student_id") ?: row.string("id")
                             SurfaceCard(modifier = Modifier.padding(bottom = 8.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    PersonAvatar(container, "student", stId, fullName, row.nonBlank("photo_revision"), size = 36.dp)
+                                    PersonAvatar(container, "student", stId, fullName, row.nonBlank("profile_photo_id") ?: row.nonBlank("photo_revision"), size = 36.dp)
                                     Column(Modifier.weight(1f)) {
                                         Text(fullName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = brand.ink)
                                         val meta = listOfNotNull(

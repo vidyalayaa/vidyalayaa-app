@@ -1,5 +1,6 @@
 package com.vidyalayaa.app.ui.explore
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -241,6 +242,8 @@ fun ExploreScreen(
     var selectedRoleIndex by remember { mutableIntStateOf(0) }
     var expandedFaqIndex by remember { mutableIntStateOf(-1) }
     var showSupportDialog by remember { mutableStateOf(false) }
+
+    BackHandler { onSignInOrWorkspace() }
 
     if (showSupportDialog) {
         SupportContactDialog(onDismiss = { showSupportDialog = false })

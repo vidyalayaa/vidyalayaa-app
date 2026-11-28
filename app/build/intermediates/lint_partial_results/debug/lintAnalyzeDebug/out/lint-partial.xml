@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="partial_results">
+    <map id="CredentialManagerMisuse">
+            <map id="GET_CREDENTIAL_CALLS">
+                <location id="0"
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
+                    line="419"
+                    column="21"
+                    startOffset="17753"
+                    endLine="419"
+                    endColumn="52"
+                    endOffset="17784"/>
+                <location id="1"
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
+                    line="432"
+                    column="25"
+                    startOffset="18494"
+                    endLine="432"
+                    endColumn="56"
+                    endOffset="18525"/>
+            </map>
+        <entry
+            name="SAW_NO_CREDENTIAL_EXCEPTION"
+            boolean="true"/>
+    </map>
+    <map id="CredentialManagerSignInWithGoogle">
+            <map id="OPTION_REFS">
+                <location id="0"
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
+                    line="415"
+                    column="34"
+                    startOffset="17509"
+                    endLine="415"
+                    endColumn="59"
+                    endOffset="17534"/>
+                <location id="1"
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
+                    line="425"
+                    column="46"
+                    startOffset="18062"
+                    endLine="425"
+                    endColumn="63"
+                    endOffset="18079"/>
+            </map>
+        <entry
+            name="SAW_CREATE_FROM"
+            boolean="true"/>
+    </map>
+    <map id="NotificationPermission">
+        <location id="class"
+            file="$GRADLE_USER_HOME/caches/8.13/transforms/8a67f10f4bf43ff69dc7cfb32f8e3a22/transformed/firebase-messaging-25.0.1/jars/classes.jar"/>
+        <entry
+            name="className"
+            string="com/google/firebase/messaging/DisplayNotification"/>
+    </map>
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsSent">
+                    <map id="android.intent.action.SENDTO (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/admin/AccountSecurityScreens.kt"
+                            line="1587"
+                            column="37"
+                            startOffset="73682"
+                            endLine="1587"
+                            endColumn="101"
+                            endOffset="73746"/>
+                        <location id="1"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/components/Common.kt"
+                            line="269"
+                            column="34"
+                            startOffset="10322"
+                            endLine="269"
+                            endColumn="62"
+                            endOffset="10350"/>
+                    </map>
+                    <map id="android.intent.action.VIEW (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
+                            line="1926"
+                            column="30"
+                            startOffset="83884"
+                            endLine="1926"
+                            endColumn="72"
+                            endOffset="83926"/>
+                    </map>
+            </map>
+    </map>
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.vidyalayaa.app.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.color.brand_lime"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="4"
+            column="12"
+            startOffset="106"
+            endLine="4"
+            endColumn="29"
+            endOffset="123"/>
+        <location id="R.color.white"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="7"
+            column="12"
+            startOffset="247"
+            endLine="7"
+            endColumn="24"
+            endOffset="259"/>
+        <entry
+            name="model"
+            string="color[brand_lime_dark(U),brand_ink(U),brand_lime(D),brand_cream(U),white(D)],drawable[ic_notification(U),ic_launcher_foreground(U),ic_splash_logo(U)],mipmap[ic_launcher(U),ic_launcher_round(U)],string[app_name(U),notification_channel_name(U),notification_channel_description(U)],style[Theme_Vidyalayaa(U),Theme_Vidyalayaa_Splash(U),Theme_SplashScreen(R)],xml[data_extraction_rules(U),network_security_config(U),file_paths(U)];8^1^6,9^1^6,d^3^1,e^f^1^7^d;;;"/>
+    </map>
+
+</incidents>

@@ -329,8 +329,11 @@ fun ParentSectionScreen(
 @Composable
 private fun ProfileSection(container: AppContainer, childId: String, value: JsonObject) {
     val student = value.obj("student") ?: value
+    val enrollment = student.obj("enrollment") ?: value.obj("enrollment")
     val parent = value.obj("parent")
     val name = listOfNotNull(student.nonBlank("first_name"), student.nonBlank("last_name")).joinToString(" ").ifBlank { "Student" }
+    val grade = enrollment?.nonBlank("grade") ?: student.nonBlank("grade")
+    val section = enrollment?.nonBlank("section") ?: student.nonBlank("section")
     SurfaceCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             PersonAvatar(container, "student", childId, name, student.nonBlank("profile_photo_id"), size = 56.dp)
@@ -338,7 +341,7 @@ private fun ProfileSection(container: AppContainer, childId: String, value: Json
             Column {
                 Text(name, style = MaterialTheme.typography.titleLarge)
                 Text(
-                    listOfNotNull(student.nonBlank("grade"), student.nonBlank("section")).joinToString(" ").ifBlank { "No active class" },
+                    listOfNotNull(grade, section).joinToString(" ").ifBlank { "No active class" },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.brand.muted,
                 )
@@ -349,9 +352,9 @@ private fun ProfileSection(container: AppContainer, childId: String, value: Json
         InfoRow("Date of birth", formatDate(student.nonBlank("date_of_birth")))
         InfoRow("Gender", (student.nonBlank("gender") ?: "—").pretty())
         InfoRow("Status", (student.nonBlank("status") ?: "—").pretty())
-        InfoRow("Session", student.nonBlank("session_name") ?: "—")
-        InfoRow("Roll number", student.nonBlank("roll_number") ?: "—")
-        InfoRow("Class teacher", student.nonBlank("class_teacher") ?: "—")
+        InfoRow("Session", enrollment?.nonBlank("session_name") ?: student.nonBlank("session_name") ?: "—")
+        InfoRow("Roll number", enrollment?.nonBlank("roll_number") ?: student.nonBlank("roll_number") ?: "—")
+        InfoRow("Class teacher", enrollment?.nonBlank("class_teacher") ?: student.nonBlank("class_teacher") ?: "—")
     }
     if (parent != null) {
         SurfaceCard {

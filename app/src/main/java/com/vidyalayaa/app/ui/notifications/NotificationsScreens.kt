@@ -531,9 +531,19 @@ private fun ComposeNotificationTab(
                                     buildJsonObject {
                                         put("title", title.trim())
                                         put("body", body.trim())
-                                        put("audience", "MEMBERS")
-                                        put("roles", buildJsonArray { })
-                                        put("user_ids", buildJsonArray { uids.forEach { add(JsonPrimitive(it)) } })
+                                        put("audience", audience)
+                                        put(
+                                            "roles",
+                                            buildJsonArray {
+                                                if (audience == "ROLES") selectedRoles.forEach { add(JsonPrimitive(it)) }
+                                            },
+                                        )
+                                        put(
+                                            "user_ids",
+                                            buildJsonArray {
+                                                if (audience == "MEMBERS") selectedIds.forEach { add(JsonPrimitive(it)) }
+                                            },
+                                        )
                                     },
                                 )
                             }.onSuccess {
@@ -720,6 +730,7 @@ private fun AlertSettingsTab(
 ) {
     val palette = MaterialTheme.brand
     val scope = rememberCoroutineScope()
+    var version by remember { mutableIntStateOf(0) }
     var enabled by remember { mutableStateOf(true) }
     var channels by remember { mutableStateOf(mapOf("PUSH" to true, "EMAIL" to true, "SMS" to false)) }
     var kinds by remember { mutableStateOf(NOTIFICATION_KINDS.associateWith { true }) }
@@ -733,6 +744,7 @@ private fun AlertSettingsTab(
         error = null
         try {
             val s = container.repo.notificationSettings()
+            version = s.int("version") ?: 0
             enabled = s.bool("enabled") ?: true
             val ch = s.obj("channels")
             if (ch != null) {
@@ -793,12 +805,16 @@ private fun AlertSettingsTab(
                             runCatching {
                                 container.repo.updateNotificationSettings(
                                     buildJsonObject {
+                                        put("version", version)
                                         put("enabled", enabled)
                                         put("channels", buildJsonObject { channels.forEach { (k, v) -> put(k, v) } })
                                         put("kinds", buildJsonObject { kinds.forEach { (k, v) -> put(k, v) } })
                                     },
                                 )
-                            }.onSuccess { onSaved() }
+                            }.onSuccess { updated ->
+                                version = updated.int("version") ?: (version + 1)
+                                onSaved()
+                            }
                                 .onFailure { onError(it.friendlyMessage()) }
                             busy = false
                         }

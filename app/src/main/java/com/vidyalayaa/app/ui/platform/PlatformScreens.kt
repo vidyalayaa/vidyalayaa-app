@@ -332,6 +332,9 @@ private fun PlatformFirmwarePanel(
     var imageBytes by remember { mutableStateOf<Pair<ByteArray, String>?>(null) }
     var manifestJson by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
+    var pendingToggle by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
+    var approvalReason by remember { mutableStateOf("") }
+    var acceptanceRef by remember { mutableStateOf("") }
 
     val binPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
@@ -389,36 +392,71 @@ private fun PlatformFirmwarePanel(
 
     if (loading) InlineLoading()
     else releases.forEach { rel ->
-        val rid = rel.string("id").orEmpty()
+        val version = rel.nonBlank("version").orEmpty()
         val enabled = rel.bool("enabled") == true
         SurfaceCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("${rel.nonBlank("version") ?: "Release"} · ${rel.nonBlank("channel") ?: ""}", style = MaterialTheme.typography.titleSmall)
+                    Text("${version.ifBlank { "Release" }} · ${rel.nonBlank("channel") ?: ""}", style = MaterialTheme.typography.titleSmall)
                     Text("${rel.nonBlank("hardware_model") ?: ""} · Sec v${rel.int("security_version") ?: 0}", style = MaterialTheme.typography.bodySmall, color = palette.muted)
                 }
                 StatusBadge(if (enabled) "ENABLED" else "DISABLED", positive = enabled)
             }
-            if (rid.isNotBlank()) {
+            if (version.isNotBlank()) {
                 Spacer(Modifier.height(6.dp))
                 OutlinedButton(
                     enabled = !busy,
+                    onClick = {
+                        approvalReason = ""
+                        acceptanceRef = ""
+                        pendingToggle = version to !enabled
+                    },
+                ) { Text(if (enabled) "Disable release" else "Enable accepted release") }
+            }
+        }
+    }
+
+    pendingToggle?.let { (ver, targetEnabled) ->
+        AlertDialog(
+            onDismissRequest = { if (!busy) pendingToggle = null },
+            containerColor = palette.surface,
+            title = { Text(if (targetEnabled) "Enable firmware $ver" else "Disable firmware $ver") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LabeledField("Reason (min 10 chars) *", approvalReason, { approvalReason = it }, singleLine = false)
+                    LabeledField("Acceptance / sign-off ref (min 10 chars) *", acceptanceRef, { acceptanceRef = it })
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = !busy && approvalReason.trim().length >= 10 && acceptanceRef.trim().length >= 10,
                     onClick = {
                         busy = true
                         scope.launch {
                             runCatching {
                                 container.repo.platformPatch(
-                                    "/firmware-releases/$rid",
-                                    buildJsonObject { put("enabled", !enabled) },
+                                    "/firmware-releases/$ver",
+                                    buildJsonObject {
+                                        put("enabled", targetEnabled)
+                                        put("reason", approvalReason.trim())
+                                        put("acceptance_ref", acceptanceRef.trim())
+                                    },
                                 )
-                            }.onSuccess { onDone(if (!enabled) "Release enabled." else "Release disabled.") }
-                                .onFailure { error = it.friendlyMessage() }
+                            }.onSuccess {
+                                pendingToggle = null
+                                onDone(if (targetEnabled) "Release enabled." else "Release disabled.")
+                            }.onFailure {
+                                pendingToggle = null
+                                error = it.friendlyMessage()
+                            }
                             busy = false
                         }
                     },
-                ) { Text(if (enabled) "Disable release" else "Enable accepted release") }
-            }
-        }
+                    colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                ) { Text(if (busy) "Saving…" else "Confirm") }
+            },
+            dismissButton = { TextButton(enabled = !busy, onClick = { pendingToggle = null }) { Text("Cancel") } },
+        )
     }
 }
 
@@ -491,7 +529,9 @@ private fun PlatformNotificationsPanel(
         error?.let { Text(it, color = palette.dangerInk, style = MaterialTheme.typography.bodySmall) }
         Spacer(Modifier.height(8.dp))
         Button(
-            enabled = !busy && selectedSchoolId.isNotBlank() && title.isNotBlank() && body.isNotBlank(),
+            enabled = !busy && selectedSchoolId.isNotBlank() && title.isNotBlank() && body.isNotBlank() &&
+                (deliveryMode != "schedule" || sendAt.isNotBlank()) &&
+                (deliveryMode != "daily" || timeOfDay.isNotBlank()),
             onClick = {
                 busy = true
                 error = null
@@ -502,12 +542,15 @@ private fun PlatformNotificationsPanel(
                             put("school_id", selectedSchoolId)
                             put("title", title.trim())
                             put("body", body.trim())
-                            if (deliveryMode == "schedule") put("send_at", sendAt.trim())
-                            if (deliveryMode == "daily") put("send_time", timeOfDay.trim())
+                            when (deliveryMode) {
+                                "now" -> put("scheduled_at", JsonNull)
+                                "schedule" -> put("scheduled_at", sendAt.trim())
+                                "daily" -> put("local_time", timeOfDay.trim())
+                            }
                         }
                         container.repo.platformPost(endpoint, req)
                     }.onSuccess {
-                        title = ""; body = ""
+                        title = ""; body = ""; sendAt = ""
                         onNotice(if (deliveryMode == "daily") "Daily schedule saved." else "Platform notification queued.")
                     }.onFailure { error = it.friendlyMessage() }
                     busy = false
@@ -528,7 +571,7 @@ private fun PlatformNotificationsPanel(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(d.nonBlank("title") ?: "Daily alert", style = MaterialTheme.typography.titleSmall)
-                        Text("${d.nonBlank("school_name") ?: ""} · ${d.nonBlank("send_time") ?: ""}", style = MaterialTheme.typography.bodySmall, color = palette.muted)
+                        Text("${d.nonBlank("school_name") ?: ""} · ${d.nonBlank("local_time") ?: d.nonBlank("send_time") ?: ""}", style = MaterialTheme.typography.bodySmall, color = palette.muted)
                     }
                     StatusBadge(st.pretty(), positive = st == "ACTIVE")
                 }

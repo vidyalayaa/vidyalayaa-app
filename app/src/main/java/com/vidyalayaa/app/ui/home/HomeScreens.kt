@@ -100,6 +100,7 @@ import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.fees.FeesScreen
 import com.vidyalayaa.app.ui.theme.brand
 import java.text.NumberFormat
+import java.time.LocalDate
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.async
@@ -193,7 +194,9 @@ fun HomeScreen(
                 }
                 val eventsJob = async {
                     if (me.can("calendar.read")) {
-                        runCatching { container.repo.calendarEvents(emptyMap()) }
+                        val today = LocalDate.now()
+                        val range = mapOf("from" to today.toString(), "to" to today.plusDays(30).toString())
+                        runCatching { container.repo.calendarEvents(range) }
                             .map { it.arrObjects("data") }
                             .getOrElse { emptyList() }
                     } else emptyList()
@@ -332,6 +335,12 @@ fun HomeScreen(
             item {
                 AdminActionStrip(
                     pendingCorrections = current.pendingCorrections,
+                    canMarkAttendance = me.can("attendance.manual_write"),
+                    canReviewCorrections = me.can("attendance.correct_approve"),
+                    canPostAnnouncement = me.can("announcements.write"),
+                    canOpenFees = me.can("fees.read"),
+                    canIssueCard = me.can("cards.manage") && me.featureOn("nfc_attendance"),
+                    canInviteMember = me.can("users.manage"),
                     onMarkAttendance = { nav.navigate("attendance") },
                     onReviewCorrections = { nav.navigate("corrections") },
                     onPostAnnouncement = { nav.navigate("resource/announcements") },
@@ -358,7 +367,7 @@ fun HomeScreen(
                     classes = current.teachingClasses,
                     onOpenAttendance = { nav.navigate("attendance") },
                     onOpenClassRollCall = { classId -> nav.navigate("attendance/class/$classId") },
-                    onOpenHomework = { nav.navigate("resource/assignments") },
+                    onOpenHomework = { nav.navigate("homework") },
                     onOpenSubjectTests = { nav.navigate("subject-tests") },
                     onOpenOfficialResults = { nav.navigate("official-results") },
                     onOpenIntelligence = { nav.navigate("intelligence") },
@@ -523,7 +532,9 @@ fun ParentHomeScreen(
                     if (activeId != null) runCatching { container.repo.analyticsOverview(activeId) }.getOrNull() else null
                 }
                 val evJob = async {
-                    runCatching { container.repo.calendarEvents(emptyMap()) }.map { it.arrObjects("data") }.getOrElse { emptyList() }
+                    val today = LocalDate.now()
+                    val range = mapOf("from" to today.toString(), "to" to today.plusDays(30).toString())
+                    runCatching { container.repo.calendarEvents(range) }.map { it.arrObjects("data") }.getOrElse { emptyList() }
                 }
                 val noJob = async {
                     runCatching { container.repo.notifications(emptyMap()) }.map { it.arrObjects("data") }.getOrElse { emptyList() }
@@ -663,10 +674,13 @@ fun ParentHomeScreen(
                 enrollmentObj?.str("grade")?.takeIf { it.isNotBlank() }?.let { "Grade $it" },
                 enrollmentObj?.str("section")?.takeIf { it.isNotBlank() }?.let { "Sec $it" },
             ).joinToString(" · ").ifBlank { "Enrolled" }
-            val todayStatus = todayAtt?.str("status").orEmpty().ifBlank { "not_marked" }
+            val todayStatus = todayAtt?.str("attendance_status").orEmpty()
+                .ifBlank { todayAtt?.str("status").orEmpty() }
+                .ifBlank { "not_marked" }
             val movement = todayAtt?.str("movement_status").orEmpty()
             val rawUid = cardObj?.str("card_uid").orEmpty()
-            val photoRev = studentObj?.str("photo_revision")?.takeIf { it.isNotBlank() }
+            val photoRev = studentObj?.str("profile_photo_id")?.takeIf { it.isNotBlank() }
+                ?: studentObj?.str("photo_revision")?.takeIf { it.isNotBlank() }
                 ?: studentObj?.str("photo_updated_at")
 
             DigitalStudentPassCard(
@@ -690,9 +704,10 @@ fun ParentHomeScreen(
             val totalDays = (summaryAtt?.intVal("total") ?: 0).coerceAtLeast(presentDays)
             val attPct = if (totalDays > 0) ((presentDays * 100f) / totalDays).roundToInt() else 0
 
-            val outstanding = feeSummary?.doubleVal("outstanding") ?: 0.0
-            val overdue = feeSummary?.doubleVal("overdue") ?: 0.0
-            val expected = feeSummary?.doubleVal("expected") ?: 0.0
+            val outstanding = feeSummary?.doubleVal("balance") ?: feeSummary?.doubleVal("outstanding") ?: 0.0
+            val unpaidCount = feeSummary?.intVal("unpaid_count") ?: 0
+            val overdue = feeSummary?.doubleVal("overdue") ?: if (unpaidCount > 0 && outstanding > 0.0) outstanding else 0.0
+            val expected = feeSummary?.doubleVal("total_due") ?: feeSummary?.doubleVal("expected") ?: outstanding
             val currency = feeSummary?.str("currency")?.takeIf { it.isNotBlank() } ?: "INR"
 
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -840,7 +855,11 @@ fun StudentHomeScreen(
                 val acadJob = async { runCatching { container.repo.studentAcademics() }.getOrNull() }
                 val anJob = async { runCatching { container.repo.analyticsOverview() }.getOrNull() }
                 val noJob = async { runCatching { container.repo.notifications(emptyMap()) }.map { it.arrObjects("data") }.getOrElse { emptyList() } }
-                val evJob = async { runCatching { container.repo.calendarEvents(emptyMap()) }.map { it.arrObjects("data") }.getOrElse { emptyList() } }
+                val evJob = async {
+                    val today = LocalDate.now()
+                    val range = mapOf("from" to today.toString(), "to" to today.plusDays(30).toString())
+                    runCatching { container.repo.calendarEvents(range) }.map { it.arrObjects("data") }.getOrElse { emptyList() }
+                }
                 profile = profJob.await()
                 academics = acadJob.await()
                 analytics = anJob.await()
@@ -858,7 +877,11 @@ fun StudentHomeScreen(
     val schoolName = me.school?.schoolName?.takeIf { it.isNotBlank() } ?: "Vidyalayaa"
 
     val studentObj = profile?.obj("student") ?: profile?.obj("data") ?: profile
-    val enrollmentObj = profile?.obj("enrollment") ?: academics?.obj("enrollment")
+    val enrollmentObj = profile?.obj("enrollment")
+        ?: profile?.arrObjects("enrollments")?.firstOrNull { it.boolVal("is_current") == true }
+        ?: profile?.arrObjects("enrollments")?.firstOrNull()
+        ?: academics?.obj("enrollment")
+        ?: academics?.arrObjects("classes")?.firstOrNull()
     val cardObj = profile?.obj("card")
     val todayAtt = profile?.obj("attendance")?.obj("today")
 
@@ -913,7 +936,9 @@ fun StudentHomeScreen(
                 section.takeIf { it.isNotBlank() }?.let { "Sec $it" },
             ).joinToString(" · ").ifBlank { "Student Account" }
             val studentId = studentObj?.str("id")?.takeIf { it.isNotBlank() }
-            val photoRev = studentObj?.str("photo_revision")?.takeIf { it.isNotBlank() } ?: studentObj?.str("photo_updated_at")
+            val photoRev = studentObj?.str("profile_photo_id")?.takeIf { it.isNotBlank() }
+                ?: studentObj?.str("photo_revision")?.takeIf { it.isNotBlank() }
+                ?: studentObj?.str("photo_updated_at")
             DigitalStudentPassCard(
                 container = container,
                 studentId = studentId,
@@ -922,7 +947,7 @@ fun StudentHomeScreen(
                 photoRevision = photoRev,
                 classLabel = gradeSec,
                 schoolName = schoolName,
-                todayStatus = todayAtt?.str("status").orEmpty().ifBlank { "active" },
+                todayStatus = todayAtt?.str("attendance_status").orEmpty().ifBlank { todayAtt?.str("status").orEmpty() }.ifBlank { "active" },
                 movementStatus = todayAtt?.str("movement_status").orEmpty(),
                 maskedCardNumber = maskCardUid(cardObj?.str("card_uid").orEmpty()),
                 onTapPass = { nav.navigate("student") },
@@ -1136,6 +1161,12 @@ private fun ConnectionHealthCard(
 @Composable
 private fun AdminActionStrip(
     pendingCorrections: Int,
+    canMarkAttendance: Boolean,
+    canReviewCorrections: Boolean,
+    canPostAnnouncement: Boolean,
+    canOpenFees: Boolean,
+    canIssueCard: Boolean,
+    canInviteMember: Boolean,
     onMarkAttendance: () -> Unit,
     onReviewCorrections: () -> Unit,
     onPostAnnouncement: () -> Unit,
@@ -1152,7 +1183,7 @@ private fun AdminActionStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text("ADMIN QUICK ACTIONS", style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp, fontWeight = FontWeight.Bold, color = brand.muted)
-                if (pendingCorrections > 0) {
+                if (pendingCorrections > 0 && canReviewCorrections) {
                     Surface(
                         color = brand.warningSoft,
                         shape = RoundedCornerShape(999.dp),
@@ -1176,12 +1207,12 @@ private fun AdminActionStrip(
             }
 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                QuickChip("Class Register", onClick = onMarkAttendance)
-                QuickChip("Issue NFC Card", onClick = onIssueCard)
-                QuickChip("Fee Desk", onClick = onOpenFees)
-                QuickChip("Announcement", onClick = onPostAnnouncement)
-                QuickChip("Corrections", onClick = onReviewCorrections)
-                QuickChip("Invite Member", onClick = onInviteMember)
+                if (canMarkAttendance) QuickChip("Class Register", onClick = onMarkAttendance)
+                if (canIssueCard) QuickChip("Issue NFC Card", onClick = onIssueCard)
+                if (canOpenFees) QuickChip("Fee Desk", onClick = onOpenFees)
+                if (canPostAnnouncement) QuickChip("Announcement", onClick = onPostAnnouncement)
+                if (canReviewCorrections) QuickChip("Corrections", onClick = onReviewCorrections)
+                if (canInviteMember) QuickChip("Invite Member", onClick = onInviteMember)
             }
         }
     }
@@ -1387,7 +1418,7 @@ private fun UpcomingEventsCard(
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(ev.str("title").ifBlank { ev.str("name").ifBlank { "School event" } }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = brand.ink)
-                        val desc = ev.str("event_date").ifBlank { ev.str("starts_at").ifBlank { ev.str("on_date") } }
+                        val desc = ev.str("start_date").ifBlank { ev.str("event_date").ifBlank { ev.str("starts_at").ifBlank { ev.str("on_date") } } }
                         if (desc.isNotBlank()) Text(desc.take(10), style = MaterialTheme.typography.bodySmall, color = brand.muted)
                     }
                     val cat = ev.str("kind").ifBlank { ev.str("category") }
@@ -1458,7 +1489,7 @@ private fun RecentArrivalsCard(
                     val last = row.str("last_name")
                     val fullName = "$first $last".trim().ifBlank { row.str("student_code").ifBlank { "Student" } }
                     val studentId = row.str("student_id").ifBlank { row.str("id") }
-                    val photoRev = row.str("photo_revision").ifBlank { row.str("photo_updated_at") }.ifBlank { null }
+                    val photoRev = row.str("profile_photo_id").ifBlank { row.str("photo_revision") }.ifBlank { row.str("photo_updated_at") }.ifBlank { null }
                     val code = row.str("student_code")
                     val status = row.str("attendance_status").ifBlank { row.str("status").ifBlank { "pending" } }
                     val arrival = row.str("first_arrival_at")
