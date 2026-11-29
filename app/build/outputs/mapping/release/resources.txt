@@ -3,14 +3,13 @@ Marking dimen:browser_actions_context_menu_max_width:2131165265 reachable: refer
 Marking id:tag_unhandled_key_event_manager:2131296443 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking bool:workmanager_test_configuration:2131034117 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:tag_unhandled_key_listeners:2131296444 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking drawable:ic_notification:2131230839 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:tag_on_apply_window_listener:2131296436 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:tag_window_insets_animation_callback:2131296445 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking attr:postSplashScreenTheme:2130968796 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking attr:windowSplashScreenBackground:2130968898 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking attr:windowSplashScreenAnimatedIcon:2130968896 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking attr:splashScreenIconSize:2130968825 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking attr:postSplashScreenTheme:2130968796 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking string:autofill:2131689503 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:consume_window_insets_tag:2131296340 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:androidx_compose_ui_view_composition_context:2131296319 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:hide_graphics_layer_in_inspector_tag:2131296362 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:view_tree_on_back_pressed_dispatcher_owner:2131296462 reachable: referenced from in_memory_r8_base_classes0.dex
@@ -149,6 +148,11 @@ Marking dimen:compat_notification_large_icon_max_height:2131165272 reachable: re
 Marking attr:actionOverflowMenuStyle:2130968609 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking string:m3c_time_picker_am:2131689600 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking string:m3c_time_picker_pm:2131689612 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:pooling_container_listener_holder_tag:2131296394 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:view_tree_saved_state_registry_owner:2131296463 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:notification_channel_name:2131689622 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:notification_channel_description:2131689621 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking drawable:ic_notification:2131230839 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking attr:actionModeStyle:2130968605 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking attr:actionBarPopupTheme:2130968579 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking layout:abc_action_mode_close_item_material:2131492869 reachable: referenced from in_memory_r8_base_classes0.dex
@@ -156,9 +160,8 @@ Marking layout:abc_action_bar_title_item:2131492864 reachable: referenced from i
 Marking id:action_bar_title:2131296301 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:action_bar_subtitle:2131296300 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking dimen:abc_cascading_menus_min_smallest_width:2131165206 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking id:view_tree_saved_state_registry_owner:2131296463 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking id:pooling_container_listener_holder_tag:2131296394 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:hide_in_inspector_tag:2131296364 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:autofill:2131689503 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:fragment_container_view_tag:2131296360 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking attr:listMenuViewStyle:2130968757 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking string:abc_prepend_shortcut_label:2131689489 reachable: referenced from in_memory_r8_base_classes0.dex
@@ -200,10 +203,7 @@ Marking style:DialogWindowTheme:2131755176 reachable: referenced from in_memory_
 Marking style:FloatingDialogWindowTheme:2131755179 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking string:m3c_date_picker_switch_to_day_selection:2131689573 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking string:m3c_date_picker_switch_to_year_selection:2131689577 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking id:consume_window_insets_tag:2131296340 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking attr:toolbarNavigationButtonStyle:2130968874 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking string:notification_channel_name:2131689622 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking string:notification_channel_description:2131689621 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:split_action_bar:2131296423 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:action_context_bar:2131296303 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking string:m3c_date_picker_year_picker_pane_title:2131689580 reachable: referenced from in_memory_r8_base_classes0.dex
@@ -398,11 +398,13 @@ signatures
 oneWay
 SharingStarted.Eagerly
 BodySmall
+PAUSED
 LookaheadLayingOut
 android.os.Build$VERSION
 executor
 tmp
 android:cancelable
+block
 DisplayMediumEmphasized
 androidx.credentials.TYPE_INVALID_MOD...
 com.google.android.libraries.identity...
@@ -431,8 +433,8 @@ DataBuffer
 question
 last_departure_at
 TextStringSimpleNode::measure
-Manage
 Outline
+Manage
 SSL_RSA_WITH_RC4_128_MD5
 android:support:lifecycle
 getScopes
@@ -531,6 +533,7 @@ text/csv
 SupportMenuInflater
 anim
 Aang__create_auth_exception_with_pend...
+$this$BoxWithConstraints
 CollectionInfo
 Rtl
 android.hardware.type.automotive
@@ -587,8 +590,8 @@ connectionCallbacks
 errorType
 TLS_KRB5_EXPORT_WITH_RC4_40_SHA
 /memberships/
-getCredentials
 velocityThreshold
+getCredentials
 /student/academics
 cipherSuitesIntersection
 androidx.credentials.provider.extra.C...
@@ -617,8 +620,8 @@ getSignInPassword
 KEY_WORKSPEC_ID
 consistency
 required
-android.service.credentials.extra.CRE...
 needs_review
+android.service.credentials.extra.CRE...
 androidx.credentials.provider.extra.I...
 RedirectCancelled
 shouldShowRequestPermissionRationale
@@ -754,10 +757,10 @@ staff
 onExecuted
 PENDING_APPROVAL
 resend
-Curriculum
 maximum
-/platform/schools/
+Curriculum
 $this$initializer
+/platform/schools/
 superName
 Linearity.Linear
 com.google.firebase.datastorage.JavaD...
@@ -773,9 +776,9 @@ parcel
 com.google.android.gms.auth.account.a...
 TertiaryFixedDim
 /promotion/workspace
-graph
-excludeCredentials
 plan_name
+excludeCredentials
+graph
 %.1f
 authClient
 AUTH_URL_RESOLUTION
@@ -837,8 +840,8 @@ safeParcelFieldId
 device_secret
 status
 androidx.credentials.provider.extra.C...
-WorkTimer
 TestTagsAsResourceId
+WorkTimer
 InvisibleToUser
 NO_GMAIL
 com.google.android.libraries.identity...
@@ -914,8 +917,8 @@ TokenCreationEpochInSecs
 authenticatorData
 Vertical
 Rounded.Badge
-argumentName
 navigationBarsIgnoringVisibility
+argumentName
 BadAuthentication
 /cmdline
 Dialog:
@@ -933,8 +936,8 @@ getGoogleTunnelServerIdExtension
 TRACE_TAG_APP
 released
 Classes
-ratelimit_period
 10
+ratelimit_period
 TLS_KRB5_WITH_3DES_EDE_CBC_SHA
 ServiceDisabled
 CUT
@@ -947,10 +950,10 @@ ACADEMIC
 input_method
 filename
 defaultCreationExtras
-SSL_DH_anon_WITH_RC4_128_MD5
 highest
-unique
+SSL_DH_anon_WITH_RC4_128_MD5
 device_offline_minutes
+unique
 com.google.firebase.datastorage.JavaD...
 setCurrentState
 next_schedule_time_override
@@ -1104,8 +1107,8 @@ SENT
 android.service.credentials.extra.CRE...
 /organizations
 gms_unknown
-configuration
 .font
+configuration
 announcements.read
 localRect
 Strictness.Unspecified
@@ -1162,8 +1165,8 @@ Function7
 SetSelection
 Function6
 content://com.google.android.gsf.gser...
-location_name
 onRetry
+location_name
 android.support.useSideChannel
 getIsChimeraPackage
 unused
@@ -1218,19 +1221,19 @@ RadioButton
 IsSensitiveData
 encoding
 message_channel
-share_class_averages
 RECONNECTION_TIMED_OUT_DURING_UPDATE
+share_class_averages
 com.google.android.gms.auth.api.phone...
 http
-management_email
 getRawId
+management_email
 authnrCfg
 private
 android.service.credentials.extra.BEG...
 kotlin.collections.MutableCollection
 cards.read
-roles
 androidx.credentials.BUNDLE_KEY_CLIEN...
+roles
 Em
 getDouble
 getAuthenticatorSelection
@@ -1281,8 +1284,8 @@ CACHE_FULL
 alerts
 max_clock_skew_seconds
 Academics
-400
 Top
+400
 compose
 404
 RESULT_NOT_WRITABLE
@@ -1295,9 +1298,9 @@ streamCode
 URI
 due_on
 InternalServerError
+androidx$room$IMultiInstanceInvalidat...
 Refresh
 /offboarding/
-androidx$room$IMultiInstanceInvalidat...
 LocalViewConfiguration
 Target
 android.intent.action.ACTION_POWER_DI...
@@ -1371,14 +1374,13 @@ BLUETOOTH
 On
 https://www.googleapis.com/auth/games...
 SystemAlarmService
-app/
 _prev$volatile
 STORED_PENDING_RULES
 getAppBounds
 layoutResult
 AccessibilityNodeInfo.roleDescription
-CornerMedium
 Filled.Close
+CornerMedium
 Hybrid__number_of_seconds_to_wait_for...
 SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA
 DelayMetCommandHandler
@@ -1402,8 +1404,8 @@ kotlin.Short.Companion
 connectionCode
 android.intent.action.SENDTO
 S:
-kotlinx.coroutines.semaphore.segmentSize
 $this$buildSerialDescriptor
+kotlinx.coroutines.semaphore.segmentSize
 SSL_RSA_EXPORT_WITH_DES40_CBC_SHA
 android.view.accessibility.extra.DATA...
 androidx.credentials.provider.extra.C...
@@ -1435,8 +1437,8 @@ dimen
 LATE
 administration
 SUCCESS_CACHE
-actor_name
 Label
+actor_name
 Photo
 GreedyScheduler
 ContextCompat
@@ -1533,8 +1535,8 @@ SurfaceVariant
 RetrieveBytesRequestCreator
 AuthenticatorTransferInfoCreator
 CHAR
-com.google.android.gms.auth.api.phone...
 captionBarIgnoringVisibility
+com.google.android.gms.auth.api.phone...
 CHALLENGE_NOT_ALLOWED
 fcm
 compose:lazy:prefetch:available_time_...
@@ -1542,6 +1544,7 @@ UTF_8
 android.hardware.type.watch
 LAZY
 TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_...
+notif_read:
 GAC_Executor
 Paused
 explore
@@ -1588,8 +1591,8 @@ fallback
 option
 Message
 getStatusMessage
-unexpected
 ExpandIndicator
+unexpected
 NO_RECEIVE_RESULT
 timetable.write
 Trailing
@@ -1626,8 +1629,8 @@ locality
 com.google.android.gms.actions.extra....
 ClearRegistryRequestCreator
 LineHeightStyle.Alignment.Center
-/classes/
 com.google.android.gms.auth.NO_IMPL
+/classes/
 DeleteBytesRequestCreator
 typeOutArray
 finder
@@ -1637,6 +1640,7 @@ proxy
 TLS_DHE_RSA_WITH_AES_128_CBC_SHA
 getType
 getTransferBytes
+notif_seeded:
 SUCCEEDED
 com.google.android.gms.actions.extra....
 com.google.android.gms.auth.blockstor...
@@ -1675,8 +1679,8 @@ android.support.PARENT_ACTIVITY
 resource/exams/new
 db
 getBytesDownloaded
-13:30
 font
+13:30
 dd
 RESULT_DATA
 WorkTag
@@ -1690,6 +1694,7 @@ autoMirrored
 SSL_DH_anon_WITH_DES_CBC_SHA
 Motto
 androidx.credentials.provider.extra.D...
+vidyalayaa_notification_sync
 NoWorkspace
 en
 NonDisposableHandle
@@ -1704,6 +1709,7 @@ multipart
 END
 BIOMETRIC_AUTH_ERROR_MESSAGE
 ACTION_ACCESSIBILITY_FOCUS
+android.provider.extra.APP_PACKAGE
 date_from
 DisplaySmallEmphasized
 apkContentsSigners
@@ -1730,8 +1736,8 @@ ModifierNodeInspectableProperties
 Middle
 conversionFn
 SignIn.INTERNAL_API
-allowUserIds
 notifications_sent
+allowUserIds
 500
 WINDOW_UPDATE
 userVerificationMethodExtension
@@ -1844,8 +1850,8 @@ uiErrorMessage
 createAsync
 MFA_REQUIRED
 Reject
-iterator
 Verified
+iterator
 freeze
 s.
 recent
@@ -1897,6 +1903,7 @@ SELECT_RIGHT_CHAR
 Section
 te
 onResultOrException
+v.
 STAFF
 closed
 to
@@ -1915,8 +1922,8 @@ putBoolean
 us
 uv
 photo_updated_at
-/students
 ABORT_ERR
+/students
 android.credentials.CreateCredentialE...
 PreventUserInput
 /organization
@@ -1927,8 +1934,8 @@ viewModel
 GPLUS_NICKNAME
 MULTILINE
 trigger_content_update_delay
-changes
 NANOSECONDS
+changes
 consumerIndex$volatile
 Rounded.Domain
 multi_campus
@@ -1942,11 +1949,11 @@ reference_link
 frameworkReq.type
 androidx.compose.ui.semantics.shapeType
 calendar.write
-examination
 FontsProvider
+examination
 FeatureCreator
-unregistered
 /results/insights
+unregistered
 wt
 Auth.GOOGLE_SIGN_IN_API
 ContentValues
@@ -2083,8 +2090,8 @@ LOCATION
 Rounded.Class
 SurfaceContainerHigh
 scheduled_at
-CHEQUE
 vidyalayaa.session.v1
+CHEQUE
 Prefix
 record.loggerName
 InitialPending
@@ -2106,11 +2113,12 @@ getWindows
 event_id
 SUSPEND
 reports
-POST
 Start
+POST
 Booting
 EMAIL
 isTagEnabled
+RECOVERY
 DUMMY_NAME
 Placement
 admin_onboarding
@@ -2203,8 +2211,8 @@ kotlin.jvm.functions.Function6
 SystemJobScheduler
 account_data_service_visibility
 NothingSerialDescriptor
-requestBundle
 index_WorkSpec_schedule_requested_at
+requestBundle
 birthDateYear
 Organization
 target_class_id
@@ -2214,8 +2222,8 @@ aal1
 connectionFailedListener
 billing_ref
 aal2
-Restart
 LINE_RIGHT
+Restart
 Highest
 getAppId
 MFA_ENROLLMENT_REQUIRED
@@ -2271,8 +2279,8 @@ Invalid
 Fido2Ctap2Support__disable_transport_...
 com.google.android.gms.providerinstal...
 High
-%6s
 tied
+%6s
 BITMAP
 ENHANCE_YOUR_CALM
 getRetrieveAll
@@ -2333,9 +2341,9 @@ GPlusInvalidChar
 PaneTitle
 /photo/
 getObfuscatedIdentifier
+Passed
 arrayIndexScale
 SCHOOL_LOGIN_DISABLED
-Passed
 Hint
 ALERT
 GoogleTunnelServerIdExtensionCreator
@@ -2358,8 +2366,10 @@ DELETE_PREV_CHAR
 worker_class_name
 session_trend
 Enter
+current.work
 class_average
 SYNC
+updated
 com.google.android.gms.games.key.sign...
 MESSAGE_LIST
 registerData
@@ -2417,10 +2427,10 @@ tokenId
 last_enqueue_time
 CustomActions
 robolectric
-BUFFERED
 approved_by
-Wed
+BUFFERED
 GET
+Wed
 com.google.android.gms.auth.api.phone...
 java.lang.Throwable
 /settings
@@ -2449,8 +2459,8 @@ androidx.credentials.provider.createE...
 is_read
 Bytes
 vibrator_manager
-KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS
 workerParameters
+KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS
 trailingIcon
 getPhoneNumber
 TokenDataCreator
@@ -2472,8 +2482,8 @@ GET_CANCELED_TAG
 com.google.android.gms.common.interna...
 SELECT_NEXT_PARAGRAPH
 Accessibility
-Passkeys__ignore_stop_during_hybrid_r...
 values
+Passkeys__ignore_stop_during_hybrid_r...
 findViewByAccessibilityIdTraversal
 overrideTheme
 CANCELED
@@ -2496,6 +2506,7 @@ Dispatching
 classes.dex
 getProtocolTypes
 attendance
+event_time
 /resources/classes
 sign_in_credential
 HmacSecretExtensionCreator
@@ -2522,8 +2533,8 @@ date_of_birth
 Website
 DROP_LATEST
 getCredProps
-LAST_MONTH
 PURGED
+LAST_MONTH
 3_MONTHS
 kotlin.Boolean.Companion
 android.nfc.action.TAG_DISCOVERED
@@ -2557,8 +2568,8 @@ taskQueue
 createWorkChain
 com.google.protobuf.NewInstanceSchema...
 academic_pattern
-RoomCursorUtil
 androidx.transition.FragmentTransitio...
+RoomCursorUtil
 gcm.n.local_only
 android.intent.action.OPEN_DOCUMENT
 Rounded.Schedule
@@ -2568,8 +2579,8 @@ coordinator
 Locality
 /analytics
 com.google.firebase.datastorage.JavaD...
-/subscription
 /profile/assets/
+/subscription
 count
 Redirected
 com.google.work
@@ -2620,8 +2631,8 @@ arch_disk_io_
 After:
 LocalClipboardManager
 google_api_key
-InvalidSecondFactor
 assessment_kind
+InvalidSecondFactor
 setMinPINLength
 Right
 record.message
@@ -2679,15 +2690,16 @@ androidx.savedstate.SavedStateRegistry
 asyncTraceEnd
 transform
 decayAnimationSpec
-TLS_KRB5_EXPORT_WITH_RC4_40_MD5
 systemBarsIgnoringVisibility
+TLS_KRB5_EXPORT_WITH_RC4_40_MD5
 NeverEqualPolicy
 getStringValue
 TEXTAREA
 BrdcstRcvrCnstrntTrckr
-PUBLIC_KEY
 INCOMPLETE
+PUBLIC_KEY
 /photo
+vidyalayaa://open/notifications
 allowableAccounts
 ACTVAutoSizeHelper
 createEntry
@@ -2701,6 +2713,7 @@ SUBSCRIPTION_UPDATE
 Rounded.Download
 SINT32_LIST
 apiKey
+push_reg:
 Staff
 NEVER
 themeMode
@@ -2800,8 +2813,8 @@ HTTP_1_1_REQUIRED
 HeadlineLargeEmphasized
 getMethod
 LiveRegion
-student_label
 intentSender
+student_label
 getViewRootImpl
 pass_percentage
 delimiter
@@ -2855,8 +2868,8 @@ request.credentialData
 28444
 runs
 first
-DstAtop
 backgroundExecutor
+DstAtop
 claim_code
 caCerts
 UnfocusedEmpty
@@ -2879,6 +2892,7 @@ LOW_POWER
 Softlight
 SERVICE_INVALID
 Content
+notif_enabled:
 google.priority
 replacement
 OFFLINE
@@ -2937,8 +2951,9 @@ failedRoute
 Xor
 CreateEntry
 clientProviderClass
-DEVICE_CHARGING
 $this$PermanentDrawerSheet
+DEVICE_CHARGING
+is.
 getTunnelServerId
 AUTH_API_INVALID_CREDENTIALS
 EXCEPTION_TYPE
@@ -2956,20 +2971,20 @@ $this$Badge
 RESULT_PARSE_EXCEPTION
 /attendance/manual
 requestStartTime
-Rounded.HealthAndSafety
 exam_comparison
+Rounded.HealthAndSafety
 androidx.credentials.provider.extra.S...
 Organizations
-https://app.vidyalayaa.com
 androidx.credentials.TYPE_TIMEOUT_ERROR
+https://app.vidyalayaa.com
 Loaders:
 Assign
 last_seen_at
 AzSCki82AwsLzKd5O8zo
 androidx.credentials.provider.extra.C...
 Vidyalayaa
-Email
 getName
+Email
 GservicesValue
 androidx.profileinstaller.action.SKIP...
 storageMetrics
@@ -3013,9 +3028,9 @@ Down
 image/png
 SHOW_ORIGINAL
 checkForSemanticsChanges
+Recorded
 androidx.view.accessibility.Accessibi...
 MOBILE_EMERGENCY
-Recorded
 ACTION_DRAG_DROP
 Offset.Unspecified
 student/learning
@@ -3076,8 +3091,8 @@ https://www.googleapis.com/auth/appstate
 Filled.Security
 ACTION_START_FOREGROUND
 getMetadata
-read
 systemGestures
+read
 getPinUvAuthProtocol
 mcc_mnc
 OpenSSLSocketImpl
@@ -3161,6 +3176,7 @@ ACCOUNT_SELECTION_TOKEN
 get_or_generate_device_public_key
 addFilter
 actor_id
+vidyalayaa_alerts
 com.google.android.gms.games.key.desi...
 gcm.n.ticker
 Processor
@@ -3191,8 +3207,8 @@ SrcOver
 TertiaryFixed
 TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA
 navigator.id.getAssertion
-/auth/verify
 publicKeyAlgorithm
+/auth/verify
 com.google.android.gms.extras.resultR...
 DefaultDispatcher
 local_time
@@ -3201,8 +3217,8 @@ NoGmail
 _nmid
 Rounded.Add
 LifecycleObserverOnStop
-requireResidentKey
 androidx.core.view.inputmethod.Editor...
+requireResidentKey
 effective_to
 creditCardSecurityCode
 effective_ts
@@ -3229,6 +3245,7 @@ android.hardware.touchscreen
 TraversalIndex
 collectionInfo
 PAID
+android.settings.APP_NOTIFICATION_SET...
 Cancelled
 notify_manager
 getEmptyRegistry
@@ -3244,8 +3261,8 @@ appVersion
 UserChallengeRequestCreator
 androidx.credentials.provider.BIOMETR...
 peerName
-academic_year
 connectivity
+academic_year
 AuthSignInClient
 END_HEADERS
 ConnectionStatusConfig
@@ -3266,10 +3283,9 @@ androidx.credentials.provider.extra.E...
 Rounded.CheckCircle
 BLOCKING
 ConstraintsCmdHandler
-Filled.School
 Shape
-com.google.android.gms.iid.IMessenger...
 tappableElementIgnoringVisibility
+com.google.android.gms.iid.IMessenger...
 networkResponse
 DELETE_FROM_LINE_START
 getVersionCode
@@ -3360,8 +3376,8 @@ INSTANCE_ID_RESET
 /notifications/messages/
 plans
 /reverse
-DpOffset.Unspecified
 teachers.write
+DpOffset.Unspecified
 SimpleTransactionAuthorizationExtensi...
 biometricPromptData
 enabled_notification_listeners
@@ -3372,8 +3388,8 @@ Entry
 RIGHT_CHAR
 Selected
 Scrim
-Rules
 Correct
+Rules
 BaseEncoding.
 HANZI
 /block
@@ -3508,6 +3524,7 @@ Double
 trailers
 UNFINISHED
 multipart/mixed
+PASSWORD
 getAcquiredWithTimeout
 moduleinstall
 focused
@@ -3580,15 +3597,15 @@ ES512
 Passkeys__direct_assetlinks_rpids
 key
 defaultExtras
-signInResultData
 system_id
+signInResultData
 com.google.android.c2dm.intent.REGIST...
 ScopeCreator
 kotlin.Float
 kotlin.jvm.internal.ByteCompanionObject
 OPEN
-confirm
 getResponseBundle
+confirm
 Autofill
 /resources/exams
 version_no
@@ -3615,12 +3632,13 @@ WorkSourceUtil
 recorded_maximum
 candidateQueryData
 androidx.credentials.BUNDLE_KEY_SUBTYPE
+$this$KeyboardActions
 Action
 gcm.n.link_android
 records
 OPERATIONS
-pending
 PREV_PARAGRAPH
+pending
 removeObserver
 kid
 TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384
@@ -3688,8 +3706,8 @@ androidx.work.systemjobscheduler
 NEXT_PARAGRAPH
 android.os.action.DISCHARGING
 asyncTraceBegin
-assets
 Limits
+assets
 API_DISABLED
 Hybrid__disavow_location_permissions
 GB2312
@@ -3828,8 +3846,8 @@ org.bouncycastle.jsse.provider.Bouncy...
 FATAL_ERROR
 INVALID_REQUEST
 /profile/family
-vidyalayaa://open
 ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE
+vidyalayaa://open
 RevocationService
 osBuild
 longRequestId
@@ -3864,8 +3882,8 @@ getWidth
 /corrections/
 GoogleMultiAssertionExtensionCreator
 Executor
-address_line2
 HEADERS
+address_line2
 com.google.android.gms.fido.u2f.inter...
 address_line1
 android.credentials.CreateCredentialE...
@@ -3888,6 +3906,7 @@ translateX
 OnSecondaryContainer
 RetrieveDataRequestCreator
 IWLAN
+notifications.push
 statusBarStyle
 globalMetrics
 delete_device_public_key
@@ -3936,9 +3955,9 @@ Edit
 gcm.n.notification_count
 quic
 com.google.android.gms.chimera.contai...
+subject_count
 user_not_found
 android.provider.action.PICK_IMAGES
-subject_count
 impl
 ConnectionResultCreator
 getTokenRefactor__android_id_shift
@@ -3954,6 +3973,7 @@ StorageNotLowTracker
 RegistrationRequestCreator
 cacheResponse
 gcm.n.body
+CancelWorkByName_
 credentialId
 InternalError
 items
@@ -3969,8 +3989,8 @@ okhttp/4.12.0
 androidx.credentials.provider.BeginGe...
 ToggleableState
 promote
-LEGACY
 ordersMap.values
+LEGACY
 batch_max_bytes
 cableAuthenticationExtension
 builder
@@ -4002,8 +4022,8 @@ peekByte
 district
 TLS_CHACHA20_POLY1305_SHA256
 page
-cards
 /attendance/bulk
+cards
 Iterable
 Collect
 /academics/classes
@@ -4059,8 +4079,8 @@ Outlined
 className
 getDeleteAll
 clientPin
-/offboarding
 migrationContainer
+/offboarding
 getPasswordRequestOptions
 CloudMessageCreator
 undefined
@@ -4082,6 +4102,7 @@ SecureOff
 cliv
 /index.html
 None
+notif_seen:
 TOTAL_CREDENTIAL_COUNT_TYPE
 errorCode
 TLS_RSA_WITH_CAMELLIA_256_CBC_SHA
@@ -4127,12 +4148,14 @@ com.google.android.gms.auth.api.phone...
 Data
 firebase_messaging_auto_init_enabled
 typeDisplayName
-teacher_class_assignments
 Lectures
 long_term
+teacher_class_assignments
 Date
+notificationIdSeed
 academics.write
 APPROVED
+onBusyChange
 TLS_FALLBACK_SCSV
 TLS_DH_anon_WITH_AES_256_CBC_SHA
 android.view.ViewStructure.extra.EXTR...
@@ -4209,6 +4232,7 @@ gcm_defaultSenderId
 missingDelimiterValue
 CancelTraversal
 Upgrade
+notif_read_before:
 zero_party_api_get_hybrid_client_sign...
 _drawer
 List
@@ -4281,6 +4305,7 @@ server
 cancel_target_direct_transfer
 AuthSecurityError
 Confirm
+APPEND_OR_REPLACE
 google.
 mac
 DpSize.Unspecified
@@ -4350,8 +4375,8 @@ ETHERNET
 Filled.Key
 SESSION_INACTIVE
 kotlin
-mfa
 Error
+mfa
 enrollment
 androidx.core.view.inputmethod.Editor...
 SERVICE_UNAVAILABLE
@@ -4428,8 +4453,8 @@ Operations:
 MfaEnrollmentRequired
 androidx.profileinstaller.action.INST...
 KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS
-reader_status
 ResourcesCompat
+reader_status
 RUNNING
 monospace
 tunnelServerId
@@ -4443,6 +4468,7 @@ google.c.a.
 Fido2Ctap2Support__remove_this_device...
 allow
 StartActivityForResult
+delivery_id
 InputText
 gcm.n.sticky
 getAuthenticationExtensions
@@ -4513,8 +4539,8 @@ inbox
 AndroidOwner:outOfFrameExecutor
 IsContainer
 msg
-STUDENT_ARRIVED
 BLOB
+STUDENT_ARRIVED
 minimum_retention_duration
 /calendar/events
 float
@@ -4588,6 +4614,7 @@ class_rank
 ranchu
 upgrade
 privileged_register_passkey_with_sync...
+EnqueueRunnable_
 google
 u2f_sign_response
 CREATE_PASSWORD
@@ -4596,16 +4623,16 @@ app_ver
 getTypeAsInt
 onMenuKeyEvent
 group_by
-REQUESTED
 sdkVersion
+REQUESTED
 resultReceiver
 androidx.credentials.provider.action....
 Authority
 DAYS
 android.intent.extra.PROCESS_TEXT_REA...
 request.credentialOptions
-NeedRemoteConsent
 PASSED
+NeedRemoteConsent
 LayingOut
 networkCapabilities
 MESSAGE
@@ -4622,8 +4649,8 @@ TLS_DHE_DSS_WITH_AES_256_CBC_SHA256
 DECLINE
 com.google.android.gms.auth.api.ident...
 androidx.lifecycle.BundlableSavedStat...
-/plans/
 this$0
+/plans/
 getApiFeatures
 android:theme
 RST_STREAM
@@ -4681,8 +4708,8 @@ active_students
 KEY_GENERATION
 kotlinx.coroutines.internal.StackTrac...
 androidx.credentials.provider.extra.C...
-nav
 getTheme
+nav
 MOTHER
 runningWorkers$volatile
 androidx.compose.ui.input.pointer.Poi...
@@ -4774,9 +4801,9 @@ targetVector
 _closeCause$volatile
 REMOVE_FROZEN
 getJsonString
+absent_days
 WeakPassword
 .tmp
-absent_days
 INTERNAL_SERVER_ERROR
 00001111
 linkedServiceId
@@ -4849,8 +4876,8 @@ kotlin.Function7
 kotlin.Function8
 kotlin.Function5
 ContentDataType
-now
 kotlin.Function6
+now
 statement
 Tuesday
 thisRef
@@ -4862,16 +4889,16 @@ androidx.credentials.TYPE_DATA_CLONE_...
 breaks
 ONE_TIME
 SUSPEND_NO_WAITER
-Paste
 getNonce
+Paste
 navigator.id.finishEnrollment
 chunked
 zero_party_api_get_fido_security_key_...
 LibraryVersion
 workSpecId
 academic_sessions
-Filled.Delete
 getOutputFieldName
+Filled.Delete
 android.intent.action.PACKAGE_ADDED
 timetable.read
 android.intent.action.VIEW
@@ -4930,8 +4957,8 @@ SELECT_UP
 enrollments
 KEY_NEEDS_RESCHEDULE
 width
-board
 IMMINENT
+board
 indicator
 EmojiCompatInitializer
 ThemeUtils
@@ -4952,14 +4979,13 @@ BadRequest
 NOT_LOGGED_IN
 getTokenRefactor__blocked_packages
 Filled.ChevronLeft
-vidyalayaa_updates
 SetTextSubstitution
 END_STREAM
 Ltr
-SelectAll
 Touch
-Filled.Download
+SelectAll
 Filled.ExpandLess
+Filled.Download
 com.google.android.gms.signin.interna...
 androidx.credentials.provider.credent...
 fillType
@@ -4973,12 +4999,11 @@ CaptchaRequired
 Today
 androidx.credentials.provider.credent...
 NETWORK_ERROR
-Filled.CheckCircle
 user
 IsPopup
 getModule
-Entity
 UNKNOWN_OS
+Entity
 /challenge
 gradientRadius
 android.widget.ProgressBar
@@ -5086,8 +5111,8 @@ androidx.credentials.TYPE_PUBLIC_KEY_...
 UNDECIDED
 SET_PRIMARY_NAV
 Ready
-a:19.0.1
 columnsMap.values
+a:19.0.1
 school_holidays
 Map
 Cancel
@@ -5318,8 +5343,8 @@ DefaultExecutor
 school_name
 Rounded.ExpandLess
 frameworkReq.data
-MONTHLY
 Filled.OpenInBrowser
+MONTHLY
 controlState$volatile
 TLS_PSK_WITH_3DES_EDE_CBC_SHA
 initializer
@@ -5329,8 +5354,8 @@ data
 auth_api_credentials_get_sign_in_intent
 org.eclipse.jetty.alpn.ALPN$ServerPro...
 firebase_database_url
-LocalConfiguration
 Requests
+LocalConfiguration
 EnhancedIntentService
 Kind
 Passkeys__skip_consent_screen
@@ -5345,10 +5370,10 @@ student_code
 ACTION_FORCE_STOP_RESCHEDULE
 Examinations
 LineHeightStyle.Trim.Both
-reviewable
 android.widget.TextView
 postalAddress
 send_event
+reviewable
 Both
 note
 google_app_id
@@ -5413,8 +5438,8 @@ NOT_ALLOWED_SECURITY
 blockstore_retrieve_bytes_with_options
 displayName
 emoji2.text.DefaultEmojiConfig
-Notification
 GoogleSignInCommon
+Notification
 Surface
 AUTH_API_CLIENT_ERROR
 signed_url
@@ -5427,6 +5452,7 @@ exam_type
 student_parents
 SUCCESS
 kotlin.String
+APPEND
 composerLabel
 Relationship
 getParameters
@@ -5448,14 +5474,14 @@ external
 send_time
 eval
 getCableAuthentication
-androidx.credentials.TYPE_CONSTRAINT_...
 Bottom
+androidx.credentials.TYPE_CONSTRAINT_...
 child
 UNREGISTERED
 challenge_id
 medium
-attendance_date
 locale
+attendance_date
 remove
 html_error
 SDK_INT
@@ -5601,8 +5627,8 @@ getIgnoreTestKeysOverride
 com.google.android.gms.plus.action.MA...
 backend:
 _nd
-getErrorCode
 ComposeInternal
+getErrorCode
 _nf
 getAccount
 requestData
@@ -5622,8 +5648,8 @@ SignInPasswordCreator
 CLASS
 gcm.n.click_action
 Compose:Composer.dispose
-Container
 ACCOUNT
+Container
 gcm.n.image
 java.lang.Short
 amount_due
@@ -5683,6 +5709,7 @@ ACCESSIBILITY_CLICKABLE_SPAN_ID
 RetrieveBytesResponseCreator
 Function12
 AndroidBridge
+OTP
 Function11
 Function18
 imeAction
@@ -5711,8 +5738,8 @@ source_class_id
 customActions
 Function22
 CASH
-$callback
 index_WorkName_work_spec_id
+$callback
 Function19
 light
 Country
@@ -5743,7 +5770,6 @@ notifications.manage
 TLS_DHE_DSS_WITH_AES_128_CBC_SHA256
 replace
 getScopeData
-Update
 push_token_hash
 kotlinx.serialization.json.JsonLiteral
 CollectionItemInfo
@@ -5782,8 +5808,8 @@ kotlin.jvm.functions.Function12
 kotlin.jvm.functions.Function13
 LineHeightStyle.Trim.None
 onSignedIn
-09:30
 01110000
+09:30
 Idle
 HardLight
 common_google_play_services_resolutio...
@@ -5844,9 +5870,9 @@ TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA
 kotlin.jvm.internal.IntCompanionObject
 makeCredUvNotRqd
 $this$AnimatedVisibility
+Download
 embedded
 getAlgorithmIdAsInteger
-Download
 /fees/transport
 Firebase
 BAD_REQUEST
@@ -5857,6 +5883,7 @@ DEAD
 CornerSmall
 Attachment
 RESULT_RECEIVER
+gcm.message_id
 BanParcelableUsage
 RescheduleReceiver
 hold
@@ -5879,8 +5906,8 @@ navigation_bar_height
 Guardians
 androidx.credentials.provider.extra.T...
 sha256/
-class_grade
 Roll
+class_grade
 Measurement
 font_weight
 Closure
@@ -5888,8 +5915,8 @@ TERMINATED
 session
 vidyalayaa.
 $this$NavigationBar
-/audit
 standings
+/audit
 NotificationParams
 PDF
 columnNames
@@ -5940,8 +5967,8 @@ ANDROID
 StartEllipsis
 ACTION_CLEAR_SELECTION
 networkToUse
-bindArgs
 creds
+bindArgs
 Off
 file
 typeConverters
@@ -5952,8 +5979,8 @@ databaseUrl
 $this$OutlinedButton
 TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
 okhttp.Http2
-result_date
 ACTION_PAGE_RIGHT
+result_date
 end_time
 health
 getSignature
@@ -6036,6 +6063,7 @@ androidx.identitycredentials.extra.SI...
 Float
 Expand
 .ModuleDescriptor
+Retry
 SSL_DH_anon_WITH_3DES_EDE_CBC_SHA
 attendance.correct_approve
 TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384
@@ -6106,13 +6134,14 @@ getMethodInvocationMethodKeyAllowlist
 android.view.accessibility.extra.EXTR...
 UNRECOGNIZED
 summary
-Title
 getLastUsedTime
+Title
 teacher/assessments/OFFICIAL
 dynamic_color
 PUT
-/close
+repeatIntervalTimeUnit
 HALF_DAY
+/close
 https://www.googleapis.com/auth/useri...
 index_WorkSpec_last_enqueue_time
 com.google.firebase.firebaseinitprovider
@@ -6135,8 +6164,8 @@ IDEN
 java.util.Set
 onSubmitted
 notifications.preferences
-requested_by
 Suffix
+requested_by
 Switch
 Filled.BrightnessAuto
 result_code
@@ -6187,8 +6216,8 @@ Filled.Edit
 arrival
 advanced_reporting
 Rounded.Email
-/mine
 insertProvider
+/mine
 kotlin.Byte
 network
 vidyalayaa
@@ -6334,8 +6363,8 @@ LEGACY_RS1
 Back
 /timetable
 decline
-androidx.view.accessibility.Accessibi...
 Asset
+androidx.view.accessibility.Accessibi...
 com.google.android.gms.auth.api.phone...
 createSegment
 _isCompleted$volatile
@@ -6363,13 +6392,12 @@ created_at
 routeDatabase
 SurfaceContainer
 instanceId
-/announcements
 .em
 com.google.android.gms.common.api.int...
 PING
 CHARACTER_PALETTE
-UPDATE
 networkCallback
+UPDATE
 addressRegion
 Width
 outcome
@@ -6413,8 +6441,8 @@ security_mfa_required
 lastScheduledTask$volatile
 androidx.identitycredentials.BUNDLE_K...
 average_marks
-scrollAxisRange
 imeAnimationTarget
+scrollAxisRange
 kotlin.Int
 onSelected
 ALL_FEATURES
@@ -6528,8 +6556,8 @@ POLYMORPHIC
 bool
 Parent
 getRequireUserVerificationAsString
-management_phone
 android
+management_phone
 ratelimit_count
 promotion_id
 platform/organizations
@@ -6588,8 +6616,8 @@ AUTH_INSTANTIATION
 phone
 kotlin.Short
 android.software.leanback
-matched
 org.openjsse.net.ssl.OpenJSSE
+matched
 com.google.android.gms.actions.DELETE...
 card
 RecomposePending
@@ -6615,7 +6643,6 @@ Filled.CalendarToday
 android.settings.CREDENTIAL_PROVIDER
 cid_pubkey
 Clamp
-EnqueueRunnable_KEEP
 Passkeys__hide_consent_page_in_regist...
 StartInput
 refreshToken
@@ -6708,8 +6735,8 @@ GmsClientSupervisor
 be:
 projects/
 getUserVerificationMethodExtension
-androidx.compose.text.SpanStyle
 seq
+androidx.compose.text.SpanStyle
 OnErrorContainer
 completion
 LINE_END
@@ -6736,6 +6763,7 @@ androidx.credentials.TYPE_OPERATION_E...
 subject_label
 MESSAGE_DELIVERED
 CornerLargeTop
+batch:
 getCredentialId
 event_date
 CONSTRAINT_ERR
@@ -6743,8 +6771,8 @@ Subjects
 GservicesLoader
 androidx.credentials.provider.credent...
 generatefid.lock
-management_contact_name
 Failed
+management_contact_name
 Color
 AES
 SELECT_END
@@ -6771,8 +6799,8 @@ com.google.android.gms.auth.api.ident...
 Ascii
 select
 signup_disabled
-invoke
 TEXT
+invoke
 Image
 clipboard
 _queue$volatile
@@ -6786,6 +6814,7 @@ tasks
 https://www.googleapis.com/auth/datas...
 VoiceAccess
 TitleLargeEmphasized
+params
 androidx.credentials.TYPE_IN_USE_ATTR...
 typeIn
 getInt
@@ -6811,6 +6840,7 @@ change
 receiveSegment$volatile
 CLOSE_SCHOOL
 com.google.android.gms.actions.extra....
+onNotice
 onStartJob
 collapse_key
 AccessibilityClassName
@@ -6859,8 +6889,8 @@ SupportSQLiteLock
 subtype
 analyticsLabel
 ACTION_SCROLL_LEFT
-INVALID_RESPONSE
 HTTP/1.
+INVALID_RESPONSE
 Height
 getFeatureRequestSessionId
 NEED_REMOTE_CONSENT
@@ -6891,9 +6921,9 @@ RST
 android.credentials.GetCredentialExce...
 Filled.Task
 LabelMediumEmphasized
-Filled.CalendarMonth
 getResolution
 getResourceParameters
+Filled.CalendarMonth
 hostName
 sub
 TLS_RSA_WITH_AES_128_GCM_SHA256
@@ -6912,8 +6942,8 @@ prerequisiteId
 creditCardExpirationDate
 export_until
 getObjectValueAsString
-08:15
 DeviceManagementScreenlockRequired
+08:15
 store
 _next$volatile
 GoogleCertificatesLookupQueryCreator
@@ -6923,8 +6953,8 @@ Outcome
 principal_edit_authorized
 Homework
 authenticatorInfo
-expected_photo_id
 SINT32_LIST_PACKED
+expected_photo_id
 IayckHiZRO1EFl1aGoK
 NetworkNotRoamingCtrlr
 getRequestMatcher
@@ -6960,9 +6990,9 @@ device_name
 androidx.credentials.TYPE_GET_PUBLIC_...
 SSL_RSA_EXPORT_WITH_RC4_40_MD5
 backing
+$this$DisposableEffect
 com.google.android.gms.auth.GOOGLE_SI...
 REGISTER_ERROR
-$this$DisposableEffect
 unassigned_count
 TLS_ECDH_anon_WITH_AES_128_CBC_SHA
 KEY_BATTERY_CHARGING_PROXY_ENABLED
@@ -6994,10 +7024,10 @@ LOST
 STREAM_CLOSED
 seconds
 credential
-total_paid
 children
-isFromCrossClientAuth
+total_paid
 review
+isFromCrossClientAuth
 JsonLiteral
 DeviceManagementRequired
 Firmware
@@ -7104,13 +7134,14 @@ SystemJobService
 personName
 fragment
 response
-BANK_TRANSFER
 run_in_foreground
+BANK_TRANSFER
 getCableAuthenticationExtension
 FLOAT_LIST_PACKED
 SrcAtop
 arguments
 category
+Marking id:blocking:2131296324 used because it matches string pool constant block
 Marking attr:state_above_anchor:2130968829 used because it matches string pool constant state
 Marking string:state_empty:2131689628 used because it matches string pool constant state
 Marking string:state_off:2131689629 used because it matches string pool constant state
@@ -7403,6 +7434,7 @@ Marking layout:ime_base_split_test_activity:2131492896 used because it matches s
 Marking layout:ime_secondary_split_test_activity:2131492897 used because it matches string pool constant ime
 Marking color:error_color_material_dark:2131099715 used because it matches string pool constant error
 Marking color:error_color_material_light:2131099716 used because it matches string pool constant error
+Marking id:is_pooling_container_tag:2131296374 used because it matches string pool constant is.
 Marking attr:closeIcon:2130968656 used because it matches string pool constant close
 Marking attr:closeItemLayout:2130968657 used because it matches string pool constant close
 Marking string:close_drawer:2131689511 used because it matches string pool constant close
@@ -8879,7 +8911,7 @@ Marking id:fragment_container_view_tag:2131296360 used because it matches string
 @com.vidyalayaa.app:id/async : reachable=false
 @com.vidyalayaa.app:id/auto : reachable=true
 @com.vidyalayaa.app:id/beginning : reachable=false
-@com.vidyalayaa.app:id/blocking : reachable=false
+@com.vidyalayaa.app:id/blocking : reachable=true
 @com.vidyalayaa.app:id/bottom : reachable=false
 @com.vidyalayaa.app:id/browser_actions_header_text : reachable=true
 @com.vidyalayaa.app:id/browser_actions_menu_item_icon : reachable=true
@@ -11311,6 +11343,7 @@ The root reachable resources are:
  id:androidx_compose_ui_view_composition_context:2131296319
  id:androidx_credential_pendingCredentialRequest:2131296320
  id:auto:2131296322
+ id:blocking:2131296324
  id:browser_actions_header_text:2131296326
  id:browser_actions_menu_item_icon:2131296327
  id:browser_actions_menu_item_text:2131296328
@@ -11811,7 +11844,6 @@ Unused resources are:
  id:always:2131296318
  id:async:2131296321
  id:beginning:2131296323
- id:blocking:2131296324
  id:bottom:2131296325
  id:center_vertical:2131296332
  id:checkbox:2131296333

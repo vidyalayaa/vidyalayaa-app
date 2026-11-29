@@ -56,6 +56,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,7 +66,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,6 +87,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.vidyalayaa.app.AppContainer
 import com.vidyalayaa.app.data.model.Me
+import com.vidyalayaa.app.push.NotificationBus
+import com.vidyalayaa.app.push.formatNotificationContent
 import com.vidyalayaa.app.ui.auth.generateQrBitmap
 import com.vidyalayaa.app.ui.components.AskVidyalayaaDialog
 import com.vidyalayaa.app.ui.components.BarChart
@@ -98,13 +103,17 @@ import com.vidyalayaa.app.ui.components.StatusBadge
 import com.vidyalayaa.app.ui.components.SurfaceCard
 import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.fees.FeesScreen
+import com.vidyalayaa.app.ui.fees.OnlineFeePayDialog
+import com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel
 import com.vidyalayaa.app.ui.theme.brand
+import com.vidyalayaa.app.util.pretty
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -155,6 +164,7 @@ fun HomeScreen(
     val isTeacher = role == "teacher"
 
     var refreshKey by remember { mutableIntStateOf(0) }
+    val notifTick by NotificationBus.updates.collectAsStateWithLifecycle()
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var bundle by remember { mutableStateOf<HomeBundle?>(null) }
@@ -164,7 +174,7 @@ fun HomeScreen(
         AskVidyalayaaDialog(container = container, me = me, nav = nav, onDismiss = { showAskDialog = false })
     }
 
-    LaunchedEffect(me.school, me.role, refreshKey) {
+    LaunchedEffect(me.school, me.role, refreshKey, notifTick) {
         loading = true
         error = null
         try {
@@ -502,7 +512,9 @@ fun ParentHomeScreen(
     nav: NavHostController,
 ) {
     val schoolId = me.school?.schoolId.orEmpty()
+    val scope = rememberCoroutineScope()
     var refreshKey by remember { mutableIntStateOf(0) }
+    val notifTick by NotificationBus.updates.collectAsStateWithLifecycle()
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var selectedChildId by remember(schoolId) {
@@ -510,8 +522,10 @@ fun ParentHomeScreen(
     }
     var bundle by remember { mutableStateOf<ParentBundle?>(null) }
     var showQrPass by remember { mutableStateOf(false) }
+    var showOnlinePay by remember { mutableStateOf(false) }
+    var feeActionError by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(me.school, selectedChildId, refreshKey) {
+    LaunchedEffect(me.school, selectedChildId, refreshKey, notifTick) {
         loading = true
         error = null
         try {
@@ -576,6 +590,28 @@ fun ParentHomeScreen(
             cardNumber = cardUid,
             onDismiss = { showQrPass = false },
         )
+    }
+
+    if (showOnlinePay && current != null && childId.isNotBlank()) {
+        val feesObj = current.overview?.obj("fees")
+        val gw = feesObj?.obj("gateway")
+        val monthly = feesObj?.arrObjects("monthly").orEmpty()
+        val fees = monthly.flatMap { it.arrObjects("fees") }
+        val sessionId = fees.firstOrNull()?.str("academic_session_id").orEmpty()
+        if (gw != null && gw.boolVal("enabled") == true && sessionId.isNotBlank()) {
+            OnlineFeePayDialog(
+                container = container,
+                studentId = childId,
+                academicSessionId = sessionId,
+                openFees = fees,
+                gateway = gw,
+                onDismiss = { showOnlinePay = false },
+                onSettled = {
+                    showOnlinePay = false
+                    refreshKey++
+                },
+            )
+        }
     }
 
     LazyColumn(
@@ -733,6 +769,15 @@ fun ParentHomeScreen(
                     }
                 }
 
+                val feesObj = current?.overview?.obj("fees")
+                val feeMonthly = feesObj?.arrObjects("monthly").orEmpty()
+                val recentPayments = feesObj?.arrObjects("recent_payments").orEmpty()
+                val latestPayment = recentPayments.firstOrNull { it.str("status") != "REVERSED" }
+                val gatewayObj = feesObj?.obj("gateway")
+                val gatewayEnabled = gatewayObj?.boolVal("enabled") == true
+                val totalPaid = feeSummary?.doubleVal("total_paid") ?: 0.0
+                val nextDue = feeSummary?.str("next_due_on")?.takeIf { it.isNotBlank() }
+
                 SurfaceCard(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = { nav.navigate("parent-section/$childId/fees") },
@@ -753,10 +798,67 @@ fun ParentHomeScreen(
                             color = if (overdue > 0.0) MaterialTheme.brand.dangerInk else MaterialTheme.brand.ink,
                         )
                         Text(
-                            text = "Outstanding balance of ${formatCurrency(expected, currency)} total",
+                            text = "Total ${formatCurrency(expected, currency)} · Paid ${formatCurrency(totalPaid, currency)}${nextDue?.let { " · Next due $it" }.orEmpty()}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.brand.muted,
                         )
+                        if (feeMonthly.isNotEmpty()) {
+                            @OptIn(ExperimentalLayoutApi::class)
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                feeMonthly.take(6).forEach { m ->
+                                    val mLabel = m.str("label").ifBlank { m.str("month") }
+                                    val mStatus = m.str("status").ifBlank { "PENDING" }
+                                    Surface(
+                                        shape = RoundedCornerShape(100.dp),
+                                        color = if (mStatus == "PAID") MaterialTheme.brand.successSoft else if (mStatus == "OVERDUE") MaterialTheme.brand.dangerSoft else MaterialTheme.brand.surfaceMuted,
+                                    ) {
+                                        Text(
+                                            "$mLabel: ${normalizeFeeStatusLabel(mStatus)}",
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (mStatus == "OVERDUE") MaterialTheme.brand.dangerInk else MaterialTheme.brand.ink,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if ((gatewayEnabled && outstanding > 0.0 && feeMonthly.isNotEmpty()) || latestPayment != null) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                if (gatewayEnabled && outstanding > 0.0 && feeMonthly.isNotEmpty()) {
+                                    Button(
+                                        onClick = { showOnlinePay = true },
+                                        modifier = Modifier.weight(1f),
+                                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.brand.accent, contentColor = MaterialTheme.brand.onAccent),
+                                    ) { Text("Pay online") }
+                                }
+                                if (latestPayment != null) {
+                                    val pid = latestPayment.str("id")
+                                    val rno = latestPayment.str("receipt_no").ifBlank { pid }
+                                    OutlinedButton(
+                                        onClick = {
+                                            feeActionError = null
+                                            scope.launch {
+                                                runCatching {
+                                                    container.files.downloadAndOpen(
+                                                        container.api,
+                                                        "/fees/payments/$pid/receipt",
+                                                        "receipt-$rno.pdf",
+                                                        "application/pdf",
+                                                    )
+                                                }.onFailure { feeActionError = it.friendlyMessage() }
+                                            }
+                                        },
+                                        modifier = Modifier.weight(1f),
+                                    ) { Text("Download receipt") }
+                                }
+                            }
+                        }
+                        feeActionError?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.brand.dangerInk)
+                        }
                     }
                 }
             }
@@ -823,7 +925,7 @@ fun ParentHomeScreen(
             item {
                 NoticeboardCard(
                     notices = current!!.notices,
-                    onViewAll = { nav.navigate("parent-section/$childId/announcements") },
+                    onViewAll = { nav.navigate("notifications") },
                 )
             }
         }
@@ -1003,7 +1105,7 @@ fun StudentHomeScreen(
             item {
                 NoticeboardCard(
                     notices = notices,
-                    onViewAll = { nav.navigate("resource/announcements") },
+                    onViewAll = { nav.navigate("notifications") },
                 )
             }
         }
@@ -1451,13 +1553,16 @@ private fun NoticeboardCard(
                 notices.take(4).forEachIndexed { idx, notice ->
                     if (idx > 0) HorizontalDivider(color = brand.line)
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val isInboxItem = notice["payload"] != null || notice.str("kind").isNotBlank()
+                        val formatted = if (isInboxItem) formatNotificationContent(notice) else null
+                        val titleText = formatted?.title ?: notice.str("title").ifBlank { "Announcement" }
+                        val bodyText = formatted?.body ?: notice.str("body")
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text(notice.str("title").ifBlank { "Announcement" }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = brand.ink, modifier = Modifier.weight(1f))
-                            val audience = notice.str("audience")
+                            Text(titleText, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = brand.ink, modifier = Modifier.weight(1f))
+                            val audience = notice.str("audience").ifBlank { notice.str("kind").pretty() }
                             if (audience.isNotBlank()) StatusBadge(audience)
                         }
-                        val body = notice.str("body")
-                        if (body.isNotBlank()) Text(body, style = MaterialTheme.typography.bodySmall, color = brand.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        if (bodyText.isNotBlank()) Text(bodyText, style = MaterialTheme.typography.bodySmall, color = brand.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         val published = notice.str("published_at").ifBlank { notice.str("created_at") }
                         if (published.isNotBlank()) Text(published.take(10), style = MaterialTheme.typography.labelSmall, color = brand.muted)
                     }

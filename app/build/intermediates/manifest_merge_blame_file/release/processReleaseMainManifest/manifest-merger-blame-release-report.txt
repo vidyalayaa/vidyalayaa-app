@@ -218,11 +218,11 @@
 111        </service>
 112
 113        <meta-data
-113-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:50
+113-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:49
 114            android:name="com.google.firebase.messaging.default_notification_channel_id"
 114-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:69:13-89
-115            android:value="vidyalayaa_updates" />
-115-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-47
+115            android:value="vidyalayaa_alerts" />
+115-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-46
 116        <meta-data
 116-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:71:9-73:60
 117            android:name="com.google.firebase.messaging.default_notification_icon"

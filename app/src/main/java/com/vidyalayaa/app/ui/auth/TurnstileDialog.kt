@@ -171,6 +171,7 @@ fun InlineTurnstileChallenge(
     modifier: Modifier = Modifier,
     siteKey: String = BuildConfig.TURNSTILE_SITE_KEY,
     baseUrl: String = BuildConfig.WEB_URL,
+    compact: Boolean = false,
 ) {
     val cleanSiteKey = siteKey.trim()
     if (cleanSiteKey.isEmpty()) return
@@ -197,16 +198,18 @@ fun InlineTurnstileChallenge(
                 border = BorderStroke(1.dp, palette.line),
                 modifier = Modifier.fillMaxWidth(),
             ) {
+                val boxHeight = if (compact) 68.dp else 74.dp
+                val webHeight = if (compact) 66.dp else 72.dp
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(74.dp),
+                        .height(boxHeight),
                     contentAlignment = Alignment.Center,
                 ) {
                     AndroidView(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(72.dp),
+                            .height(webHeight),
                         factory = { ctx ->
                             WebView(ctx).apply {
                                 setBackgroundColor(palette.surface.toArgb())

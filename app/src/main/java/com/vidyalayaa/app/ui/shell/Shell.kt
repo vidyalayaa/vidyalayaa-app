@@ -142,6 +142,8 @@ import com.vidyalayaa.app.data.model.int
 import com.vidyalayaa.app.data.model.nonBlank
 import com.vidyalayaa.app.data.model.objects
 import com.vidyalayaa.app.data.model.string
+import com.vidyalayaa.app.push.NotificationBus
+import com.vidyalayaa.app.push.syncNotifications
 import com.vidyalayaa.app.ui.academics.AcademicYearsScreen
 import com.vidyalayaa.app.ui.academics.AcademicsScreen
 import com.vidyalayaa.app.ui.academics.TeacherAssessmentsScreen
@@ -193,6 +195,7 @@ import com.vidyalayaa.app.util.formatDateTime
 import com.vidyalayaa.app.util.initials
 import com.vidyalayaa.app.util.roleLabel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -250,6 +253,7 @@ fun SchoolShell(
     val currentRoute = backStack?.destination?.route.orEmpty()
 
     var unreadCount by remember { mutableIntStateOf(0) }
+    val notifTick by NotificationBus.updates.collectAsStateWithLifecycle()
     var activeSupportGrant by remember { mutableStateOf(false) }
     var pendingDeletion by remember { mutableStateOf<JsonObject?>(null) }
     var showDeletionDialog by remember { mutableStateOf(false) }
@@ -265,12 +269,23 @@ fun SchoolShell(
         scope.launch { drawerState.close() }
     }
 
-    LaunchedEffect(me.id, me.school?.schoolId, currentRoute) {
-        unreadCount = runCatching {
-            val res = container.repo.notifications(mapOf("page" to "1", "page_size" to "30"))
-            res.int("unread_count")
-                ?: res.objects("data").count { it.bool("read") == false || it.string("read_at").isNullOrBlank() }
-        }.getOrDefault(0)
+    LaunchedEffect(me.id, me.school?.schoolId, currentRoute, notifTick) {
+        if (me.school != null && me.can("notifications.read")) {
+            runCatching { syncNotifications(container, me, allowSystemBanner = true) }
+                .onSuccess { unreadCount = it }
+        } else {
+            unreadCount = 0
+        }
+    }
+
+    LaunchedEffect(me.id, me.school?.schoolId, me.can("notifications.read")) {
+        if (me.school != null && me.can("notifications.read")) {
+            while (isActive) {
+                delay(25_000L)
+                runCatching { syncNotifications(container, me, allowSystemBanner = true) }
+                    .onSuccess { unreadCount = it }
+            }
+        }
     }
 
     LaunchedEffect(me.id, me.school?.schoolId, isAdmin) {
@@ -401,7 +416,12 @@ fun SchoolShell(
                     },
                     onAsk = { showAskDialog = true },
                     onThemeChange = { vm.setThemeMode(it) },
-                    onNotifications = { navigateTo("notifications") },
+                    onNotifications = {
+                        navigateTo(
+                            if (me.can("notifications.read") || me.can("notifications.manage")) "notifications"
+                            else "resource/announcements",
+                        )
+                    },
                     onProfile = { navigateTo(if (role == "student") "student/profile" else "profile") },
                 )
             },

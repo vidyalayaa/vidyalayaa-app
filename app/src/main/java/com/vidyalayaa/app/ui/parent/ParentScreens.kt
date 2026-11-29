@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.vidyalayaa.app.AppContainer
 import com.vidyalayaa.app.data.model.Me
@@ -51,7 +52,12 @@ import com.vidyalayaa.app.data.model.nonBlank
 import com.vidyalayaa.app.data.model.obj
 import com.vidyalayaa.app.data.model.objects
 import com.vidyalayaa.app.data.model.string
-import com.vidyalayaa.app.push.PushRegistrar
+import com.vidyalayaa.app.push.NotificationBus
+import com.vidyalayaa.app.ui.fees.FeeReceiptDialog
+import com.vidyalayaa.app.ui.fees.MonthlyFeeStatusCardList
+import com.vidyalayaa.app.ui.fees.OnlineFeePayDialog
+import com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel
+import com.vidyalayaa.app.push.formatNotificationContent
 import com.vidyalayaa.app.ui.attendance.RequestCorrectionDialog
 import com.vidyalayaa.app.ui.components.EmptyState
 import com.vidyalayaa.app.ui.components.ErrorState
@@ -68,9 +74,9 @@ import com.vidyalayaa.app.ui.components.StatusBadge
 import com.vidyalayaa.app.ui.components.SurfaceCard
 import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.components.isOffline
-import com.vidyalayaa.app.ui.fees.FeeReceiptDialog
 import com.vidyalayaa.app.ui.homework.HomeworkScreen
 import com.vidyalayaa.app.ui.homework.MaterialsScreen
+import com.vidyalayaa.app.ui.notifications.NotificationDeviceCard
 import com.vidyalayaa.app.ui.resources.SelectField
 import com.vidyalayaa.app.ui.results.AcademicStudentView
 import com.vidyalayaa.app.ui.theme.brand
@@ -137,15 +143,18 @@ fun ParentSectionScreen(
     val scope = rememberCoroutineScope()
     var state by remember { mutableStateOf<LoadState<JsonObject>>(LoadState.Loading) }
     var refresh by remember { mutableIntStateOf(0) }
+    val notifTick by NotificationBus.updates.collectAsStateWithLifecycle()
     var notice by remember { mutableStateOf<String?>(null) }
     var actionError by remember { mutableStateOf<String?>(null) }
 
     var correctionRow by remember { mutableStateOf<JsonObject?>(null) }
     var materialSelection by remember { mutableStateOf<Pair<String, String>?>(null) }
-    var receiptDialog by remember { mutableStateOf<JsonObject?>(null) }
+    var receiptDialog by remember { mutableStateOf<Pair<JsonObject, JsonObject?>?>(null) }
+    var onlinePayIds by remember { mutableStateOf<List<String>?>(null) }
+    var showOnlinePay by remember { mutableStateOf(false) }
     var showRequestReport by remember { mutableStateOf(false) }
 
-    LaunchedEffect(childId, section, refresh) {
+    LaunchedEffect(childId, section, refresh, notifTick) {
         if (section == "results") {
             state = LoadState.Ready(JsonObject(emptyMap()))
             return@LaunchedEffect
@@ -225,6 +234,10 @@ fun ParentSectionScreen(
                     "fees" -> FeesSection(
                         value = current.value,
                         onOpenPayments = { nav.navigate("parent-section/$childId/payments") { launchSingleTop = true } },
+                        onPayOnline = { ids ->
+                            onlinePayIds = ids
+                            showOnlinePay = true
+                        },
                     )
                     "academics" -> AcademicsSection(current.value) { cid, sid -> materialSelection = cid to sid }
                     "reports" -> ReportsSection(
@@ -249,39 +262,34 @@ fun ParentSectionScreen(
                             scope.launch {
                                 runCatching {
                                     val payment = container.api.get("/fees/payments/$pid").jsonObject
-                                    receiptDialog = payment.obj("receipt_snapshot") ?: payment
+                                    receiptDialog = (payment.obj("receipt_snapshot") ?: payment) to payment
                                 }.onFailure { actionError = it.friendlyMessage() }
+                            }
+                        },
+                        onDownloadPdf = { pid, rno ->
+                            scope.launch {
+                                runCatching {
+                                    container.files.downloadAndOpen(
+                                        container.api,
+                                        "/fees/payments/$pid/receipt",
+                                        "receipt-$rno.pdf",
+                                        "application/pdf",
+                                    )
+                                }.onSuccess { notice = "Downloaded PDF receipt $rno." }
+                                    .onFailure { actionError = it.friendlyMessage() }
                             }
                         },
                     )
                     "notifications" -> {
-                        SurfaceCard {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedButton(
-                                    onClick = {
-                                        scope.launch {
-                                            runCatching { container.push.registerIfPossible() }
-                                                .onSuccess { ok ->
-                                                    if (ok) notice = "Notifications enabled on this device."
-                                                    else actionError = "Push notifications are unavailable or disabled on this device."
-                                                }
-                                                .onFailure { actionError = it.friendlyMessage() }
-                                        }
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                ) { Text("Enable push alerts") }
-                                OutlinedButton(
-                                    onClick = {
-                                        scope.launch {
-                                            runCatching { container.push.unregister() }
-                                                .onSuccess { notice = "Notifications disabled on this device." }
-                                                .onFailure { actionError = it.friendlyMessage() }
-                                        }
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                ) { Text("Disable") }
-                            }
-                        }
+                        var deviceBusy by remember { mutableStateOf(false) }
+                        NotificationDeviceCard(
+                            container = container,
+                            me = me,
+                            busy = deviceBusy,
+                            onBusyChange = { deviceBusy = it },
+                            onNotice = { actionError = null; notice = it; refresh++ },
+                            onError = { notice = null; actionError = it },
+                        )
                         RecordsSection(section, current.value)
                     }
                     "corrections" -> {
@@ -311,8 +319,32 @@ fun ParentSectionScreen(
         )
     }
 
-    receiptDialog?.let { receipt ->
-        FeeReceiptDialog(container = container, receipt = receipt, payment = null) { receiptDialog = null }
+    receiptDialog?.let { (receipt, payment) ->
+        FeeReceiptDialog(container = container, receipt = receipt, payment = payment) { receiptDialog = null }
+    }
+
+    if (showOnlinePay) {
+        val value = (state as? LoadState.Ready<JsonObject>)?.value
+        val gw = value?.obj("gateway")
+        val monthly = value?.objects("monthly").orEmpty()
+        val fees = monthly.flatMap { it.objects("fees") }.ifEmpty { value?.objects("data").orEmpty() }
+        val sessionId = fees.firstOrNull()?.nonBlank("academic_session_id").orEmpty()
+        if (gw != null && gw.bool("enabled") == true && sessionId.isNotBlank()) {
+            OnlineFeePayDialog(
+                container = container,
+                studentId = childId,
+                academicSessionId = sessionId,
+                openFees = fees,
+                preselectedIds = onlinePayIds,
+                gateway = gw,
+                onDismiss = { showOnlinePay = false },
+                onSettled = {
+                    showOnlinePay = false
+                    notice = "Online payment verified and receipt generated."
+                    refresh++
+                },
+            )
+        }
     }
 
     if (showRequestReport) {
@@ -495,32 +527,67 @@ private fun AcademicsSection(value: JsonObject, onOpenMaterials: (String, String
 }
 
 @Composable
-private fun FeesSection(value: JsonObject, onOpenPayments: () -> Unit) {
+private fun FeesSection(
+    value: JsonObject,
+    onOpenPayments: () -> Unit,
+    onPayOnline: (List<String>?) -> Unit,
+) {
     val palette = MaterialTheme.brand
     val rows = value.objects("data")
-    val totalDue = rows.sumOf { it.double("amount_due") ?: 0.0 }
-    val totalPaid = rows.sumOf { it.double("amount_paid") ?: 0.0 }
-    val balance = rows.sumOf { it.double("balance") ?: 0.0 }
+    val summary = value.obj("summary")
+    val monthly = value.objects("monthly")
+    val gateway = value.obj("gateway")
+    val gatewayEnabled = gateway?.bool("enabled") == true
+    val totalDue = summary?.double("total_due") ?: rows.sumOf { it.double("amount_due") ?: 0.0 }
+    val totalPaid = summary?.double("total_paid") ?: rows.sumOf { it.double("amount_paid") ?: 0.0 }
+    val balance = summary?.double("balance") ?: rows.sumOf { it.double("balance") ?: 0.0 }
+    val overdue = summary?.double("overdue") ?: 0.0
+    val nextDue = summary?.nonBlank("next_due_on")
+
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        StatTile("Billed", formatMoney(totalDue), modifier = Modifier.weight(1f))
+        StatTile("Total fees", formatMoney(totalDue), modifier = Modifier.weight(1f))
         StatTile("Paid", formatMoney(totalPaid), accent = palette.successSoft, modifier = Modifier.weight(1f))
     }
     SurfaceCard {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Remaining balance", style = MaterialTheme.typography.labelLarge)
-                Text(formatMoney(balance), style = MaterialTheme.typography.headlineSmall, color = if (balance > 0) palette.dangerInk else palette.ink)
+                Text(
+                    formatMoney(balance),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = if (balance > 0) palette.dangerInk else palette.ink,
+                )
+                if (overdue > 0.0) {
+                    Text("Overdue: ${formatMoney(overdue)}", style = MaterialTheme.typography.bodySmall, color = palette.dangerInk)
+                }
+                nextDue?.let {
+                    Text("Next due date: ${formatDate(it)}", style = MaterialTheme.typography.bodySmall, color = palette.muted)
+                }
             }
-            OutlinedButton(onClick = onOpenPayments) {
-                Icon(Icons.Filled.Receipt, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(4.dp))
-                Text("Receipts")
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                OutlinedButton(onClick = onOpenPayments) {
+                    Icon(Icons.Filled.Receipt, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("Receipts")
+                }
+                if (gatewayEnabled && balance > 0.0 && monthly.isNotEmpty()) {
+                    Button(
+                        onClick = { onPayOnline(null) },
+                        colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                    ) { Text("Pay online") }
+                }
             }
         }
     }
+    MonthlyFeeStatusCardList(
+        monthly = monthly,
+        gatewayEnabled = gatewayEnabled,
+        onPayMonth = onPayOnline,
+    )
     SectionTitle("Fee records")
     if (rows.isEmpty()) EmptyState("No fee records")
     rows.forEach { row ->
+        val disp = row.nonBlank("display_status") ?: row.nonBlank("status") ?: "PENDING"
         SurfaceCard {
             Row {
                 Column(Modifier.weight(1f)) {
@@ -532,18 +599,23 @@ private fun FeesSection(value: JsonObject, onOpenPayments: () -> Unit) {
                     )
                     Text("Paid ${formatMoney(row.double("amount_paid") ?: 0.0, row.nonBlank("currency"))} of ${formatMoney(row.double("amount_due") ?: 0.0, row.nonBlank("currency"))}", style = MaterialTheme.typography.bodySmall)
                 }
-                StatusBadge(row.nonBlank("status") ?: "—", positive = row.nonBlank("status") == "PAID")
+                StatusBadge(normalizeFeeStatusLabel(disp), positive = disp.equals("PAID", ignoreCase = true))
             }
         }
     }
 }
 
 @Composable
-private fun PaymentsSection(value: JsonObject, onViewReceipt: (String) -> Unit) {
+private fun PaymentsSection(
+    value: JsonObject,
+    onViewReceipt: (String) -> Unit,
+    onDownloadPdf: (String, String) -> Unit,
+) {
     val rows = value.objects("data")
     if (rows.isEmpty()) { EmptyState("No payments recorded yet"); return }
     rows.forEach { row ->
         val pid = row.string("id").orEmpty()
+        val rno = row.nonBlank("receipt_no") ?: pid
         SurfaceCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -554,10 +626,17 @@ private fun PaymentsSection(value: JsonObject, onViewReceipt: (String) -> Unit) 
             }
             if (pid.isNotBlank()) {
                 Spacer(Modifier.height(6.dp))
-                OutlinedButton(onClick = { onViewReceipt(pid) }) {
-                    Icon(Icons.Filled.Receipt, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("View receipt")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { onViewReceipt(pid) }) {
+                        Icon(Icons.Filled.Receipt, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("View receipt")
+                    }
+                    OutlinedButton(onClick = { onDownloadPdf(pid, rno) }) {
+                        Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("PDF")
+                    }
                 }
             }
         }
@@ -686,9 +765,10 @@ private fun RecordsSection(section: String, value: JsonObject) {
                     Text(row.nonBlank("body").orEmpty(), style = MaterialTheme.typography.bodyMedium)
                 }
                 "notifications" -> {
-                    Text(row.nonBlank("title") ?: row.nonBlank("kind")?.pretty() ?: "Update", style = MaterialTheme.typography.titleSmall)
-                    Text(row.nonBlank("body").orEmpty(), style = MaterialTheme.typography.bodySmall)
-                    Text(formatDateTime(row.nonBlank("created_at")), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.brand.muted)
+                    val formatted = formatNotificationContent(row)
+                    Text(formatted.title, style = MaterialTheme.typography.titleSmall)
+                    if (formatted.body.isNotBlank()) Text(formatted.body, style = MaterialTheme.typography.bodySmall)
+                    Text(formatDateTime(formatted.createdAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.brand.muted)
                 }
                 "corrections" -> {
                     Text("Correction · " + formatDate(row.nonBlank("attendance_date")), style = MaterialTheme.typography.titleSmall)

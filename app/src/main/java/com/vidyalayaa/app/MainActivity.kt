@@ -21,7 +21,10 @@ import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.vidyalayaa.app.nfc.NfcBus
+import com.vidyalayaa.app.push.NotificationBus
+import com.vidyalayaa.app.push.NotificationSyncWorker
 import com.vidyalayaa.app.push.PushRegistrar
+import com.vidyalayaa.app.push.buildNotificationOpenUri
 import com.vidyalayaa.app.ui.AppRoot
 import com.vidyalayaa.app.ui.state.AppViewModel
 import com.vidyalayaa.app.util.DeepLinkBus
@@ -32,7 +35,15 @@ class MainActivity : ComponentActivity() {
     private var nfcPendingIntent: PendingIntent? = null
 
     private val notificationPermission =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                val app = application as? VidyalayaaApp
+                if (app?.container?.auth?.session != null) {
+                    NotificationSyncWorker.schedule(this)
+                }
+            }
+            NotificationBus.emitUpdated()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -76,7 +87,22 @@ class MainActivity : ComponentActivity() {
         if (intent == null) return
         handleNfcIntent(intent)
 
-        val data: Uri = intent.data ?: return
+        val data: Uri? = intent.data
+        if (data == null) {
+            val extras = intent.extras ?: return
+            val hasFcmExtras = listOf("delivery_id", "google.message_id", "gcm.message_id", "link", "route", "deep_link", "url")
+                .any { extras.containsKey(it) }
+            if (hasFcmExtras) {
+                val rawLink = extras.getString("link")
+                    ?: extras.getString("route")
+                    ?: extras.getString("deep_link")
+                    ?: extras.getString("url")
+                    ?: "/notifications"
+                val schoolId = extras.getString("school_id")
+                DeepLinkBus.emit(buildNotificationOpenUri(rawLink, schoolId))
+            }
+            return
+        }
         when (data.scheme) {
             "vidyalayaa" -> DeepLinkBus.emit(data)
             "https", "http" -> {

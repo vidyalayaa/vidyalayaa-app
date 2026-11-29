@@ -415,7 +415,7 @@
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt"
-            line="248"
+            line="251"
             column="16"/>
     </issue>
 
@@ -431,7 +431,7 @@
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt"
-            line="1193"
+            line="1213"
             column="16"/>
     </issue>
 
@@ -447,7 +447,7 @@
         errorLine2="               ~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="169"
+            line="175"
             column="16"/>
     </issue>
 
@@ -527,24 +527,24 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt"
-            line="124"
+            line="150"
             column="21"/>
     </issue>
 
     <issue
         id="ObsoleteSdkInt"
         severity="Warning"
-        message="Unnecessary; `SDK_INT` is never &lt; 26"
+        message="Unnecessary; `SDK_INT` is always >= 26"
         category="Performance"
         priority="6"
         summary="Obsolete SDK_INT Version Check"
         explanation="This check flags version checks that are not necessary, because the `minSdkVersion` (or surrounding known API level) is already at least as high as the version checked for.&#xA;&#xA;Similarly, it also looks for resources in `-vNN` folders, such as `values-v14` where the version qualifier is less than or equal to the `minSdkVersion`, where the contents should be merged into the best folder."
-        errorLine1="            if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.O) return"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
-            line="90"
-            column="17"/>
+            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\notifications\NotificationsScreens.kt"
+            line="190"
+            column="26"/>
     </issue>
 
     <issue
@@ -635,7 +635,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="1907"
+            line="2040"
             column="19"/>
     </issue>
 
@@ -651,7 +651,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="1910"
+            line="2043"
             column="17"/>
     </issue>
 
@@ -667,7 +667,7 @@
         errorLine2="                                            ~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="1924"
+            line="2057"
             column="45"/>
     </issue>
 
@@ -683,7 +683,7 @@
         errorLine2="                                                        ~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="1926"
+            line="2059"
             column="57"/>
     </issue>
 
@@ -747,7 +747,7 @@
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt"
-            line="89"
+            line="115"
             column="38"/>
     </issue>
 
@@ -759,28 +759,12 @@
         priority="6"
         summary="Use KTX extension function"
         explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
-        errorLine1="                data = android.net.Uri.parse(resolved)"
-        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="    val parsed = Uri.parse(base)"
+        errorLine2="                 ~~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
-            line="136"
-            column="24"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        severity="Warning"
-        message="Use the KTX extension function `String.toUri` instead?"
-        category="Productivity"
-        priority="6"
-        summary="Use KTX extension function"
-        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
-        errorLine1="                data = android.net.Uri.parse(resolved)"
-        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
-            line="136"
-            column="24"/>
+            line="158"
+            column="18"/>
     </issue>
 
     <issue
@@ -791,12 +775,12 @@
         priority="6"
         summary="Use KTX extension function"
         explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
-        errorLine1="            .setColor(android.graphics.Color.parseColor(&quot;#14201A&quot;))"
-        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                .setColor(android.graphics.Color.parseColor(&quot;#47651B&quot;))"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
-            line="147"
-            column="23"/>
+            line="384"
+            column="27"/>
     </issue>
 
     <issue
@@ -967,12 +951,60 @@
         priority="6"
         summary="Use KTX extension function"
         explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
-        errorLine1="        prefs.edit().putString(&quot;parent_child:$userId:$schoolId&quot;, childId).apply()"
+        errorLine1="        val editor = prefs.edit()"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="174"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        val editor = prefs.edit().remove(&quot;push_token_hash&quot;)"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="181"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        prefs.edit().putBoolean(&quot;notif_enabled:$userId:$schoolId&quot;, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="171"
+            line="193"
             column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        val editor = prefs.edit().putStringSet(&quot;notif_read:$userId:$schoolId&quot;, capped)"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="218"
+            column="22"/>
     </issue>
 
     <issue
@@ -987,8 +1019,40 @@
         errorLine2="        ~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="175"
+            line="252"
             column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        prefs.edit().putString(&quot;parent_child:$userId:$schoolId&quot;, childId).apply()"
+        errorLine2="        ~~~~~~~~~~~~">
+        <location
+            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="267"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        val editor = prefs.edit()"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="271"
+            column="22"/>
     </issue>
 
     <issue
@@ -1003,7 +1067,7 @@
         errorLine2="                               ~~~~~~~~~~~~">
         <location
             file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="183"
+            line="280"
             column="32"/>
     </issue>
 

@@ -50,8 +50,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.vidyalayaa.app.AppContainer
+import com.vidyalayaa.app.push.NotificationBus
 import com.vidyalayaa.app.data.model.Me
 import com.vidyalayaa.app.data.model.bool
 import com.vidyalayaa.app.data.model.double
@@ -91,8 +93,8 @@ import kotlinx.serialization.json.put
 import java.util.Locale
 
 private val FEE_CATEGORIES = listOf("TUITION", "ADMISSION", "EXAMINATION", "ANNUAL", "OTHER")
-private val FEE_FREQUENCIES = listOf("MONTHLY", "QUARTERLY", "HALF_YEARLY", "ANNUAL", "ONE_TIME")
-private val FEE_METHODS = listOf("CASH", "UPI", "BANK_TRANSFER", "CARD", "CHEQUE", "OTHER")
+private val FEE_FREQUENCIES = listOf("MONTHLY", "QUARTERLY", "HALF_YEARLY", "ANNUAL", "ONE_TIME", "CUSTOM")
+private val FEE_METHODS = listOf("CASH", "UPI", "BANK_TRANSFER", "CARD", "CHEQUE", "ONLINE", "OTHER")
 
 @Composable
 fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
@@ -111,9 +113,10 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
         return
     }
 
-    var tab by remember { mutableStateOf("students") } // students | structures | transport | reports
+    var tab by remember { mutableStateOf("students") } // students | structures | transport | reports | gateway
     var sessions by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
     var allClasses by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var gatewayStatus by remember { mutableStateOf<JsonObject?>(null) }
     var sessionId by remember { mutableStateOf("") }
     var grade by remember { mutableStateOf("") }
     var classId by remember { mutableStateOf("") }
@@ -137,6 +140,7 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
     var offline by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<String?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
+    val notifTick by NotificationBus.updates.collectAsStateWithLifecycle()
     var busy by remember { mutableStateOf(false) }
 
     var showPaymentFor by remember { mutableStateOf<Pair<JsonObject, String?>?>(null) }
@@ -146,14 +150,21 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
     var showTransportAssign by remember { mutableStateOf(false) }
     var reasonAction by remember { mutableStateOf<Triple<String, String, Boolean>?>(null) } // title, endpoint, isTransportEnd
     var previewAssessment by remember { mutableStateOf<Triple<String, Int, String>?>(null) } // structureId, count, amount
+    var adjustFee by remember { mutableStateOf<JsonObject?>(null) }
+    var showConcessionDialog by remember { mutableStateOf(false) }
+    var showStudentPlanDialog by remember { mutableStateOf(false) }
+    var updatePaymentObj by remember { mutableStateOf<JsonObject?>(null) }
+    var onlinePayIds by remember { mutableStateOf<List<String>?>(null) }
+    var showOnlinePay by remember { mutableStateOf(false) }
 
-    LaunchedEffect(refresh) {
+    LaunchedEffect(refresh, notifTick) {
         loading = true
         error = null
         try {
             val opt = container.repo.feeOptions()
             sessions = opt.objects("sessions")
             allClasses = opt.objects("classes")
+            gatewayStatus = opt.obj("gateway")
             if (sessionId.isBlank()) {
                 sessionId = sessions.firstOrNull { it["is_current"]?.toString() == "true" }?.string("id")
                     ?: sessions.firstOrNull()?.string("id").orEmpty()
@@ -189,7 +200,7 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
         }
     }
 
-    LaunchedEffect(studentId, sessionId, refresh) {
+    LaunchedEffect(studentId, sessionId, refresh, notifTick) {
         if (studentId.isBlank() || sessionId.isBlank()) {
             statement = null
             return@LaunchedEffect
@@ -212,7 +223,7 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
         }.getOrDefault(emptyList())
     }
 
-    LaunchedEffect(tab, sessionId, grade, classId, studentId, search, categoryFilter, fromFilter, toFilter, reportPage, refresh) {
+    LaunchedEffect(tab, sessionId, grade, classId, studentId, search, categoryFilter, fromFilter, toFilter, reportPage, refresh, notifTick) {
         if (!staff || sessionId.isBlank() || (tab != "reports" && tab != "students")) return@LaunchedEffect
         val q = buildMap {
             put("academic_session_id", sessionId)
@@ -254,6 +265,7 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
                         "structures" to "Class fee structures",
                         "transport" to "Transport routes",
                         "reports" to "Dashboard & reports",
+                        "gateway" to "Gateway & automation",
                     ).forEach { (k, lbl) ->
                         FilterChip(
                             selected = tab == k,
@@ -383,6 +395,22 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
                                         },
                                         modifier = Modifier.fillMaxWidth(),
                                     ) { Text("Preview & assess fees for selected section") }
+                                    Spacer(Modifier.height(6.dp))
+                                    OutlinedButton(
+                                        enabled = !busy,
+                                        onClick = {
+                                            busy = true
+                                            scope.launch {
+                                                runCatching { container.repo.autoGenerateFeeDues(sessionId, classId) }
+                                                    .onSuccess { res ->
+                                                        notice = "Auto-generated ${res.int("total_created") ?: 0} installments."
+                                                        refresh++
+                                                    }.onFailure { error = it.friendlyMessage() }
+                                                busy = false
+                                            }
+                                        },
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) { Text("Run auto-generation for section") }
                                 }
                             }
                             if (structures.size > 1) {
@@ -533,7 +561,26 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
                                     }
                                 }
                             }
+                            FeeAnalyticsExtrasSection(
+                                report = rep,
+                                onSelectStudent = { sid ->
+                                    studentId = sid
+                                    tab = "students"
+                                },
+                            )
                         }
+                    }
+
+                    "gateway" -> {
+                        FeeGatewaySettingsTab(
+                            container = container,
+                            initial = gatewayStatus,
+                            isAdmin = role == "school_admin",
+                            onSaved = { msg ->
+                                notice = msg
+                                refresh++
+                            },
+                        )
                     }
 
                     else -> {
@@ -590,8 +637,44 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
                                         val snap = paymentObj.obj("receipt_snapshot") ?: paymentObj
                                         showReceipt = snap to paymentObj
                                     },
+                                    onDownloadPdf = { pid, rno ->
+                                        scope.launch {
+                                            runCatching {
+                                                container.files.downloadAndOpen(
+                                                    container.api,
+                                                    "/fees/payments/$pid/receipt",
+                                                    "receipt-$rno.pdf",
+                                                    "application/pdf",
+                                                )
+                                            }.onSuccess { notice = "Downloaded PDF receipt $rno." }
+                                                .onFailure { error = it.friendlyMessage() }
+                                        }
+                                    },
                                     onReversePayment = { pid ->
                                         reasonAction = Triple("Reverse fee payment", "/fees/payments/$pid/reverse", false)
+                                    },
+                                    onAdjustFee = { feeObj -> adjustFee = feeObj },
+                                    onUpdatePayment = { paymentObj -> updatePaymentObj = paymentObj },
+                                    onOpenConcession = { showConcessionDialog = true },
+                                    onOpenStudentPlan = { showStudentPlanDialog = true },
+                                    onAutoGenerate = {
+                                        scope.launch {
+                                            runCatching { container.repo.autoGenerateFeeDues(sessionId, studentId = studentId) }
+                                                .onSuccess { res ->
+                                                    notice = "Auto-generated ${res.int("total_created") ?: 0} student fee installments."
+                                                    refresh++
+                                                }.onFailure { error = it.friendlyMessage() }
+                                        }
+                                    },
+                                    onDeactivateConcession = { cid ->
+                                        reasonAction = Triple("Deactivate student concession", "/fees/concessions/$cid/deactivate", false)
+                                    },
+                                    onReverseAdjustment = { aid ->
+                                        reasonAction = Triple("Reverse fee adjustment", "/fees/adjustments/$aid/reverse", false)
+                                    },
+                                    onPayOnline = { ids ->
+                                        onlinePayIds = ids
+                                        showOnlinePay = true
                                     },
                                 )
                             }
@@ -652,6 +735,7 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
             onDismiss = { showPaymentFor = null },
             onReceiptCreated = { receipt ->
                 showPaymentFor = null
+                NotificationBus.emitUpdated()
                 refresh++
                 showReceipt = receipt to null
             },
@@ -676,7 +760,7 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
             latest = latestStructure,
             defaultStart = (currentSession.nonBlank("starts_on") ?: todayIso()).take(10),
             onDismiss = { showStructureDialog = false },
-            onSaved = { showStructureDialog = false; notice = "Fee structure saved."; refresh++ },
+            onSaved = { showStructureDialog = false; notice = "Fee structure saved."; NotificationBus.emitUpdated(); refresh++ },
         )
     }
 
@@ -711,8 +795,76 @@ fun FeesScreen(container: AppContainer, me: Me, nav: NavHostController) {
             endpoint = endpoint,
             isTransportEnd = isTransport,
             onDismiss = { reasonAction = null },
-            onSaved = { reasonAction = null; notice = "Correction recorded."; refresh++ },
+            onSaved = {
+                reasonAction = null
+                notice = "Action recorded."
+                NotificationBus.emitUpdated()
+                refresh++
+            },
         )
+    }
+
+    adjustFee?.let { f ->
+        FeeAdjustmentDialog(
+            container = container,
+            fee = f,
+            onDismiss = { adjustFee = null },
+            onSaved = { msg -> adjustFee = null; notice = msg; refresh++ },
+        )
+    }
+
+    if (showConcessionDialog && studentId.isNotBlank() && sessionId.isNotBlank()) {
+        FeeConcessionDialog(
+            container = container,
+            studentId = studentId,
+            sessionId = sessionId,
+            onDismiss = { showConcessionDialog = false },
+            onSaved = { msg -> showConcessionDialog = false; notice = msg; refresh++ },
+        )
+    }
+
+    if (showStudentPlanDialog && currentSession != null && studentId.isNotBlank() && statement != null) {
+        val nextVer = statement!!.objects("student_structures").maxOfOrNull { it.int("version") ?: 0 } ?: 0
+        FeeStudentStructureDialog(
+            container = container,
+            studentId = studentId,
+            sessionId = sessionId,
+            expectedVersion = nextVer,
+            defaultStart = (currentSession.nonBlank("starts_on") ?: todayIso()).take(10),
+            onDismiss = { showStudentPlanDialog = false },
+            onSaved = { msg -> showStudentPlanDialog = false; notice = msg; refresh++ },
+        )
+    }
+
+    updatePaymentObj?.let { p ->
+        FeeUpdatePaymentDialog(
+            container = container,
+            payment = p,
+            isAdmin = role == "school_admin",
+            today = todayIso(),
+            onDismiss = { updatePaymentObj = null },
+            onSaved = { msg -> updatePaymentObj = null; notice = msg; refresh++ },
+        )
+    }
+
+    if (showOnlinePay && statement != null && studentId.isNotBlank() && sessionId.isNotBlank()) {
+        val gw = statement!!.obj("gateway") ?: gatewayStatus
+        if (gw != null && gw.bool("enabled") == true) {
+            OnlineFeePayDialog(
+                container = container,
+                studentId = studentId,
+                academicSessionId = sessionId,
+                openFees = statement!!.objects("assessments"),
+                preselectedIds = onlinePayIds,
+                gateway = gw,
+                onDismiss = { showOnlinePay = false },
+                onSettled = {
+                    showOnlinePay = false
+                    notice = "Online payment verified and receipt issued."
+                    refresh++
+                },
+            )
+        }
     }
 }
 
@@ -749,24 +901,33 @@ fun FeeStudentScreen(
     var sessions by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
     var routes by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
     var sessionId by remember { mutableStateOf<String?>(null) }
+    var gatewayStatus by remember { mutableStateOf<JsonObject?>(null) }
     var state by remember { mutableStateOf<LoadState<JsonObject>>(LoadState.Loading) }
     var refresh by remember { mutableIntStateOf(0) }
+    val notifTick by NotificationBus.updates.collectAsStateWithLifecycle()
     var notice by remember { mutableStateOf<String?>(null) }
 
     var showPaymentFor by remember { mutableStateOf<Pair<JsonObject, String?>?>(null) }
     var showReceipt by remember { mutableStateOf<Pair<JsonObject, JsonObject?>?>(null) }
     var showTransportAssign by remember { mutableStateOf(false) }
     var reasonAction by remember { mutableStateOf<Triple<String, String, Boolean>?>(null) }
+    var adjustFee by remember { mutableStateOf<JsonObject?>(null) }
+    var showConcessionDialog by remember { mutableStateOf(false) }
+    var showStudentPlanDialog by remember { mutableStateOf(false) }
+    var updatePaymentObj by remember { mutableStateOf<JsonObject?>(null) }
+    var onlinePayIds by remember { mutableStateOf<List<String>?>(null) }
+    var showOnlinePay by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         val options = runCatching { container.repo.feeOptions() }.getOrNull()
         sessions = options?.objects("sessions").orEmpty()
+        gatewayStatus = options?.obj("gateway")
         sessionId = sessions.firstOrNull { it["is_current"]?.toString() == "true" }?.string("id")
             ?: sessions.firstOrNull()?.string("id")
         routes = runCatching { container.repo.feeRoutes().objects("data") }.getOrDefault(emptyList())
     }
 
-    LaunchedEffect(sessionId, refresh) {
+    LaunchedEffect(sessionId, refresh, notifTick) {
         val id = sessionId ?: return@LaunchedEffect
         state = LoadState.Loading
         try {
@@ -814,7 +975,33 @@ fun FeeStudentScreen(
                     },
                     onVoid = { fid -> reasonAction = Triple("Void fee assessment", "/fees/assessments/$fid/void", false) },
                     onOpenReceipt = { p -> showReceipt = (p.obj("receipt_snapshot") ?: p) to p },
+                    onDownloadPdf = { pid, rno ->
+                        scope.launch {
+                            runCatching {
+                                container.files.downloadAndOpen(
+                                    container.api,
+                                    "/fees/payments/$pid/receipt",
+                                    "receipt-$rno.pdf",
+                                    "application/pdf",
+                                )
+                            }.onSuccess { notice = "Downloaded PDF receipt $rno." }
+                        }
+                    },
                     onReversePayment = { pid -> reasonAction = Triple("Reverse fee payment", "/fees/payments/$pid/reverse", false) },
+                    onAdjustFee = { f -> adjustFee = f },
+                    onUpdatePayment = { p -> updatePaymentObj = p },
+                    onOpenConcession = { showConcessionDialog = true },
+                    onOpenStudentPlan = { showStudentPlanDialog = true },
+                    onAutoGenerate = {
+                        val sid = sessionId ?: return@StudentStatementBlock
+                        scope.launch {
+                            runCatching { container.repo.autoGenerateFeeDues(sid, studentId = studentId) }
+                                .onSuccess { res -> notice = "Auto-generated ${res.int("total_created") ?: 0} installments."; refresh++ }
+                        }
+                    },
+                    onDeactivateConcession = { cid -> reasonAction = Triple("Deactivate concession", "/fees/concessions/$cid/deactivate", false) },
+                    onReverseAdjustment = { aid -> reasonAction = Triple("Reverse adjustment", "/fees/adjustments/$aid/reverse", false) },
+                    onPayOnline = { ids -> onlinePayIds = ids; showOnlinePay = true },
                 )
             }
         }
@@ -855,7 +1042,67 @@ fun FeeStudentScreen(
 
     reasonAction?.let { (title, endpoint, isTransport) ->
         FeeReasonDialog(container, title, endpoint, isTransport, { reasonAction = null }) {
-            reasonAction = null; notice = "Updated."; refresh++
+            reasonAction = null; notice = "Updated."; NotificationBus.emitUpdated(); refresh++
+        }
+    }
+
+    adjustFee?.let { f ->
+        FeeAdjustmentDialog(
+            container = container,
+            fee = f,
+            onDismiss = { adjustFee = null },
+            onSaved = { msg -> adjustFee = null; notice = msg; refresh++ },
+        )
+    }
+
+    if (showConcessionDialog && !sessionId.isNullOrBlank()) {
+        FeeConcessionDialog(
+            container = container,
+            studentId = studentId,
+            sessionId = sessionId!!,
+            onDismiss = { showConcessionDialog = false },
+            onSaved = { msg -> showConcessionDialog = false; notice = msg; refresh++ },
+        )
+    }
+
+    val readyStmt = (state as? LoadState.Ready<JsonObject>)?.value
+    if (showStudentPlanDialog && currentSession != null && readyStmt != null) {
+        val nextVer = readyStmt.objects("student_structures").maxOfOrNull { it.int("version") ?: 0 } ?: 0
+        FeeStudentStructureDialog(
+            container = container,
+            studentId = studentId,
+            sessionId = sessionId.orEmpty(),
+            expectedVersion = nextVer,
+            defaultStart = (currentSession.nonBlank("starts_on") ?: todayIso()).take(10),
+            onDismiss = { showStudentPlanDialog = false },
+            onSaved = { msg -> showStudentPlanDialog = false; notice = msg; refresh++ },
+        )
+    }
+
+    updatePaymentObj?.let { p ->
+        FeeUpdatePaymentDialog(
+            container = container,
+            payment = p,
+            isAdmin = (me.school?.role ?: me.role) == "school_admin",
+            today = todayIso(),
+            onDismiss = { updatePaymentObj = null },
+            onSaved = { msg -> updatePaymentObj = null; notice = msg; refresh++ },
+        )
+    }
+
+    if (showOnlinePay && readyStmt != null && !sessionId.isNullOrBlank()) {
+        val gw = readyStmt.obj("gateway") ?: gatewayStatus
+        if (gw != null && gw.bool("enabled") == true) {
+            OnlineFeePayDialog(
+                container = container,
+                studentId = studentId,
+                academicSessionId = sessionId!!,
+                openFees = readyStmt.objects("assessments"),
+                preselectedIds = onlinePayIds,
+                gateway = gw,
+                onDismiss = { showOnlinePay = false },
+                onSettled = { showOnlinePay = false; notice = "Online payment verified."; refresh++ },
+            )
         }
     }
 }
@@ -872,13 +1119,28 @@ private fun StudentStatementBlock(
     onRemind: (String) -> Unit,
     onVoid: (String) -> Unit,
     onOpenReceipt: (JsonObject) -> Unit,
+    onDownloadPdf: (String, String) -> Unit,
     onReversePayment: (String) -> Unit,
+    onAdjustFee: (JsonObject) -> Unit,
+    onUpdatePayment: (JsonObject) -> Unit,
+    onOpenConcession: () -> Unit,
+    onOpenStudentPlan: () -> Unit,
+    onAutoGenerate: () -> Unit,
+    onDeactivateConcession: (String) -> Unit,
+    onReverseAdjustment: (String) -> Unit,
+    onPayOnline: (List<String>?) -> Unit,
 ) {
     val palette = MaterialTheme.brand
-    val isAdmin = me.school?.role == "school_admin"
+    val role = me.school?.role ?: me.role
+    val isAdmin = role == "school_admin"
     val student = value.obj("student")
     val assessments = value.objects("assessments")
+    val monthly = value.objects("monthly")
     val payments = value.objects("payments")
+    val adjustments = value.objects("adjustments")
+    val concessions = value.objects("concessions")
+    val gateway = value.obj("gateway")
+    val gatewayEnabled = gateway?.bool("enabled") == true
     val summary = value.objects("summary")
     val transport = value.objects("transport")
     val today = todayIso()
@@ -886,6 +1148,10 @@ private fun StudentStatementBlock(
     SurfaceCard {
         Text(student?.nonBlank("name") ?: "Student", style = MaterialTheme.typography.titleLarge)
         Text(student?.nonBlank("student_code").orEmpty(), style = MaterialTheme.typography.bodySmall, color = palette.muted)
+        val hasOpen = assessments.any {
+            it.nonBlank("voided_at") == null && it.nonBlank("status") != "WAIVED" &&
+                (it.double("amount_due") ?: 0.0) > (it.double("amount_paid") ?: 0.0)
+        }
         if (manage) {
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -893,10 +1159,6 @@ private fun StudentStatementBlock(
                     Icon(Icons.Filled.DirectionsBus, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
                     Text("Transport")
-                }
-                val hasOpen = assessments.any {
-                    it.nonBlank("voided_at") == null && it.nonBlank("status") != "WAIVED" &&
-                        (it.double("amount_due") ?: 0.0) > (it.double("amount_paid") ?: 0.0)
                 }
                 Button(
                     enabled = hasOpen,
@@ -909,10 +1171,33 @@ private fun StudentStatementBlock(
                     Text("Record payment")
                 }
             }
+            Spacer(Modifier.height(6.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = onAutoGenerate) { Text("Auto-generate dues") }
+                OutlinedButton(onClick = onOpenStudentPlan) { Text("Student plan") }
+                OutlinedButton(onClick = onOpenConcession) { Text("Add concession") }
+            }
+        } else if (role == "parent" && gatewayEnabled && hasOpen) {
+            Spacer(Modifier.height(10.dp))
+            Button(
+                onClick = { onPayOnline(null) },
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(Icons.Filled.Wallet, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("Pay fees online")
+            }
         }
     }
 
     FeeTotalsBlock(summary)
+
+    MonthlyFeeStatusCardList(
+        monthly = monthly,
+        gatewayEnabled = !manage && role == "parent" && gatewayEnabled,
+        onPayMonth = { ids -> onPayOnline(ids) },
+    )
 
     val upcoming = assessments.filter {
         it.nonBlank("voided_at") == null && it.nonBlank("status") != "WAIVED" &&
@@ -936,13 +1221,13 @@ private fun StudentStatementBlock(
     SectionTitle("Academic fees (${academicFees.size})")
     if (academicFees.isEmpty()) EmptyState("No academic fee assessments")
     academicFees.forEach { f ->
-        AssessmentCard(f, today, manage, isAdmin, onCollect, onRemind, onVoid)
+        AssessmentCard(f, today, manage, isAdmin, onCollect, onRemind, onAdjustFee, onVoid)
     }
 
     val transportFees = assessments.filter { it.nonBlank("category") == "TRANSPORT" }
     SectionTitle("Transport fees (${transportFees.size})")
     transportFees.forEach { f ->
-        AssessmentCard(f, today, manage, isAdmin, onCollect, onRemind, onVoid)
+        AssessmentCard(f, today, manage, isAdmin, onCollect, onRemind, onAdjustFee, onVoid)
     }
     transport.forEach { t ->
         val tid = t.string("id").orEmpty()
@@ -985,14 +1270,71 @@ private fun StudentStatementBlock(
                 StatusBadge(if (reversed) "Reversed" else "Paid", positive = !reversed)
             }
             Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { onOpenReceipt(p) }) {
                     Icon(Icons.Filled.Receipt, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
                     Text("Receipt")
                 }
-                if (manage && !reversed && pid.isNotBlank()) {
+                if (pid.isNotBlank()) {
+                    OutlinedButton(onClick = { onDownloadPdf(pid, p.nonBlank("receipt_no") ?: pid) }) {
+                        Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("PDF")
+                    }
+                }
+                if (manage && !reversed && pid.isNotBlank() && p.nonBlank("kind") == "PAYMENT") {
+                    OutlinedButton(onClick = { onUpdatePayment(p) }) { Text("Update") }
                     TextButton(onClick = { onReversePayment(pid) }) { Text("Reverse", color = palette.dangerInk) }
+                } else if (manage && !reversed && pid.isNotBlank()) {
+                    TextButton(onClick = { onReversePayment(pid) }) { Text("Reverse", color = palette.dangerInk) }
+                }
+            }
+        }
+    }
+
+    if (concessions.isNotEmpty() || adjustments.isNotEmpty()) {
+        SectionTitle("Scholarships, concessions & adjustments")
+        concessions.forEach { c ->
+            val cid = c.string("id").orEmpty()
+            val active = c.bool("active") == true
+            SurfaceCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(c.nonBlank("title") ?: "Concession", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "${c.nonBlank("kind")?.pretty() ?: ""} · ${if (c.nonBlank("mode") == "PERCENTAGE") "${c.double("value") ?: 0.0}%" else formatMoney(c.double("value") ?: 0.0)} · ${c.nonBlank("reason") ?: ""}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.muted,
+                        )
+                    }
+                    if (manage && active && cid.isNotBlank()) {
+                        TextButton(onClick = { onDeactivateConcession(cid) }) { Text("Deactivate", color = palette.dangerInk) }
+                    } else {
+                        StatusBadge(if (active) "Active" else "Ended", positive = active)
+                    }
+                }
+            }
+        }
+        adjustments.forEach { adj ->
+            val aid = adj.string("id").orEmpty()
+            val revoked = adj.nonBlank("reversed_at") != null
+            val kind = adj.nonBlank("kind") ?: "DISCOUNT"
+            SurfaceCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("${adj.nonBlank("title") ?: kind.pretty()} (${adj.nonBlank("fee_type") ?: ""})", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "${if (kind == "LATE_FEE") "+" else "-"}${formatMoney(adj.double("amount") ?: 0.0)} · ${adj.nonBlank("reason") ?: ""}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.muted,
+                        )
+                    }
+                    if (manage && !revoked && aid.isNotBlank()) {
+                        TextButton(onClick = { onReverseAdjustment(aid) }) { Text("Reverse", color = palette.dangerInk) }
+                    } else if (revoked) {
+                        StatusBadge("Reversed", positive = false)
+                    }
                 }
             }
         }
@@ -1007,6 +1349,7 @@ private fun AssessmentCard(
     isAdmin: Boolean,
     onCollect: (String?) -> Unit,
     onRemind: (String) -> Unit,
+    onAdjust: (JsonObject) -> Unit,
     onVoid: (String) -> Unit,
 ) {
     val palette = MaterialTheme.brand
@@ -1041,11 +1384,12 @@ private fun AssessmentCard(
         }
         if (manage && !voided && f.nonBlank("status") != "WAIVED") {
             Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (balance > 0.0) {
                     OutlinedButton(onClick = { onCollect(fid) }) { Text("Collect") }
-                    if (isAdmin) OutlinedButton(onClick = { onRemind(fid) }) { Text("Remind") }
+                    OutlinedButton(onClick = { onRemind(fid) }) { Text("Remind") }
                 }
+                OutlinedButton(onClick = { onAdjust(f) }) { Text("Adjust") }
                 if (paidAmt == 0.0) {
                     TextButton(onClick = { onVoid(fid) }) { Text("Void", color = palette.dangerInk) }
                 }
@@ -1244,25 +1588,41 @@ fun FeeReceiptDialog(
             Button(
                 onClick = {
                     scope.launch {
-                        val txt = buildString {
-                            appendLine("${receipt.nonBlank("school_name") ?: "Vidyalayaa"} — Fee Receipt")
-                            appendLine("Receipt No: ${receipt.nonBlank("receipt_no") ?: "—"}")
-                            appendLine("Student: ${receipt.nonBlank("student_name") ?: "—"} (${receipt.nonBlank("student_code") ?: "—"})")
-                            appendLine("Class: ${receipt.nonBlank("class_label") ?: "—"} · Year: ${receipt.nonBlank("academic_year") ?: "—"}")
-                            appendLine("Date: ${formatDate(receipt.nonBlank("payment_date"))} · Method: ${receipt.nonBlank("payment_method")?.pretty() ?: "—"}")
-                            appendLine()
-                            receipt.objects("lines").forEach { l ->
-                                appendLine("- ${l.nonBlank("label") ?: "Fee"}: ${formatMoney(l.double("amount") ?: 0.0, cur)}")
+                        val pid = payment?.string("id") ?: receipt.string("payment_id")
+                        val rno = receipt.nonBlank("receipt_no") ?: pid ?: "copy"
+                        if (!pid.isNullOrBlank()) {
+                            runCatching {
+                                container.files.downloadAndOpen(
+                                    container.api,
+                                    "/fees/payments/$pid/receipt",
+                                    "receipt-$rno.pdf",
+                                    "application/pdf",
+                                )
+                            }.onFailure {
+                                val fallback = "${receipt.nonBlank("school_name") ?: "Vidyalayaa"} — Receipt $rno (${formatMoney(receipt.double("amount") ?: 0.0, cur)})"
+                                container.files.saveTextAndShare(fallback, "fee-receipt-$rno.txt", "text/plain")
                             }
-                            appendLine()
-                            appendLine("Amount Paid: ${formatMoney(receipt.double("amount") ?: 0.0, cur)}")
-                            appendLine("Balance After: ${formatMoney(receipt.double("balance_after") ?: 0.0, cur)}")
+                        } else {
+                            val txt = buildString {
+                                appendLine("${receipt.nonBlank("school_name") ?: "Vidyalayaa"} — Fee Receipt")
+                                appendLine("Receipt No: ${receipt.nonBlank("receipt_no") ?: "—"}")
+                                appendLine("Student: ${receipt.nonBlank("student_name") ?: "—"} (${receipt.nonBlank("student_code") ?: "—"})")
+                                appendLine("Class: ${receipt.nonBlank("class_label") ?: "—"} · Year: ${receipt.nonBlank("academic_year") ?: "—"}")
+                                appendLine("Date: ${formatDate(receipt.nonBlank("payment_date"))} · Method: ${receipt.nonBlank("payment_method")?.pretty() ?: "—"}")
+                                appendLine()
+                                receipt.objects("lines").forEach { l ->
+                                    appendLine("- ${l.nonBlank("label") ?: "Fee"}: ${formatMoney(l.double("amount") ?: 0.0, cur)}")
+                                }
+                                appendLine()
+                                appendLine("Amount Paid: ${formatMoney(receipt.double("amount") ?: 0.0, cur)}")
+                                appendLine("Balance After: ${formatMoney(receipt.double("balance_after") ?: 0.0, cur)}")
+                            }
+                            container.files.saveTextAndShare(txt, "fee-receipt-$rno.txt", "text/plain")
                         }
-                        container.files.saveTextAndShare(txt, "fee-receipt-${receipt.nonBlank("receipt_no") ?: "copy"}.txt", "text/plain")
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
-            ) { Text("Export receipt") }
+            ) { Text(if (payment?.string("id") != null) "Download PDF" else "Export receipt") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Close") } },
     )
@@ -1282,6 +1642,8 @@ private fun FeeStructureFormDialog(
     val palette = MaterialTheme.brand
     val scope = rememberCoroutineScope()
     var mode by remember { mutableStateOf(latest?.nonBlank("mode") ?: "SAME") }
+    var autoGenerate by remember { mutableStateOf(latest?.bool("auto_generate") ?: false) }
+    var description by remember { mutableStateOf(latest?.nonBlank("description").orEmpty()) }
     var items by remember {
         mutableStateOf<List<MutableMap<String, String>>>(
             latest?.objects("items")?.map {
@@ -1354,6 +1716,11 @@ private fun FeeStructureFormDialog(
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("+ Add item ($groupTitle)") }
                 }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = autoGenerate, onCheckedChange = { autoGenerate = it })
+                    Text("Auto-generate student fee dues", style = MaterialTheme.typography.bodySmall)
+                }
+                LabeledField("Description (optional)", description, { description = it })
                 error?.let { Text(it, color = palette.dangerInk, style = MaterialTheme.typography.bodySmall) }
             }
         },
@@ -1380,18 +1747,30 @@ private fun FeeStructureFormDialog(
                                     put("grade", grade)
                                     put("mode", mode)
                                     put("expected_version", latest?.int("version") ?: 0)
+                                    put("auto_generate", autoGenerate)
+                                    put("description", description.trim())
                                     put(
                                         "items",
                                         buildJsonArray {
                                             parsed.forEach { (m, amt) ->
+                                                val freq = m["frequency"] ?: "MONTHLY"
+                                                val due = m["first_due_on"] ?: defaultStart
                                                 add(buildJsonObject {
                                                     val cid = m["class_id"]
                                                     if (cid.isNullOrBlank()) put("class_id", JsonNull) else put("class_id", cid)
                                                     put("category", m["category"] ?: "TUITION")
                                                     put("label", m["label"]?.trim().orEmpty())
                                                     put("amount", amt)
-                                                    put("frequency", m["frequency"] ?: "MONTHLY")
-                                                    put("first_due_on", m["first_due_on"] ?: defaultStart)
+                                                    put("frequency", freq)
+                                                    put("first_due_on", due)
+                                                    if (freq == "CUSTOM") {
+                                                        put("custom_schedule", buildJsonArray {
+                                                            add(buildJsonObject {
+                                                                put("due_on", due)
+                                                                put("amount", amt)
+                                                            })
+                                                        })
+                                                    }
                                                 })
                                             }
                                         },

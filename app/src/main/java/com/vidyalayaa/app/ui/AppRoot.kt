@@ -77,6 +77,10 @@ fun AppRoot(container: AppContainer, vm: AppViewModel) {
         val uri = deepLink ?: return@LaunchedEffect
         DeepLinkBus.consume()
         if (uri.scheme == "vidyalayaa" && uri.host == "open") {
+            val schoolFromLink = uri.getQueryParameter("school_id")?.takeIf { it.isNotBlank() }
+            if (schoolFromLink != null) {
+                vm.selectSchool(schoolFromLink)
+            }
             pendingRoute = uri.path?.removePrefix("/")?.takeIf { it.isNotBlank() } ?: "notifications"
             return@LaunchedEffect
         }

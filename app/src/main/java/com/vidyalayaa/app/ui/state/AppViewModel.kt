@@ -12,6 +12,7 @@ import com.vidyalayaa.app.data.net.SecurityEventBus
 import com.vidyalayaa.app.data.net.SecurityPromptEvent
 import com.vidyalayaa.app.data.repo.WorkspaceSelection
 import com.vidyalayaa.app.data.repo.decideWorkspace
+import com.vidyalayaa.app.push.NotificationSyncWorker
 import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.components.isOffline
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -144,8 +145,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 else -> Phase.NoWorkspace
             }
             _state.value = AppUiState(phase = nextPhase, me = me)
-            if (nextPhase == Phase.Ready) {
-                container.push.registerIfPossible()
+            if (nextPhase == Phase.Ready && me.school != null) {
+                val sid = me.school.schoolId
+                if (me.can("notifications.push") && settings.deviceNotificationsEnabled(me.id, sid)) {
+                    container.push.registerIfPossible(me.id, sid)
+                }
+                if (me.can("notifications.read") && settings.deviceNotificationsEnabled(me.id, sid)) {
+                    NotificationSyncWorker.schedule(getApplication())
+                }
             }
         } catch (error: Throwable) {
             val cached = if (error.isOffline()) cachedMe() else null
@@ -268,7 +275,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun signOut(onDone: () -> Unit = {}) {
         viewModelScope.launch {
             _state.value = _state.value.copy(busy = true)
-            runCatching { container.push.unregister() }
+            val currentUserId = _state.value.me?.id.orEmpty()
+            val currentSchoolId = _state.value.me?.school?.schoolId ?: settings.selectedSchoolId
+            runCatching { container.push.unregister(currentUserId, currentSchoolId) }
+            NotificationSyncWorker.cancel(getApplication())
             runCatching { auth.signOut() }
             settings.resetForSignOut()
             api.clearCache()

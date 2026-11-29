@@ -4,20 +4,20 @@
             <map id="GET_CREDENTIAL_CALLS">
                 <location id="0"
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                    line="419"
+                    line="455"
                     column="21"
-                    startOffset="17753"
-                    endLine="419"
+                    startOffset="18858"
+                    endLine="455"
                     endColumn="52"
-                    endOffset="17784"/>
+                    endOffset="18889"/>
                 <location id="1"
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                    line="432"
+                    line="468"
                     column="25"
-                    startOffset="18494"
-                    endLine="432"
+                    startOffset="19599"
+                    endLine="468"
                     endColumn="56"
-                    endOffset="18525"/>
+                    endOffset="19630"/>
             </map>
         <entry
             name="SAW_NO_CREDENTIAL_EXCEPTION"
@@ -27,20 +27,20 @@
             <map id="OPTION_REFS">
                 <location id="0"
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                    line="415"
+                    line="451"
                     column="34"
-                    startOffset="17509"
-                    endLine="415"
+                    startOffset="18614"
+                    endLine="451"
                     endColumn="59"
-                    endOffset="17534"/>
+                    endOffset="18639"/>
                 <location id="1"
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                    line="425"
+                    line="461"
                     column="46"
-                    startOffset="18062"
-                    endLine="425"
+                    startOffset="19167"
+                    endLine="461"
                     endColumn="63"
-                    endOffset="18079"/>
+                    endOffset="19184"/>
             </map>
         <entry
             name="SAW_CREATE_FROM"
@@ -52,6 +52,9 @@
         <entry
             name="className"
             string="com/google/firebase/messaging/DisplayNotification"/>
+        <entry
+            name="source"
+            boolean="true"/>
     </map>
     <map id="UnsafeImplicitIntentLaunch">
             <map id="actionsSent">
@@ -76,12 +79,12 @@
                     <map id="android.intent.action.VIEW (used to start an activity)">
                         <location id="0"
                             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                            line="1926"
+                            line="2059"
                             column="30"
-                            startOffset="83884"
-                            endLine="1926"
+                            startOffset="90771"
+                            endLine="2059"
                             endColumn="72"
-                            endOffset="83926"/>
+                            endOffset="90813"/>
                     </map>
             </map>
     </map>

@@ -10,6 +10,7 @@ import com.vidyalayaa.app.data.net.ApiClient
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 
@@ -601,6 +602,71 @@ class SchoolRepository(
 
     suspend fun exportFeeReportCsv(query: Map<String, String?> = emptyMap()): JsonObject =
         api.get("/fees/reports/export", query).jsonObject
+
+    suspend fun autoGenerateFeeDues(
+        sessionId: String,
+        classId: String? = null,
+        studentId: String? = null,
+    ): JsonObject =
+        api.post(
+            "/fees/assessments/auto-generate",
+            buildJsonObject {
+                put("academic_session_id", sessionId)
+                if (!classId.isNullOrBlank()) put("class_id", classId)
+                if (!studentId.isNullOrBlank()) put("student_id", studentId)
+            },
+        ).jsonObject
+
+    suspend fun studentFeeStructures(studentId: String, sessionId: String? = null): List<JsonObject> =
+        api.get(
+            "/fees/student-structures",
+            mapOf("student_id" to studentId, "academic_session_id" to sessionId),
+        ).jsonArray.map { it.jsonObject }
+
+    suspend fun saveStudentFeeStructure(body: JsonObject): JsonObject =
+        api.post(
+            "/fees/student-structures",
+            body,
+            idempotencyKey = java.util.UUID.randomUUID().toString(),
+        ).jsonObject
+
+    suspend fun feeConcessions(studentId: String, sessionId: String? = null): List<JsonObject> =
+        api.get(
+            "/fees/concessions",
+            mapOf("student_id" to studentId, "academic_session_id" to sessionId),
+        ).jsonArray.map { it.jsonObject }
+
+    suspend fun createFeeConcession(body: JsonObject): JsonObject =
+        api.post("/fees/concessions", body).jsonObject
+
+    suspend fun deactivateFeeConcession(id: String, reason: String): JsonObject =
+        api.post("/fees/concessions/$id/deactivate", buildJsonObject { put("reason", reason) }).jsonObject
+
+    suspend fun applyFeeAdjustment(body: JsonObject): JsonObject =
+        api.post("/fees/adjustments", body).jsonObject
+
+    suspend fun reverseFeeAdjustment(id: String, reason: String): JsonObject =
+        api.post("/fees/adjustments/$id/reverse", buildJsonObject { put("reason", reason) }).jsonObject
+
+    suspend fun updateFeePayment(id: String, body: JsonObject): JsonObject =
+        api.post(
+            "/fees/payments/$id/update",
+            body,
+            idempotencyKey = java.util.UUID.randomUUID().toString(),
+        ).jsonObject
+
+    suspend fun feeGateway(): JsonObject = api.get("/fees/gateway").jsonObject
+
+    suspend fun saveFeeGateway(body: JsonObject): JsonObject =
+        api.post("/fees/gateway", body).jsonObject
+
+    suspend fun feeOnlineStatus(): JsonObject = api.get("/fees/online/status").jsonObject
+
+    suspend fun createOnlineFeeOrder(body: JsonObject): JsonObject =
+        api.post("/fees/online/orders", body).jsonObject
+
+    suspend fun verifyOnlineFeePayment(body: JsonObject): JsonObject =
+        api.post("/fees/online/verify", body).jsonObject
 
     // --- Student Directory, Admissions & Bulk Imports ---
 

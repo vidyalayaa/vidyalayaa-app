@@ -1,5 +1,12 @@
 package com.vidyalayaa.app.ui.notifications
 
+import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -50,8 +57,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.vidyalayaa.app.AppContainer
 import com.vidyalayaa.app.data.model.Me
@@ -62,7 +71,11 @@ import com.vidyalayaa.app.data.model.nonBlank
 import com.vidyalayaa.app.data.model.obj
 import com.vidyalayaa.app.data.model.objects
 import com.vidyalayaa.app.data.model.string
+import com.vidyalayaa.app.push.NotificationBus
+import com.vidyalayaa.app.push.NotificationSyncWorker
 import com.vidyalayaa.app.push.PushRegistrar
+import com.vidyalayaa.app.push.formatNotificationContent
+import com.vidyalayaa.app.push.syncNotifications
 import com.vidyalayaa.app.ui.components.EmptyState
 import com.vidyalayaa.app.ui.components.ErrorState
 import com.vidyalayaa.app.ui.components.InlineLoading
@@ -73,6 +86,7 @@ import com.vidyalayaa.app.ui.components.SurfaceCard
 import com.vidyalayaa.app.ui.components.friendlyMessage
 import com.vidyalayaa.app.ui.components.isOffline
 import com.vidyalayaa.app.ui.resources.SelectField
+import com.vidyalayaa.app.ui.shell.normalizeRoute
 import com.vidyalayaa.app.ui.theme.brand
 import com.vidyalayaa.app.util.pretty
 import com.vidyalayaa.app.util.relativeTime
@@ -83,6 +97,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import java.time.Instant
+import java.time.OffsetDateTime
 
 private val NOTIFICATION_KINDS = listOf(
     "STUDENT_ARRIVED",
@@ -105,10 +121,152 @@ private val NOTIFICATION_ROLES = listOf(
     "student" to "Student",
 )
 
+/** Shared device notification permission, background sync & FCM registration card. */
+@Composable
+fun NotificationDeviceCard(
+    container: AppContainer,
+    me: Me,
+    busy: Boolean,
+    onBusyChange: (Boolean) -> Unit,
+    onNotice: (String) -> Unit,
+    onError: (String) -> Unit,
+) {
+    val palette = MaterialTheme.brand
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val schoolId = me.school?.schoolId.orEmpty()
+
+    var osPermitted by remember { mutableStateOf(PushRegistrar.hasOsNotificationPermission(context)) }
+    var deviceEnabled by remember(me.id, schoolId) {
+        mutableStateOf(container.settings.deviceNotificationsEnabled(me.id, schoolId))
+    }
+
+    fun activateNotifications() {
+        onBusyChange(true)
+        scope.launch {
+            runCatching {
+                container.settings.setDeviceNotificationsEnabled(me.id, schoolId, true)
+                deviceEnabled = true
+                NotificationSyncWorker.schedule(context)
+                val fcmSynced = if (container.push.available && me.can("notifications.push")) {
+                    container.push.registerIfPossible(me.id, schoolId)
+                } else false
+                if (me.can("notifications.read")) {
+                    syncNotifications(container, me, allowSystemBanner = false)
+                }
+                NotificationBus.emitUpdated()
+                fcmSynced
+            }.onSuccess { fcmSynced ->
+                osPermitted = PushRegistrar.hasOsNotificationPermission(context)
+                onNotice(
+                    when {
+                        fcmSynced -> "Notifications and Firebase push alerts enabled for this school."
+                        !container.push.available -> "In-app and background school notifications enabled on this device."
+                        else -> "Notifications enabled for this school on this device."
+                    },
+                )
+            }.onFailure { onError(it.friendlyMessage()) }
+            onBusyChange(false)
+        }
+    }
+
+    val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        osPermitted = granted && PushRegistrar.hasOsNotificationPermission(context)
+        if (granted) {
+            activateNotifications()
+        } else {
+            onError("Allow notifications in Android settings so school alerts appear in the notification bar.")
+        }
+    }
+
+    val settingsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        osPermitted = PushRegistrar.hasOsNotificationPermission(context)
+        if (osPermitted) {
+            activateNotifications()
+        }
+    }
+
+    fun openAndroidNotificationSettings() {
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        } else {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+        }
+        runCatching { settingsLauncher.launch(intent) }
+    }
+
+    SurfaceCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Notifications, contentDescription = null, tint = palette.accentInk)
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Notifications on this device", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    when {
+                        !osPermitted -> "System notification permission is off. Allow alerts so updates appear in your notification bar."
+                        !deviceEnabled -> "Device alerts are currently paused for this school."
+                        container.push.available -> "Receiving instant Firebase push notifications and live inbox updates."
+                        else -> "Receiving live school alerts and background sync notifications on this device."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.muted,
+                )
+            }
+            StatusBadge(
+                text = when {
+                    !osPermitted -> "OS BLOCKED"
+                    deviceEnabled -> "ACTIVE"
+                    else -> "PAUSED"
+                },
+                positive = osPermitted && deviceEnabled,
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(
+                enabled = !busy,
+                onClick = {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        androidx.core.content.ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                        android.content.pm.PackageManager.PERMISSION_GRANTED
+                    ) {
+                        permLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else if (!PushRegistrar.hasOsNotificationPermission(context)) {
+                        openAndroidNotificationSettings()
+                    } else {
+                        activateNotifications()
+                    }
+                },
+                modifier = Modifier.weight(1f),
+            ) { Text(if (!osPermitted) "Allow notifications" else "Enable notifications") }
+            if (!osPermitted) {
+                TextButton(enabled = !busy, onClick = { openAndroidNotificationSettings() }) {
+                    Text("Settings")
+                }
+            } else {
+                TextButton(
+                    enabled = !busy,
+                    onClick = {
+                        onBusyChange(true)
+                        scope.launch {
+                            container.settings.setDeviceNotificationsEnabled(me.id, schoolId, false)
+                            deviceEnabled = false
+                            NotificationSyncWorker.cancel(context)
+                            runCatching { container.push.unregister(me.id, schoolId) }
+                            NotificationBus.emitUpdated()
+                            onNotice("Notifications paused on this device.")
+                            onBusyChange(false)
+                        }
+                    },
+                ) { Text("Disable") }
+            }
+        }
+    }
+}
+
 @Composable
 fun NotificationsScreen(container: AppContainer, me: Me, nav: NavHostController) {
     val palette = MaterialTheme.brand
-    val scope = rememberCoroutineScope()
     val role = me.school?.role ?: me.role
     val manage = me.can("notifications.manage")
     val history = role in listOf("school_admin", "principal")
@@ -132,55 +290,14 @@ fun NotificationsScreen(container: AppContainer, me: Me, nav: NavHostController)
         )
 
         Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            // Device FCM push card matching Notifications.tsx
-            SurfaceCard {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.Notifications, contentDescription = null, tint = palette.accentInk)
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text("Notifications on this device", style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            if (container.push.available) "Receive instant push notifications through Firebase Cloud Messaging."
-                            else "Firebase messaging is unavailable in this build configuration.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.muted,
-                        )
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        enabled = !busy,
-                        onClick = {
-                            busy = true
-                            statusError = null
-                            scope.launch {
-                                runCatching { container.push.registerIfPossible() }
-                                    .onSuccess { ok ->
-                                        if (ok) statusNotice = "Device push notifications synced with this school."
-                                        else statusError = "Push notifications are unavailable or disabled on this device."
-                                    }
-                                    .onFailure { statusError = it.friendlyMessage() }
-                                busy = false
-                            }
-                        },
-                        modifier = Modifier.weight(1f),
-                    ) { Text("Enable notifications") }
-                    TextButton(
-                        enabled = !busy,
-                        onClick = {
-                            busy = true
-                            statusError = null
-                            scope.launch {
-                                runCatching { container.push.unregister() }
-                                    .onSuccess { statusNotice = "Notifications disabled on this device." }
-                                    .onFailure { statusError = it.friendlyMessage() }
-                                busy = false
-                            }
-                        },
-                    ) { Text("Disable") }
-                }
-            }
+            NotificationDeviceCard(
+                container = container,
+                me = me,
+                busy = busy,
+                onBusyChange = { busy = it },
+                onNotice = { statusError = null; statusNotice = it; refresh++ },
+                onError = { statusNotice = null; statusError = it },
+            )
 
             // Tabs strip
             val tabs = buildList {
@@ -241,6 +358,7 @@ fun NotificationsScreen(container: AppContainer, me: Me, nav: NavHostController)
                 )
                 else -> InboxTab(
                     container = container,
+                    me = me,
                     nav = nav,
                     refreshTrigger = refresh,
                     onRefresh = { refresh++ },
@@ -254,25 +372,43 @@ fun NotificationsScreen(container: AppContainer, me: Me, nav: NavHostController)
 @Composable
 private fun InboxTab(
     container: AppContainer,
+    me: Me,
     nav: NavHostController,
     refreshTrigger: Int,
     onRefresh: () -> Unit,
     onNotice: (String) -> Unit,
 ) {
     val palette = MaterialTheme.brand
-    val scope = rememberCoroutineScope()
+    val schoolId = me.school?.schoolId.orEmpty()
+    val notifTick by NotificationBus.updates.collectAsStateWithLifecycle()
+    var page by remember { mutableIntStateOf(1) }
+    val pageSize = 25
+    var total by remember { mutableIntStateOf(0) }
     var notifications by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
     var unreadOnly by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var offline by remember { mutableStateOf(false) }
 
-    LaunchedEffect(refreshTrigger) {
+    LaunchedEffect(refreshTrigger, page, notifTick, me.id, schoolId) {
+        if (!me.can("notifications.read")) {
+            notifications = emptyList()
+            total = 0
+            loading = false
+            return@LaunchedEffect
+        }
         loading = true
         error = null
         try {
-            val res = container.repo.notifications()
-            notifications = res.objects("data").ifEmpty { res.objects("notifications") }
+            val res = container.repo.notifications(
+                mapOf("page" to page.toString(), "page_size" to pageSize.toString()),
+            )
+            val rows = res.objects("data").ifEmpty { res.objects("notifications") }
+            notifications = rows
+            total = res.int("total") ?: rows.size
+            if (rows.isNotEmpty()) {
+                container.settings.recordNotifiedIds(me.id, schoolId, rows.mapNotNull { it.string("id") })
+            }
         } catch (e: Throwable) {
             offline = e.isOffline()
             error = e.friendlyMessage()
@@ -281,24 +417,34 @@ private fun InboxTab(
         }
     }
 
-    val unreadItems = notifications.filter { it.bool("read") != true && it.bool("is_read") != true }
+    fun isItemRead(item: JsonObject): Boolean {
+        val id = item.string("id").orEmpty()
+        val apiRead = item.bool("read") == true ||
+            item.bool("is_read") == true ||
+            !item.nonBlank("read_at").isNullOrBlank()
+        return apiRead || container.settings.isNotificationRead(me.id, schoolId, id, item.nonBlank("created_at"))
+    }
+
+    val unreadItems = notifications.filter { !isItemRead(it) }
     val visible = if (unreadOnly) unreadItems else notifications
 
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(!unreadOnly, { unreadOnly = false }, { Text("All (${notifications.size})") })
+            FilterChip(!unreadOnly, { unreadOnly = false }, { Text("All ($total)") })
             FilterChip(unreadOnly, { unreadOnly = true }, { Text("Unread (${unreadItems.size})") })
         }
         if (unreadItems.isNotEmpty()) {
             TextButton(onClick = {
-                scope.launch {
-                    unreadItems.forEach { n ->
-                        val nid = n.string("id") ?: return@forEach
-                        runCatching { container.repo.markNotificationRead(nid) }
+                val ids = unreadItems.mapNotNull { it.string("id") }
+                val latestMs = notifications.mapNotNull { item ->
+                    val raw = item.nonBlank("created_at") ?: return@mapNotNull null
+                    runCatching { Instant.parse(raw).toEpochMilli() }.getOrElse {
+                        runCatching { OffsetDateTime.parse(raw).toInstant().toEpochMilli() }.getOrNull()
                     }
-                    onNotice("All notifications marked as read.")
-                    onRefresh()
-                }
+                }.maxOrNull() ?: System.currentTimeMillis()
+                container.settings.markNotificationsRead(me.id, schoolId, ids, readUpToEpochMs = latestMs)
+                NotificationBus.emitUpdated()
+                onNotice("All notifications marked as read.")
             }) {
                 Icon(Icons.Filled.DoneAll, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
@@ -311,58 +457,64 @@ private fun InboxTab(
         loading -> InlineLoading()
         error != null -> ErrorState(error!!, offline) { onRefresh() }
         visible.isEmpty() -> EmptyState("All caught up", "You have no alerts matching this filter.")
-        else -> visible.forEach { item ->
-            val id = item.string("id").orEmpty()
-            val payload = item.obj("payload")
-            val title = item.nonBlank("title") ?: payload?.nonBlank("title") ?: "Notification"
-            val body = item.nonBlank("message") ?: item.nonBlank("body") ?: payload?.nonBlank("body").orEmpty()
-            val isRead = item.bool("read") == true || item.bool("is_read") == true
-            val time = item.nonBlank("created_at")
-            val type = item.nonBlank("kind") ?: item.nonBlank("type") ?: "ALERT"
-            val deepLink = payload?.nonBlank("link") ?: item.nonBlank("link")
+        else -> {
+            visible.forEach { item ->
+                val formatted = formatNotificationContent(item)
+                val isRead = isItemRead(item)
 
-            SurfaceCard(
-                onClick = {
-                    scope.launch {
-                        if (!isRead && id.isNotBlank()) {
-                            runCatching { container.repo.markNotificationRead(id) }
-                            onRefresh()
+                SurfaceCard(
+                    onClick = {
+                        if (!isRead && formatted.id.isNotBlank()) {
+                            container.settings.markNotificationsRead(me.id, schoolId, listOf(formatted.id))
+                            NotificationBus.emitUpdated()
                         }
-                        if (!deepLink.isNullOrBlank()) {
-                            val target = deepLink.trimStart('/').substringAfter("app/")
-                            if (target.isNotBlank()) runCatching { nav.navigate(target) }
+                        val target = normalizeRoute(formatted.link)
+                        if (!target.isNullOrBlank() && target != "notifications") {
+                            runCatching { nav.navigate(target) { launchSingleTop = true } }
+                        }
+                    },
+                ) {
+                    Row(verticalAlignment = Alignment.Top) {
+                        Box(
+                            Modifier
+                                .padding(top = 6.dp)
+                                .size(9.dp)
+                                .clip(CircleShape)
+                                .background(if (!isRead) palette.accentInk else palette.line),
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    formatted.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = if (isRead) FontWeight.Normal else FontWeight.Bold,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                StatusBadge(formatted.kind.pretty(), roleBadge = true)
+                            }
+                            if (formatted.body.isNotBlank()) {
+                                Spacer(Modifier.height(4.dp))
+                                Text(formatted.body, style = MaterialTheme.typography.bodyMedium, color = if (isRead) palette.muted else palette.ink)
+                            }
+                            if (!formatted.createdAt.isNullOrBlank()) {
+                                Spacer(Modifier.height(6.dp))
+                                Text(relativeTime(formatted.createdAt), style = MaterialTheme.typography.labelSmall, color = palette.muted)
+                            }
                         }
                     }
-                },
-            ) {
-                Row(verticalAlignment = Alignment.Top) {
-                    Box(
-                        Modifier
-                            .padding(top = 6.dp)
-                            .size(9.dp)
-                            .clip(CircleShape)
-                            .background(if (!isRead) palette.accentInk else palette.line),
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                title,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = if (isRead) FontWeight.Normal else FontWeight.Bold,
-                                modifier = Modifier.weight(1f),
-                            )
-                            StatusBadge(type.pretty(), roleBadge = true)
-                        }
-                        if (body.isNotBlank()) {
-                            Spacer(Modifier.height(4.dp))
-                            Text(body, style = MaterialTheme.typography.bodyMedium, color = if (isRead) palette.muted else palette.ink)
-                        }
-                        if (!time.isNullOrBlank()) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(relativeTime(time), style = MaterialTheme.typography.labelSmall, color = palette.muted)
-                        }
-                    }
+                }
+            }
+
+            if (total > pageSize || page > 1) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    OutlinedButton(enabled = page > 1, onClick = { page -= 1 }) { Text("Previous") }
+                    Text("Page $page · $total records", style = MaterialTheme.typography.labelSmall, color = palette.muted)
+                    OutlinedButton(enabled = page * pageSize < total, onClick = { page += 1 }) { Text("Next") }
                 }
             }
         }
@@ -470,9 +622,19 @@ private fun ComposeNotificationTab(
                 }
             }
         }
+        val recipientValid = audience == "ALL" ||
+            (audience == "ROLES" && selectedRoles.isNotEmpty()) ||
+            (audience == "MEMBERS" && selectedIds.isNotEmpty())
+        if (!recipientValid) {
+            Text(
+                text = if (audience == "ROLES") "Select at least one recipient role." else "Select at least one member.",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.muted,
+            )
+        }
         Spacer(Modifier.height(10.dp))
         Button(
-            enabled = !busy && title.isNotBlank() && body.isNotBlank(),
+            enabled = !busy && title.isNotBlank() && body.isNotBlank() && recipientValid,
             onClick = {
                 busy = true
                 scope.launch {
@@ -577,6 +739,9 @@ private fun SchoolHistoryTab(
     var kind by remember { mutableStateOf("") }
     var status by remember { mutableStateOf("") }
     var detailsMessageId by remember { mutableStateOf<String?>(null) }
+    var page by remember { mutableIntStateOf(1) }
+    val pageSize = 25
+    var total by remember { mutableIntStateOf(0) }
     var messages by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
     var deliveries by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
@@ -585,20 +750,25 @@ private fun SchoolHistoryTab(
     var reasonText by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
 
-    LaunchedEffect(refreshTrigger, kind, status, detailsMessageId) {
+    LaunchedEffect(refreshTrigger, kind, status, detailsMessageId, page) {
         loading = true
         error = null
         try {
             if (detailsMessageId != null) {
-                deliveries = container.repo.notificationDeliveries(detailsMessageId!!).objects("data")
+                val res = container.repo.notificationDeliveries(detailsMessageId!!)
+                deliveries = res.objects("data")
+                total = res.int("total") ?: deliveries.size
             } else {
-                messages = container.repo.notificationHistory(
+                val res = container.repo.notificationHistory(
                     buildMap {
                         if (kind.isNotBlank()) put("kind", kind)
                         if (status.isNotBlank()) put("status", status)
-                        put("page_size", "50")
+                        put("page", page.toString())
+                        put("page_size", pageSize.toString())
                     },
-                ).objects("data")
+                )
+                messages = res.objects("data")
+                total = res.int("total") ?: messages.size
             }
         } catch (e: Throwable) {
             error = e.friendlyMessage()
@@ -608,7 +778,7 @@ private fun SchoolHistoryTab(
     }
 
     if (detailsMessageId != null) {
-        OutlinedButton(onClick = { detailsMessageId = null }) { Text("Back to school history") }
+        OutlinedButton(onClick = { detailsMessageId = null; page = 1 }) { Text("Back to school history") }
     } else {
         SurfaceCard {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -618,7 +788,7 @@ private fun SchoolHistoryTab(
                         value = kind,
                         options = listOf("") + NOTIFICATION_KINDS,
                         labels = (listOf("") + NOTIFICATION_KINDS).associateWith { if (it.isBlank()) "All types" else it.pretty() },
-                        onChange = { kind = it },
+                        onChange = { kind = it; page = 1 },
                     )
                 }
                 Box(Modifier.weight(1f)) {
@@ -628,7 +798,7 @@ private fun SchoolHistoryTab(
                         value = status,
                         options = statuses,
                         labels = statuses.associateWith { if (it.isBlank()) "All" else it.pretty() },
-                        onChange = { status = it },
+                        onChange = { status = it; page = 1 },
                     )
                 }
             }
@@ -640,48 +810,63 @@ private fun SchoolHistoryTab(
         loading -> InlineLoading()
         error != null -> ErrorState(error!!, false) { onNotice("Refreshed.") }
         list.isEmpty() -> EmptyState("No delivery records found")
-        else -> list.forEach { n ->
-            val id = n.string("id").orEmpty()
-            val payload = n.obj("payload")
-            val msgTitle = n.nonBlank("title") ?: payload?.nonBlank("title") ?: (n.nonBlank("full_name") ?: "Delivery")
-            val msgStatus = n.nonBlank("status") ?: ""
-            val lastErr = n.nonBlank("last_error")
-            SurfaceCard(
-                onClick = if (detailsMessageId == null && id.isNotBlank()) ({ detailsMessageId = id }) else null,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(msgTitle, style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            listOfNotNull(
-                                n.nonBlank("kind")?.pretty(),
-                                n.nonBlank("channel"),
-                                n.int("recipients")?.let { "$it recipients" },
-                                n.int("accepted")?.let { "$it accepted" },
-                                n.int("failed")?.takeIf { it > 0 }?.let { "$it failed" },
-                            ).joinToString(" · "),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.muted,
+        else -> {
+            list.forEach { n ->
+                val id = n.string("id").orEmpty()
+                val formatted = formatNotificationContent(n)
+                val msgTitle = if (detailsMessageId != null) {
+                    n.nonBlank("full_name") ?: n.nonBlank("email") ?: formatted.title
+                } else formatted.title
+                val msgStatus = n.nonBlank("status") ?: ""
+                val lastErr = n.nonBlank("last_error")
+                SurfaceCard(
+                    onClick = if (detailsMessageId == null && id.isNotBlank()) ({ detailsMessageId = id; page = 1 }) else null,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(msgTitle, style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                listOfNotNull(
+                                    n.nonBlank("kind")?.pretty(),
+                                    n.nonBlank("channel"),
+                                    n.int("recipients")?.let { "$it recipients" },
+                                    n.int("accepted")?.let { "$it accepted" },
+                                    n.int("failed")?.takeIf { it > 0 }?.let { "$it failed" },
+                                ).joinToString(" · "),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.muted,
+                            )
+                            lastErr?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = palette.dangerInk) }
+                        }
+                        StatusBadge(msgStatus.pretty(), positive = msgStatus in listOf("COMPLETED", "ACCEPTED", "DELIVERED"))
+                    }
+                    if (manage && detailsMessageId == null && msgStatus in listOf("PENDING", "QUEUED")) {
+                        Spacer(Modifier.height(6.dp))
+                        OutlinedButton(onClick = { reasonAction = Triple("Cancel pending notification", id, true); reasonText = "" }) {
+                            Text("Cancel queued")
+                        }
+                    }
+                    val canRetry = manage && detailsMessageId != null && (
+                        msgStatus in listOf("FAILED", "DEAD") ||
+                            (msgStatus == "SUPPRESSED" && lastErr in listOf("NO_ENABLED_DEVICE", "SCHOOL_POLICY_DISABLED"))
                         )
-                        lastErr?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = palette.dangerInk) }
-                    }
-                    StatusBadge(msgStatus.pretty(), positive = msgStatus in listOf("COMPLETED", "ACCEPTED", "DELIVERED"))
-                }
-                if (manage && detailsMessageId == null && msgStatus in listOf("PENDING", "QUEUED")) {
-                    Spacer(Modifier.height(6.dp))
-                    OutlinedButton(onClick = { reasonAction = Triple("Cancel pending notification", id, true); reasonText = "" }) {
-                        Text("Cancel queued")
+                    if (canRetry) {
+                        Spacer(Modifier.height(6.dp))
+                        OutlinedButton(onClick = { reasonAction = Triple("Retry delivery", id, false); reasonText = "" }) {
+                            Text("Retry delivery")
+                        }
                     }
                 }
-                val canRetry = manage && detailsMessageId != null && (
-                    msgStatus in listOf("FAILED", "DEAD") ||
-                        (msgStatus == "SUPPRESSED" && lastErr in listOf("NO_ENABLED_DEVICE", "SCHOOL_POLICY_DISABLED"))
-                    )
-                if (canRetry) {
-                    Spacer(Modifier.height(6.dp))
-                    OutlinedButton(onClick = { reasonAction = Triple("Retry delivery", id, false); reasonText = "" }) {
-                        Text("Retry delivery")
-                    }
+            }
+            if (detailsMessageId == null && (total > pageSize || page > 1)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    OutlinedButton(enabled = page > 1, onClick = { page -= 1 }) { Text("Previous") }
+                    Text("Page $page · $total records", style = MaterialTheme.typography.labelSmall, color = palette.muted)
+                    OutlinedButton(enabled = page * pageSize < total, onClick = { page += 1 }) { Text("Next") }
                 }
             }
         }

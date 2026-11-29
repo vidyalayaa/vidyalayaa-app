@@ -8,8 +8,8 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import androidx.activity.compose.BackHandler
 import androidx.browser.customtabs.CustomTabsIntent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -18,13 +18,17 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -35,19 +39,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Mail
-import androidx.compose.material.icons.filled.Radio
-import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -74,7 +75,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -83,6 +87,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -175,10 +181,20 @@ fun GoogleLogo(modifier: Modifier = Modifier.size(20.dp)) {
     )
 }
 
+/** Active authentication sub-view rendered inside the single-page login shell. */
+internal enum class LoginMode {
+    PASSWORD,
+    RECOVERY,
+    OTP,
+}
+
+internal fun initialLoginMode(startRecovery: Boolean): LoginMode =
+    if (startRecovery) LoginMode.RECOVERY else LoginMode.PASSWORD
+
 /**
  * Matches D:\AI\vidyalayaa\apps\web\src\features\auth\Login.tsx + EmailSignIn.tsx.
- * All password sign-in, OTP email sign-in, password recovery, Turnstile challenge,
- * and native Google sign-in run directly inside the app without redirecting to the website.
+ * Fits cleanly on a single non-scrolling mobile screen while keeping Turnstile, Google Sign-In,
+ * email/password, recovery, and email OTP fully inside the app.
  */
 @Composable
 fun LoginScreen(
@@ -194,6 +210,8 @@ fun LoginScreen(
     val palette = MaterialTheme.brand
     val context = LocalContext.current
     val view = LocalView.current
+    val density = LocalDensity.current
+    val focusManager = LocalFocusManager.current
     val scope = rememberCoroutineScope()
     val scroll = rememberScrollState()
 
@@ -216,7 +234,7 @@ fun LoginScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var visible by remember { mutableStateOf(false) }
-    var recovery by remember(startRecovery) { mutableStateOf(startRecovery) }
+    var mode by remember(startRecovery) { mutableStateOf(initialLoginMode(startRecovery)) }
     var busy by remember { mutableStateOf(false) }
     var googleBusy by remember { mutableStateOf(false) }
     var googleError by remember { mutableStateOf<String?>(null) }
@@ -238,8 +256,7 @@ fun LoginScreen(
         }
     }
 
-    // Email link / OTP expandable state matching EmailSignIn.tsx
-    var otpExpanded by remember { mutableStateOf(false) }
+    // Email link / OTP view state matching EmailSignIn.tsx
     var otpEmail by remember { mutableStateOf("") }
     var otpSent by remember { mutableStateOf(false) }
     var otpCode by remember { mutableStateOf("") }
@@ -249,6 +266,25 @@ fun LoginScreen(
     var otpChallengeCounter by remember { mutableIntStateOf(0) }
 
     var showSupportDialog by remember { mutableStateOf(false) }
+
+    fun switchMode(target: LoginMode) {
+        captchaToken = null
+        challengeCounter += 1
+        otpCaptchaToken = null
+        otpChallengeCounter += 1
+        error = null
+        message = null
+        googleError = null
+        otpError = null
+        if (target == LoginMode.OTP && otpEmail.isBlank() && email.isNotBlank()) {
+            otpEmail = email
+        }
+        mode = target
+    }
+
+    BackHandler(enabled = mode != LoginMode.PASSWORD) {
+        switchMode(LoginMode.PASSWORD)
+    }
 
     if (showSupportDialog) {
         SupportContactDialog(onDismiss = { showSupportDialog = false })
@@ -517,609 +553,706 @@ fun LoginScreen(
         }
     }
 
-    Column(
+    val imeOpen = WindowInsets.ime.getBottom(density) > 0
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(palette.surface)
             .navigationBarsPadding()
-            .verticalScroll(scroll)
             .imePadding(),
     ) {
-        // 1. Lime Story Header matching .login-story in styles.css
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(palette.hero)
-                .statusBarsPadding()
-                .padding(horizontal = 24.dp, vertical = 20.dp),
-        ) {
-            // Subtle concentric rings + tilted 'v.' decoration matching .login-decoration
-            Canvas(
-                modifier = Modifier
-                    .matchParentSize(),
-            ) {
-                val center = Offset(size.width * 0.92f, size.height * 0.96f)
-                val ringColor = palette.heroLine.copy(alpha = 0.45f)
-                drawCircle(ringColor, radius = 155.dp.toPx(), center = center, style = Stroke(1.dp.toPx()))
-                drawCircle(ringColor, radius = 115.dp.toPx(), center = center, style = Stroke(1.dp.toPx()))
-                drawCircle(ringColor, radius = 75.dp.toPx(), center = center, style = Stroke(1.dp.toPx()))
-            }
-
-            Column(Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    BrandMark(
-                        size = 36.dp,
-                        textSize = 23.sp,
-                        onHeroBackground = true,
-                        modifier = Modifier.clickable { onExplore() },
-                    )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        ThemeToggleButton(
-                            themeMode = themeMode,
-                            onChangeTheme = onThemeChange,
-                            tint = palette.heroInk,
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        Surface(
-                            onClick = onExplore,
-                            shape = RoundedCornerShape(10.dp),
-                            color = palette.action,
-                            contentColor = palette.onAction,
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text("Explore", style = MaterialTheme.typography.labelMedium)
-                                Spacer(Modifier.width(4.dp))
-                                Icon(
-                                    Icons.AutoMirrored.Filled.ArrowForward,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(13.dp),
-                                )
-                            }
-                        }
-                    }
-                }
-
-                Spacer(Modifier.height(26.dp))
-
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = Color.Transparent,
-                    border = BorderStroke(1.dp, palette.heroLine),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Default.School,
-                            contentDescription = null,
-                            tint = palette.heroMuted,
-                            modifier = Modifier.size(13.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            text = "FOR THE PEOPLE WHO MAKE A SCHOOL",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 9.sp,
-                                letterSpacing = 1.sp,
-                                fontWeight = FontWeight.SemiBold,
-                            ),
-                            color = palette.heroMuted,
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(14.dp))
-
-                Text(
-                    text = "Less scattered.\nMore connected.",
-                    style = MaterialTheme.typography.displaySmall.copy(
-                        fontSize = 36.sp,
-                        lineHeight = 38.sp,
-                        fontWeight = FontWeight.Medium,
-                        letterSpacing = (-1.6).sp,
-                    ),
-                    color = palette.heroInk,
-                )
-
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    text = "A thoughtful home for your school's everyday.\nStudents, staff, and families. Together.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.heroMuted,
-                    lineHeight = 20.sp,
-                )
-
-                Spacer(Modifier.height(18.dp))
-                listOf(
-                    Icons.Default.CheckCircle to "Every school day, accounted for.",
-                    Icons.Default.Radio to "Every campus, connected.",
-                    Icons.Default.Shield to "Every record, protected.",
-                ).forEach { (icon, text) ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(vertical = 3.dp),
-                    ) {
-                        Icon(icon, contentDescription = null, tint = palette.heroMuted, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(10.dp))
-                        Text(text, style = MaterialTheme.typography.bodySmall, color = palette.heroMuted)
-                    }
-                }
-
-                Spacer(Modifier.height(18.dp))
-                Text(
-                    text = "A connected school. A calmer day.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.heroMuted,
-                )
-            }
-        }
-
-        // 2. Form Section matching .login-form-area & .login-form-box
+        val viewportHeight = maxHeight
+        // Keep the login page non-scrolling by default; allow scroll only when IME or accessibility scaling overflows.
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 28.dp),
+                .verticalScroll(state = scroll, enabled = imeOpen || scroll.maxValue > 0)
+                .heightIn(min = viewportHeight),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(
-                text = "YOUR SCHOOL, IN SYNC",
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 9.sp,
-                    letterSpacing = 1.7.sp,
-                    fontWeight = FontWeight.SemiBold,
-                ),
-                color = palette.muted,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = if (recovery) "Let’s get you back in." else "Good to see you.",
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontSize = 30.sp,
-                    fontWeight = FontWeight.Medium,
-                    letterSpacing = (-1.0).sp,
-                ),
-                color = palette.ink,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = if (recovery) {
-                    "We’ll send a secure link to reset your password."
-                } else {
-                    "Sign in to your Vidyalayaa workspace."
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.muted,
-            )
-
-            Spacer(Modifier.height(20.dp))
-
-            if (!recovery) {
-                // Inline Cloudflare Turnstile matching AuthChallenge.tsx
-                InlineTurnstileChallenge(
-                    challengeKey = challengeCounter,
-                    onToken = { captchaToken = it },
-                )
-
-                Spacer(Modifier.height(14.dp))
-
-                // Continue with Google (above email form, matching Login.tsx)
-                OutlinedButton(
-                    onClick = { signInGoogle() },
-                    enabled = !googleBusy && !busy,
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, palette.lineStrong),
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
-                ) {
-                    GoogleLogo(modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(10.dp))
-                    Text(
-                        if (googleBusy) "Connecting to Google…" else "Continue with Google",
-                        fontWeight = FontWeight.SemiBold,
-                        color = palette.ink,
-                    )
-                }
-
-                if (googleError != null) {
-                    Spacer(Modifier.height(10.dp))
-                    Surface(
-                        color = palette.dangerSoft,
-                        border = BorderStroke(1.dp, palette.dangerLine),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(
-                            googleError!!,
-                            color = palette.dangerInk,
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(12.dp),
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(18.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(Modifier.weight(1f).height(1.dp).background(palette.line))
-                    Text(
-                        text = "Or sign in with email",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.muted,
-                        modifier = Modifier.padding(horizontal = 12.dp),
-                    )
-                    Box(Modifier.weight(1f).height(1.dp).background(palette.line))
-                }
-
-                Spacer(Modifier.height(18.dp))
-            }
-
-            Text(
-                text = "Email address",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.textSecondary,
-            )
-            Spacer(Modifier.height(6.dp))
-            OutlinedTextField(
-                value = email,
-                onValueChange = { email = it; error = null; message = null },
-                placeholder = { Text("you@yourschool.edu") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Email,
-                    imeAction = if (recovery) ImeAction.Done else ImeAction.Next,
-                ),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            if (!recovery) {
-                Spacer(Modifier.height(16.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = "Password",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = palette.textSecondary,
-                    )
-                    Text(
-                        text = "Forgot password?",
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            textDecoration = TextDecoration.Underline,
-                        ),
-                        color = palette.ink,
-                        modifier = Modifier.clickable {
-                            captchaToken = null
-                            challengeCounter += 1
-                            error = null
-                            message = null
-                            recovery = true
-                        },
-                    )
-                }
-                Spacer(Modifier.height(6.dp))
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = { password = it; error = null },
-                    placeholder = { Text("Enter your password") },
-                    singleLine = true,
-                    visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-                    trailingIcon = {
-                        IconButton(onClick = { visible = !visible }) {
-                            Icon(
-                                if (visible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                                contentDescription = if (visible) "Hide password" else "Show password",
-                            )
-                        }
-                    },
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            } else {
-                Spacer(Modifier.height(16.dp))
-                InlineTurnstileChallenge(
-                    challengeKey = challengeCounter,
-                    onToken = { captchaToken = it },
-                )
-            }
-
-            if (error != null) {
-                Spacer(Modifier.height(12.dp))
-                Surface(
-                    color = palette.dangerSoft,
-                    border = BorderStroke(1.dp, palette.dangerLine),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        error!!,
-                        color = palette.dangerInk,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(12.dp),
-                    )
-                }
-            }
-
-            if (message != null) {
-                Spacer(Modifier.height(12.dp))
-                Surface(
-                    color = palette.successSoft,
-                    border = BorderStroke(1.dp, palette.successLine),
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        message!!,
-                        color = palette.successInk,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(12.dp),
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(18.dp))
-
-            Button(
-                onClick = {
-                    if (recovery) submitRecovery() else submitPassword()
-                },
-                enabled = !busy && !(recovery && cooldownSeconds > 0),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = palette.accent,
-                    contentColor = palette.onAccent,
-                ),
-                modifier = Modifier.fillMaxWidth().height(50.dp),
+            // 1. Lime Story Header matching .login-story + .login-decoration
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(palette.hero)
+                    .clipToBounds(),
             ) {
-                if (busy) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
-                        strokeWidth = 2.dp,
-                        color = palette.onAccent,
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text("Please wait…", fontWeight = FontWeight.SemiBold)
-                } else {
+                LoginHeroDecoration(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .offset(x = 18.dp, y = 20.dp)
+                        .size(152.dp),
+                )
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .padding(horizontal = 20.dp, vertical = 10.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BrandMark(
+                            size = 30.dp,
+                            textSize = 19.sp,
+                            onHeroBackground = true,
+                            modifier = Modifier.clickable { onExplore() },
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            ThemeToggleButton(
+                                themeMode = themeMode,
+                                onChangeTheme = onThemeChange,
+                                tint = palette.heroInk,
+                            )
+                            Spacer(Modifier.width(2.dp))
+                            Surface(
+                                onClick = onExplore,
+                                shape = RoundedCornerShape(10.dp),
+                                color = palette.action,
+                                contentColor = palette.onAction,
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text("Explore", style = MaterialTheme.typography.labelMedium)
+                                    Spacer(Modifier.width(4.dp))
+                                    Icon(
+                                        Icons.AutoMirrored.Filled.ArrowForward,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(12.dp),
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(6.dp))
+
                     Text(
-                        text = when {
-                            recovery && cooldownSeconds > 0 -> "Send again in ${cooldownSeconds}s"
-                            recovery -> "Send recovery link"
-                            else -> "Sign in"
-                        },
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp,
+                        text = "Less scattered.\nMore connected.",
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontSize = 23.sp,
+                            lineHeight = 25.sp,
+                            fontWeight = FontWeight.Medium,
+                            letterSpacing = (-1.0).sp,
+                        ),
+                        color = palette.heroInk,
+                        modifier = Modifier.padding(end = 92.dp),
                     )
-                    Spacer(Modifier.width(8.dp))
-                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
+
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        text = "Students, staff, and families. Together.",
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp, lineHeight = 15.sp),
+                        color = palette.heroMuted,
+                        modifier = Modifier.padding(end = 92.dp),
+                    )
                 }
             }
 
-            if (recovery) {
-                Spacer(Modifier.height(12.dp))
+            // 2. Single-Page Form Section matching .login-form-area & .login-form-box
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+            ) {
                 Text(
-                    text = "Back to sign in",
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        textDecoration = TextDecoration.Underline,
+                    text = "YOUR SCHOOL, IN SYNC",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 9.sp,
+                        letterSpacing = 1.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    ),
+                    color = palette.muted,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = when (mode) {
+                        LoginMode.PASSWORD -> "Good to see you."
+                        LoginMode.RECOVERY -> "Let’s get you back in."
+                        LoginMode.OTP -> "Check your inbox."
+                    },
+                    style = MaterialTheme.typography.headlineSmall.copy(
+                        fontSize = 22.sp,
+                        lineHeight = 24.sp,
+                        fontWeight = FontWeight.Medium,
+                        letterSpacing = (-0.8).sp,
                     ),
                     color = palette.ink,
-                    modifier = Modifier
-                        .clickable {
-                            captchaToken = null
-                            challengeCounter += 1
-                            error = null
-                            message = null
-                            recovery = false
-                        }
-                        .padding(vertical = 4.dp),
                 )
-            } else {
-                Spacer(Modifier.height(18.dp))
+                Text(
+                    text = when (mode) {
+                        LoginMode.PASSWORD -> "Sign in to your Vidyalayaa workspace."
+                        LoginMode.RECOVERY -> "We’ll send a secure link to reset your password."
+                        LoginMode.OTP -> "Sign in with an email link or one-time code."
+                    },
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp, lineHeight = 15.sp),
+                    color = palette.muted,
+                )
 
-                // Expandable "Sign in with an email link or code" matching EmailSignIn.tsx
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = palette.surface,
-                    border = BorderStroke(1.dp, palette.line),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(Modifier.padding(16.dp)) {
+                Spacer(Modifier.height(8.dp))
+
+                when (mode) {
+                    LoginMode.PASSWORD -> {
+                        InlineTurnstileChallenge(
+                            challengeKey = challengeCounter,
+                            onToken = { captchaToken = it },
+                            compact = true,
+                        )
+
+                        Spacer(Modifier.height(6.dp))
+
+                        OutlinedButton(
+                            onClick = { signInGoogle() },
+                            enabled = !googleBusy && !busy,
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, palette.lineStrong),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                            modifier = Modifier.fillMaxWidth().height(42.dp),
+                        ) {
+                            GoogleLogo(modifier = Modifier.size(17.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                if (googleBusy) "Connecting to Google…" else "Continue with Google",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = palette.ink,
+                            )
+                        }
+
+                        googleError?.let {
+                            Spacer(Modifier.height(6.dp))
+                            AuthFeedbackBanner(it, isError = true)
+                        }
+
+                        Spacer(Modifier.height(6.dp))
+
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    otpExpanded = !otpExpanded
-                                    if (!otpExpanded) otpCaptchaToken = null
-                                },
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(Modifier.weight(1f).height(1.dp).background(palette.line))
+                            Text(
+                                text = "Or sign in with email",
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
+                                color = palette.muted,
+                                modifier = Modifier.padding(horizontal = 10.dp),
+                            )
+                            Box(Modifier.weight(1f).height(1.dp).background(palette.line))
+                        }
+
+                        Spacer(Modifier.height(6.dp))
+
+                        Text(
+                            text = "Email address",
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
+                            color = palette.textSecondary,
+                        )
+                        Spacer(Modifier.height(3.dp))
+                        CompactAuthField(
+                            value = email,
+                            onValueChange = { email = it; error = null; message = null },
+                            placeholder = "you@yourschool.edu",
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Email,
+                                imeAction = ImeAction.Next,
+                            ),
+                            keyboardActions = KeyboardActions(
+                                onNext = { focusManager.moveFocus(FocusDirection.Down) },
+                            ),
+                        )
+
+                        Spacer(Modifier.height(6.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "Sign in with an email link or code",
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = palette.ink,
+                                text = "Password",
+                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
+                                color = palette.textSecondary,
                             )
-                            Icon(
-                                if (otpExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                contentDescription = null,
-                                tint = palette.muted,
+                            Text(
+                                text = "Forgot password?",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    textDecoration = TextDecoration.Underline,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                color = palette.ink,
+                                modifier = Modifier.clickable { switchMode(LoginMode.RECOVERY) },
                             )
                         }
-
-                        AnimatedVisibility(visible = otpExpanded) {
-                            Column(Modifier.padding(top = 14.dp)) {
-                                Text(
-                                    text = "Email for sign-in link",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = palette.textSecondary,
+                        Spacer(Modifier.height(3.dp))
+                        CompactAuthField(
+                            value = password,
+                            onValueChange = { password = it; error = null },
+                            placeholder = "Enter your password",
+                            visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Password,
+                                imeAction = ImeAction.Done,
+                            ),
+                            keyboardActions = KeyboardActions(
+                                onDone = {
+                                    focusManager.clearFocus()
+                                    submitPassword()
+                                },
+                            ),
+                            trailingContent = {
+                                Icon(
+                                    imageVector = if (visible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                                    contentDescription = if (visible) "Hide password" else "Show password",
+                                    tint = palette.muted,
+                                    modifier = Modifier
+                                        .size(18.dp)
+                                        .clickable { visible = !visible },
                                 )
-                                Spacer(Modifier.height(6.dp))
-                                OutlinedTextField(
-                                    value = otpEmail,
-                                    onValueChange = {
-                                        otpEmail = it
-                                        if (otpSent) {
-                                            otpCaptchaToken = null
-                                            otpChallengeCounter += 1
-                                        }
-                                        otpSent = false
-                                        otpError = null
+                            },
+                        )
+
+                        error?.let {
+                            Spacer(Modifier.height(6.dp))
+                            AuthFeedbackBanner(it, isError = true)
+                        }
+                        message?.let {
+                            Spacer(Modifier.height(6.dp))
+                            AuthFeedbackBanner(it, isError = false)
+                        }
+
+                        Spacer(Modifier.height(8.dp))
+
+                        Button(
+                            onClick = { submitPassword() },
+                            enabled = !busy && !googleBusy,
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = palette.accent,
+                                contentColor = palette.onAccent,
+                            ),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+                            modifier = Modifier.fillMaxWidth().height(44.dp),
+                        ) {
+                            if (busy) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(16.dp),
+                                    strokeWidth = 2.dp,
+                                    color = palette.onAccent,
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text("Please wait…", fontWeight = FontWeight.SemiBold)
+                            } else {
+                                Text("Sign in", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                                Spacer(Modifier.width(6.dp))
+                                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(15.dp))
+                            }
+                        }
+
+                        Spacer(Modifier.height(6.dp))
+
+                        OutlinedButton(
+                            onClick = { switchMode(LoginMode.OTP) },
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, palette.line),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                            modifier = Modifier.fillMaxWidth().height(38.dp),
+                        ) {
+                            Icon(Icons.Filled.Mail, contentDescription = null, modifier = Modifier.size(15.dp), tint = palette.muted)
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "Sign in with an email link or code",
+                                style = MaterialTheme.typography.labelLarge.copy(fontSize = 12.5.sp),
+                                fontWeight = FontWeight.Medium,
+                                color = palette.ink,
+                            )
+                        }
+                    }
+
+                    LoginMode.RECOVERY -> {
+                        Text(
+                            text = "Email address",
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
+                            color = palette.textSecondary,
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        CompactAuthField(
+                            value = email,
+                            onValueChange = { email = it; error = null; message = null },
+                            placeholder = "you@yourschool.edu",
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Email,
+                                imeAction = ImeAction.Done,
+                            ),
+                            keyboardActions = KeyboardActions(
+                                onDone = {
+                                    focusManager.clearFocus()
+                                    submitRecovery()
+                                },
+                            ),
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        InlineTurnstileChallenge(
+                            challengeKey = challengeCounter,
+                            onToken = { captchaToken = it },
+                            compact = true,
+                        )
+                        error?.let {
+                            Spacer(Modifier.height(8.dp))
+                            AuthFeedbackBanner(it, isError = true)
+                        }
+                        message?.let {
+                            Spacer(Modifier.height(8.dp))
+                            AuthFeedbackBanner(it, isError = false)
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        Button(
+                            onClick = { submitRecovery() },
+                            enabled = !busy && cooldownSeconds == 0,
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = palette.accent,
+                                contentColor = palette.onAccent,
+                            ),
+                            modifier = Modifier.fillMaxWidth().height(44.dp),
+                        ) {
+                            Text(
+                                text = if (cooldownSeconds > 0) "Send again in ${cooldownSeconds}s" else "Send recovery link",
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(
+                            onClick = { switchMode(LoginMode.PASSWORD) },
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, palette.line),
+                            modifier = Modifier.fillMaxWidth().height(40.dp),
+                        ) {
+                            Text("Back to password sign in", color = palette.ink)
+                        }
+                    }
+
+                    LoginMode.OTP -> {
+                        Text(
+                            text = "Email for sign-in link",
+                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
+                            color = palette.textSecondary,
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        CompactAuthField(
+                            value = otpEmail,
+                            onValueChange = {
+                                otpEmail = it
+                                if (otpSent) {
+                                    otpCaptchaToken = null
+                                    otpChallengeCounter += 1
+                                }
+                                otpSent = false
+                                otpError = null
+                            },
+                            enabled = !otpBusy,
+                            placeholder = "you@yourschool.edu",
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Email,
+                                imeAction = if (otpSent) ImeAction.Next else ImeAction.Done,
+                            ),
+                        )
+                        if (otpSent) {
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = "If eligible, a sign-in email has been requested. Open its link or enter the code below.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.muted,
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = "Email sign-in code",
+                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
+                                color = palette.textSecondary,
+                            )
+                            Spacer(Modifier.height(3.dp))
+                            CompactAuthField(
+                                value = otpCode,
+                                onValueChange = { value -> otpCode = value.filter(Char::isDigit).take(10) },
+                                enabled = !otpBusy,
+                                placeholder = "Enter verification code",
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Number,
+                                    imeAction = ImeAction.Done,
+                                ),
+                                keyboardActions = KeyboardActions(
+                                    onDone = {
+                                        focusManager.clearFocus()
+                                        verifyOtp()
                                     },
-                                    enabled = !otpBusy,
-                                    singleLine = true,
-                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                                    shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-
-                                if (otpSent) {
-                                    Spacer(Modifier.height(10.dp))
-                                    Text(
-                                        text = "If this account is eligible, a sign-in email has been requested. Open its link or enter its one-time code below.",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.muted,
-                                    )
-                                    Spacer(Modifier.height(10.dp))
-                                    Text(
-                                        text = "Email sign-in code",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = palette.textSecondary,
-                                    )
-                                    Spacer(Modifier.height(6.dp))
-                                    OutlinedTextField(
-                                        value = otpCode,
-                                        onValueChange = { value -> otpCode = value.filter(Char::isDigit).take(10) },
-                                        enabled = !otpBusy,
-                                        singleLine = true,
-                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                        shape = RoundedCornerShape(10.dp),
-                                        modifier = Modifier.fillMaxWidth(),
-                                    )
-                                }
-
-                                if (otpError != null) {
-                                    Spacer(Modifier.height(8.dp))
-                                    Text(otpError!!, color = palette.dangerInk, style = MaterialTheme.typography.bodySmall)
-                                }
-
-                                Spacer(Modifier.height(12.dp))
-                                InlineTurnstileChallenge(
-                                    challengeKey = otpChallengeCounter,
-                                    onToken = { otpCaptchaToken = it },
-                                )
-                                Spacer(Modifier.height(12.dp))
-
+                                ),
+                            )
+                        }
+                        otpError?.let {
+                            Spacer(Modifier.height(6.dp))
+                            AuthFeedbackBanner(it, isError = true)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        InlineTurnstileChallenge(
+                            challengeKey = otpChallengeCounter,
+                            onToken = { otpCaptchaToken = it },
+                            compact = true,
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Button(
+                            onClick = { if (!otpSent) sendOtp() else verifyOtp() },
+                            enabled = !otpBusy && (otpSent || cooldownSeconds == 0),
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = palette.accent,
+                                contentColor = palette.onAccent,
+                            ),
+                            modifier = Modifier.fillMaxWidth().height(44.dp),
+                        ) {
+                            Text(
+                                when {
+                                    otpBusy -> "Please wait…"
+                                    otpSent -> "Verify sign-in code"
+                                    else -> "Send sign-in email"
+                                },
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                        if (cooldownSeconds > 0) {
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "You can request another email in ${cooldownSeconds}s.",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.muted,
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (otpSent) {
                                 OutlinedButton(
-                                    onClick = { if (!otpSent) sendOtp() else verifyOtp() },
-                                    enabled = !otpBusy && (otpSent || cooldownSeconds == 0),
+                                    onClick = {
+                                        otpSent = false
+                                        otpCode = ""
+                                        otpError = null
+                                        otpCaptchaToken = null
+                                        otpChallengeCounter += 1
+                                    },
+                                    enabled = !otpBusy && cooldownSeconds == 0,
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier.weight(1f).height(40.dp),
                                 ) {
-                                    Text(
-                                        when {
-                                            otpBusy -> "Please wait…"
-                                            otpSent -> "Verify sign-in code"
-                                            else -> "Send sign-in email"
-                                        },
-                                    )
+                                    Text("New email", maxLines = 1)
                                 }
-
-                                if (cooldownSeconds > 0) {
-                                    Spacer(Modifier.height(6.dp))
-                                    Text(
-                                        "You can request another email in ${cooldownSeconds}s.",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = palette.muted,
-                                    )
-                                }
-                                if (otpSent) {
-                                    TextButton(
-                                        onClick = {
-                                            otpSent = false
-                                            otpCode = ""
-                                            otpError = null
-                                            otpCaptchaToken = null
-                                            otpChallengeCounter += 1
-                                        },
-                                        enabled = !otpBusy && cooldownSeconds == 0,
-                                    ) {
-                                        Text("Request a new email")
-                                    }
-                                }
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    "School access still requires an invitation and your assigned role.",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.muted,
-                                )
+                            }
+                            OutlinedButton(
+                                onClick = { switchMode(LoginMode.PASSWORD) },
+                                shape = RoundedCornerShape(10.dp),
+                                border = BorderStroke(1.dp, palette.line),
+                                modifier = Modifier.weight(1f).height(40.dp),
+                            ) {
+                                Text("Back to sign in", color = palette.ink, maxLines = 1)
                             }
                         }
                     }
                 }
             }
 
-            Spacer(Modifier.height(24.dp))
-
+            // 3. Compact pinned footer inside single-page viewport
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 2.dp, bottom = 10.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 Text(
                     "Need an account? Contact your school administrator.",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                     color = palette.muted,
                     textAlign = TextAlign.Center,
                 )
-                TextButton(onClick = onExplore) {
-                    Text(
-                        "Explore Vidyalayaa",
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            textDecoration = TextDecoration.Underline,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(13.dp))
-                }
-                TextButton(onClick = { showSupportDialog = true }) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable { onExplore() }
+                            .padding(horizontal = 6.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "Explore Vidyalayaa",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                textDecoration = TextDecoration.Underline,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            color = palette.ink,
+                        )
+                        Spacer(Modifier.width(3.dp))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            modifier = Modifier.size(11.dp),
+                            tint = palette.ink,
+                        )
+                    }
+                    Text("·", style = MaterialTheme.typography.labelSmall, color = palette.muted)
                     Text(
                         "Get help with Vidyalayaa",
-                        style = MaterialTheme.typography.bodySmall.copy(
+                        style = MaterialTheme.typography.labelSmall.copy(
                             textDecoration = TextDecoration.Underline,
                             fontWeight = FontWeight.Medium,
                         ),
+                        color = palette.ink,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable { showSupportDialog = true }
+                            .padding(horizontal = 6.dp, vertical = 3.dp),
+                    )
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    Icon(Icons.Default.Shield, contentDescription = null, tint = palette.muted, modifier = Modifier.size(12.dp))
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        "Your school. Your data. Securely connected.",
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                        color = palette.muted,
                     )
                 }
             }
+        }
+    }
+}
 
-            Spacer(Modifier.height(12.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
+@Composable
+private fun LoginHeroDecoration(modifier: Modifier = Modifier) {
+    val palette = MaterialTheme.brand
+    Box(
+        modifier = modifier,
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val ringColor = palette.heroLine.copy(alpha = 0.6f)
+            val stroke = Stroke(1.2.dp.toPx())
+            drawCircle(ringColor, radius = 74.dp.toPx(), center = center, style = stroke)
+            drawCircle(ringColor, radius = 53.dp.toPx(), center = center, style = stroke)
+            drawCircle(ringColor, radius = 32.dp.toPx(), center = center, style = stroke)
+        }
+        Text(
+            text = "v.",
+            style = MaterialTheme.typography.displayMedium.copy(
+                fontSize = 52.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = (-5).sp,
+            ),
+            color = palette.heroMuted.copy(alpha = 0.45f),
+            modifier = Modifier
+                .rotate(-12f)
+                .offset(x = (-2).dp, y = (-3).dp),
+        )
+    }
+}
+
+@Composable
+private fun CompactAuthField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    trailingContent: (@Composable () -> Unit)? = null,
+) {
+    val palette = MaterialTheme.brand
+    var focused by remember { mutableStateOf(false) }
+    val borderColor = if (focused) palette.ink else palette.lineStrong
+    val borderWidth = if (focused) 1.4.dp else 1.dp
+
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = Color.Transparent,
+        border = BorderStroke(borderWidth, borderColor),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(42.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier.weight(1f),
+                contentAlignment = Alignment.CenterStart,
             ) {
-                Icon(Icons.Default.Shield, contentDescription = null, tint = palette.muted, modifier = Modifier.size(14.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    "Your school. Your data. Securely connected.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.muted,
+                if (value.isEmpty()) {
+                    Text(
+                        text = placeholder,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.5.sp),
+                        color = palette.muted,
+                        maxLines = 1,
+                    )
+                }
+                BasicTextField(
+                    value = value,
+                    onValueChange = onValueChange,
+                    enabled = enabled,
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(
+                        fontSize = 13.5.sp,
+                        color = palette.ink,
+                    ),
+                    cursorBrush = SolidColor(palette.accentInk),
+                    visualTransformation = visualTransformation,
+                    keyboardOptions = keyboardOptions,
+                    keyboardActions = keyboardActions,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onFocusChanged { focused = it.isFocused },
                 )
             }
+            if (trailingContent != null) {
+                Spacer(Modifier.width(8.dp))
+                trailingContent()
+            }
         }
+    }
+}
+
+@Composable
+private fun AuthFeedbackBanner(
+    text: String,
+    isError: Boolean,
+) {
+    val palette = MaterialTheme.brand
+    Surface(
+        color = if (isError) palette.dangerSoft else palette.successSoft,
+        border = BorderStroke(1.dp, if (isError) palette.dangerLine else palette.successLine),
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            text = text,
+            color = if (isError) palette.dangerInk else palette.successInk,
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+        )
     }
 }
 

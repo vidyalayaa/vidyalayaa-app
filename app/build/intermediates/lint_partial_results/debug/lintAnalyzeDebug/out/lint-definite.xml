@@ -470,17 +470,17 @@
             priority="0">
             <range
                 file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                startOffset="7724"
-                endOffset="7765"/>
+                startOffset="8007"
+                endOffset="8048"/>
         </fix-replace>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-            line="169"
+            line="175"
             column="16"
-            startOffset="7724"
-            endLine="169"
+            startOffset="8007"
+            endLine="175"
             endColumn="24"
-            endOffset="7732"/>
+            endOffset="8015"/>
     </incident>
 
     <incident
@@ -546,27 +546,27 @@
         <fix-data conditional="true"/>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/MainActivity.kt"
-            line="124"
+            line="150"
             column="21"
-            startOffset="4574"
-            endLine="124"
+            startOffset="5729"
+            endLine="150"
             endColumn="67"
-            endOffset="4620"/>
+            endOffset="5775"/>
     </incident>
 
     <incident
         id="ObsoleteSdkInt"
         severity="warning"
-        message="Unnecessary; `SDK_INT` is never &lt; 26">
-        <fix-data conditional="false"/>
+        message="Unnecessary; `SDK_INT` is always >= 26">
+        <fix-data conditional="true"/>
         <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
-            line="90"
-            column="17"
-            startOffset="3309"
-            endLine="90"
-            endColumn="62"
-            endOffset="3354"/>
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/notifications/NotificationsScreens.kt"
+            line="190"
+            column="26"
+            startOffset="7894"
+            endLine="190"
+            endColumn="72"
+            endOffset="7940"/>
     </incident>
 
     <incident
@@ -652,17 +652,17 @@
             priority="0">
             <range
                 file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                startOffset="83214"
-                endOffset="83272"/>
+                startOffset="90101"
+                endOffset="90159"/>
         </fix-replace>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-            line="1907"
+            line="2040"
             column="19"
-            startOffset="83214"
-            endLine="1907"
+            startOffset="90101"
+            endLine="2040"
             endColumn="77"
-            endOffset="83272"/>
+            endOffset="90159"/>
     </incident>
 
     <incident
@@ -681,17 +681,17 @@
             priority="0">
             <range
                 file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                startOffset="83365"
-                endOffset="83465"/>
+                startOffset="90252"
+                endOffset="90352"/>
         </fix-replace>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-            line="1910"
+            line="2043"
             column="17"
-            startOffset="83365"
-            endLine="1910"
+            startOffset="90252"
+            endLine="2043"
             endColumn="117"
-            endOffset="83465"/>
+            endOffset="90352"/>
     </incident>
 
     <incident
@@ -710,17 +710,17 @@
             priority="0">
             <range
                 file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                startOffset="83816"
-                endOffset="83830"/>
+                startOffset="90703"
+                endOffset="90717"/>
         </fix-replace>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-            line="1924"
+            line="2057"
             column="45"
-            startOffset="83816"
-            endLine="1924"
+            startOffset="90703"
+            endLine="2057"
             endColumn="59"
-            endOffset="83830"/>
+            endOffset="90717"/>
     </incident>
 
     <incident
@@ -739,17 +739,17 @@
             priority="0">
             <range
                 file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                startOffset="83911"
-                endOffset="83925"/>
+                startOffset="90798"
+                endOffset="90812"/>
         </fix-replace>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-            line="1926"
+            line="2059"
             column="57"
-            startOffset="83911"
-            endLine="1926"
+            startOffset="90798"
+            endLine="2059"
             endColumn="71"
-            endOffset="83925"/>
+            endOffset="90812"/>
     </incident>
 
     <incident
@@ -855,17 +855,17 @@
             priority="0">
             <range
                 file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/MainActivity.kt"
-                startOffset="3118"
-                endOffset="3155"/>
+                startOffset="4273"
+                endOffset="4310"/>
         </fix-replace>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/MainActivity.kt"
-            line="89"
+            line="115"
             column="38"
-            startOffset="3118"
-            endLine="89"
+            startOffset="4273"
+            endLine="115"
             endColumn="75"
-            endOffset="3155"/>
+            endOffset="4310"/>
     </incident>
 
     <incident
@@ -877,53 +877,24 @@
             family="Replace with the toUri extension function"
             robot="true"
             independent="true"
-            oldString="android.net.Uri.parse(resolved)"
-            replacement="resolved.toUri()"
+            oldString="Uri.parse(base)"
+            replacement="base.toUri()"
             reformat="value"
             imports="androidx.core.net.toUri"
             priority="0">
             <range
                 file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
-                startOffset="5668"
-                endOffset="5699"/>
+                startOffset="6839"
+                endOffset="6854"/>
         </fix-replace>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
-            line="136"
-            column="24"
-            startOffset="5668"
-            endLine="136"
-            endColumn="55"
-            endOffset="5699"/>
-    </incident>
-
-    <incident
-        id="UseKtx"
-        severity="warning"
-        message="Use the KTX extension function `String.toUri` instead?">
-        <fix-replace
-            description="Replace with the toUri extension function"
-            family="Replace with the toUri extension function"
-            robot="true"
-            independent="true"
-            oldString="android.net.Uri.parse(resolved)"
-            replacement="resolved.toUri()"
-            reformat="value"
-            imports="androidx.core.net.toUri"
-            priority="0">
-            <range
-                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
-                startOffset="5668"
-                endOffset="5699"/>
-        </fix-replace>
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
-            line="136"
-            column="24"
-            startOffset="5668"
-            endLine="136"
-            endColumn="55"
-            endOffset="5699"/>
+            line="158"
+            column="18"
+            startOffset="6839"
+            endLine="158"
+            endColumn="33"
+            endOffset="6854"/>
     </incident>
 
     <incident
@@ -935,24 +906,24 @@
             family="Replace with the toColorInt extension function"
             robot="true"
             independent="true"
-            oldString="android.graphics.Color.parseColor(&quot;#14201A&quot;)"
-            replacement="&quot;#14201A&quot;.toColorInt()"
+            oldString="android.graphics.Color.parseColor(&quot;#47651B&quot;)"
+            replacement="&quot;#47651B&quot;.toColorInt()"
             reformat="value"
             imports="androidx.core.graphics.toColorInt"
             priority="0">
             <range
                 file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
-                startOffset="6099"
-                endOffset="6143"/>
+                startOffset="16058"
+                endOffset="16102"/>
         </fix-replace>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
-            line="147"
-            column="23"
-            startOffset="6099"
-            endLine="147"
-            endColumn="67"
-            endOffset="6143"/>
+            line="384"
+            column="27"
+            startOffset="16058"
+            endLine="384"
+            endColumn="71"
+            endOffset="16102"/>
     </incident>
 
     <incident
@@ -1689,6 +1660,18 @@
             robot="true"
             independent="true">
             <fix-replace
+                description="Delete &quot;val editor = &quot;"
+                robot="true"
+                independent="true"
+                oldString="val editor = "
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="6709"
+                    endOffset="6722"/>
+            </fix-replace>
+            <fix-replace
                 description="Replace with edit"
                 robot="true"
                 independent="true"
@@ -1699,8 +1682,8 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6574"
-                    endOffset="6579"/>
+                    startOffset="6728"
+                    endOffset="6733"/>
             </fix-replace>
             <fix-replace
                 description="Replace with  {"
@@ -1711,42 +1694,78 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6579"
-                    endOffset="6580"/>
+                    startOffset="6733"
+                    endOffset="6734"/>
             </fix-replace>
             <fix-replace
-                description="Delete &quot;.&quot;"
+                description="Delete &quot;editor.&quot;"
                 robot="true"
                 independent="true"
-                oldString="."
+                oldString="editor."
                 replacement=""
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6580"
-                    endOffset="6581"/>
+                    startOffset="6769"
+                    endOffset="6776"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;editor.&quot;"
+                robot="true"
+                independent="true"
+                oldString="editor."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="6826"
+                    endOffset="6833"/>
             </fix-replace>
             <fix-replace
                 description="Replace with }"
                 robot="true"
                 independent="true"
-                oldString=".apply()"
+                oldString="editor.apply()"
                 replacement="}"
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6633"
-                    endOffset="6641"/>
+                    startOffset="6887"
+                    endOffset="6901"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="6735"
+                    endOffset="6735"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="6813"
+                    endOffset="6813"/>
             </fix-replace>
         </fix-composite>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-            line="171"
-            column="9"
-            startOffset="6568"
-            endLine="171"
-            endColumn="21"
-            endOffset="6580"/>
+            line="174"
+            column="22"
+            startOffset="6722"
+            endLine="174"
+            endColumn="34"
+            endOffset="6734"/>
     </incident>
 
     <incident
@@ -1759,158 +1778,664 @@
             robot="true"
             independent="true">
             <fix-replace
-                description="Replace with edit"
+                description="Delete &quot;val editor = &quot;"
                 robot="true"
                 independent="true"
-                oldString="edit("
-                replacement="edit"
-                reformat="value"
-                imports="androidx.core.content.edit"
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6691"
-                    endOffset="6696"/>
-            </fix-replace>
-            <fix-replace
-                description="Replace with  {"
-                robot="true"
-                independent="true"
-                oldString=")"
-                replacement=" {"
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6696"
-                    endOffset="6697"/>
-            </fix-replace>
-            <fix-replace
-                description="Delete &quot;.&quot;"
-                robot="true"
-                independent="true"
-                oldString="."
+                oldString="val editor = "
                 replacement=""
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6710"
-                    endOffset="6711"/>
-            </fix-replace>
-            <fix-replace
-                description="Replace with }"
-                robot="true"
-                independent="true"
-                oldString=".apply()"
-                replacement="}"
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6782"
-                    endOffset="6790"/>
-            </fix-replace>
-            <fix-replace
-                description="Replace with     "
-                robot="true"
-                independent="true"
-                oldString=""
-                replacement="    "
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6698"
-                    endOffset="6698"/>
-            </fix-replace>
-            <fix-replace
-                description="Replace with     "
-                robot="true"
-                independent="true"
-                oldString=""
-                replacement="    "
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6731"
-                    endOffset="6731"/>
-            </fix-replace>
-        </fix-composite>
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-            line="175"
-            column="9"
-            startOffset="6685"
-            endLine="175"
-            endColumn="21"
-            endOffset="6697"/>
-    </incident>
-
-    <incident
-        id="UseKtx"
-        severity="warning"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?">
-        <fix-composite
-            description="Replace with the edit extension function"
-            family="Replace with the edit extension function"
-            robot="true"
-            independent="true">
-            <fix-replace
-                description="Replace with edit"
-                robot="true"
-                independent="true"
-                oldString="edit("
-                replacement="edit"
-                reformat="value"
-                imports="androidx.core.content.edit"
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6915"
-                    endOffset="6920"/>
-            </fix-replace>
-            <fix-replace
-                description="Replace with  {"
-                robot="true"
-                independent="true"
-                oldString=")"
-                replacement=" {"
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6920"
-                    endOffset="6921"/>
-            </fix-replace>
-            <fix-replace
-                description="Delete &quot;.&quot;"
-                robot="true"
-                independent="true"
-                oldString="."
-                replacement=""
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6921"
-                    endOffset="6922"/>
-            </fix-replace>
-            <fix-replace
-                description="Replace with }"
-                robot="true"
-                independent="true"
-                oldString=".apply()"
-                replacement="}"
-                priority="0">
-                <range
-                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-                    startOffset="6957"
+                    startOffset="6952"
                     endOffset="6965"/>
             </fix-replace>
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="6971"
+                    endOffset="6976"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="6976"
+                    endOffset="6977"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with this"
+                robot="true"
+                independent="true"
+                oldString="editor"
+                replacement="this"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="7073"
+                    endOffset="7079"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString="editor.apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="7097"
+                    endOffset="7111"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="7004"
+                    endOffset="7004"/>
+            </fix-replace>
         </fix-composite>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
-            line="183"
+            line="181"
+            column="22"
+            startOffset="6965"
+            endLine="181"
+            endColumn="34"
+            endOffset="6977"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="7508"
+                    endOffset="7513"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="7513"
+                    endOffset="7514"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;.&quot;"
+                robot="true"
+                independent="true"
+                oldString="."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="7514"
+                    endOffset="7515"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString=".apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="7569"
+                    endOffset="7577"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+            line="193"
+            column="9"
+            startOffset="7502"
+            endLine="193"
+            endColumn="21"
+            endOffset="7514"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Delete &quot;val editor = &quot;"
+                robot="true"
+                independent="true"
+                oldString="val editor = "
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8519"
+                    endOffset="8532"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8538"
+                    endOffset="8543"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8543"
+                    endOffset="8544"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;editor.&quot;"
+                robot="true"
+                independent="true"
+                oldString="editor."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8754"
+                    endOffset="8761"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString="editor.apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8857"
+                    endOffset="8871"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8598"
+                    endOffset="8598"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8637"
+                    endOffset="8637"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8696"
+                    endOffset="8696"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8738"
+                    endOffset="8738"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8825"
+                    endOffset="8825"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="8839"
+                    endOffset="8839"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+            line="218"
+            column="22"
+            startOffset="8532"
+            endLine="218"
+            endColumn="34"
+            endOffset="8544"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10118"
+                    endOffset="10123"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10123"
+                    endOffset="10124"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;.&quot;"
+                robot="true"
+                independent="true"
+                oldString="."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10137"
+                    endOffset="10138"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString=".apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10291"
+                    endOffset="10299"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10125"
+                    endOffset="10125"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10189"
+                    endOffset="10189"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+            line="252"
+            column="9"
+            startOffset="10112"
+            endLine="252"
+            endColumn="21"
+            endOffset="10124"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10779"
+                    endOffset="10784"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10784"
+                    endOffset="10785"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;.&quot;"
+                robot="true"
+                independent="true"
+                oldString="."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10785"
+                    endOffset="10786"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString=".apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10838"
+                    endOffset="10846"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+            line="267"
+            column="9"
+            startOffset="10773"
+            endLine="267"
+            endColumn="21"
+            endOffset="10785"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Delete &quot;val editor = &quot;"
+                robot="true"
+                independent="true"
+                oldString="val editor = "
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10890"
+                    endOffset="10903"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10909"
+                    endOffset="10914"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10914"
+                    endOffset="10915"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with this"
+                robot="true"
+                independent="true"
+                oldString="editor"
+                replacement="this"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="11057"
+                    endOffset="11063"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString="editor.apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="11081"
+                    endOffset="11095"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10916"
+                    endOffset="10916"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10949"
+                    endOffset="10949"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with     "
+                robot="true"
+                independent="true"
+                oldString=""
+                replacement="    "
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="10988"
+                    endOffset="10988"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+            line="271"
+            column="22"
+            startOffset="10903"
+            endLine="271"
+            endColumn="34"
+            endOffset="10915"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="11220"
+                    endOffset="11225"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="11225"
+                    endOffset="11226"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;.&quot;"
+                robot="true"
+                independent="true"
+                oldString="."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="11226"
+                    endOffset="11227"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString=".apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+                    startOffset="11262"
+                    endOffset="11270"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/data/local/SecureStore.kt"
+            line="280"
             column="32"
-            startOffset="6909"
-            endLine="183"
+            startOffset="11214"
+            endLine="280"
             endColumn="44"
-            endOffset="6921"/>
+            endOffset="11226"/>
     </incident>
 
 </incidents>

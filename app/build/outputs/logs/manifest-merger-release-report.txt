@@ -352,9 +352,9 @@ ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
 	android:name
 		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
 meta-data#com.google.firebase.messaging.default_notification_channel_id
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:50
+ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:49
 	android:value
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-47
+		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-46
 	android:name
 		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:69:13-89
 meta-data#com.google.firebase.messaging.default_notification_icon

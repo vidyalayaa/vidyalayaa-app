@@ -164,6 +164,102 @@ class AppSettings(context: Context) {
         get() = prefs.getString("push_token_hash", null)
         set(value) = prefs.edit().putString("push_token_hash", value).apply()
 
+    fun pushRegistrationHash(userId: String, schoolId: String): String? {
+        if (userId.isBlank() || schoolId.isBlank()) return null
+        return prefs.getString("push_reg:$userId:$schoolId", null)
+    }
+
+    fun setPushRegistrationHash(userId: String, schoolId: String, hash: String?) {
+        if (userId.isBlank() || schoolId.isBlank()) return
+        val editor = prefs.edit()
+        if (hash.isNullOrBlank()) editor.remove("push_reg:$userId:$schoolId")
+        else editor.putString("push_reg:$userId:$schoolId", hash)
+        editor.apply()
+    }
+
+    fun clearPushRegistrations() {
+        val editor = prefs.edit().remove("push_token_hash")
+        prefs.all.keys.filter { it.startsWith("push_reg:") }.forEach(editor::remove)
+        editor.apply()
+    }
+
+    fun deviceNotificationsEnabled(userId: String, schoolId: String): Boolean {
+        if (userId.isBlank() || schoolId.isBlank()) return true
+        return prefs.getBoolean("notif_enabled:$userId:$schoolId", true)
+    }
+
+    fun setDeviceNotificationsEnabled(userId: String, schoolId: String, enabled: Boolean) {
+        if (userId.isBlank() || schoolId.isBlank()) return
+        prefs.edit().putBoolean("notif_enabled:$userId:$schoolId", enabled).apply()
+    }
+
+    fun readNotificationIds(userId: String, schoolId: String): Set<String> {
+        if (userId.isBlank() || schoolId.isBlank()) return emptySet()
+        return prefs.getStringSet("notif_read:$userId:$schoolId", emptySet())?.toSet() ?: emptySet()
+    }
+
+    fun readBeforeEpochMs(userId: String, schoolId: String): Long {
+        if (userId.isBlank() || schoolId.isBlank()) return 0L
+        return prefs.getLong("notif_read_before:$userId:$schoolId", 0L)
+    }
+
+    fun markNotificationsRead(
+        userId: String,
+        schoolId: String,
+        ids: Collection<String>,
+        readUpToEpochMs: Long? = null,
+    ) {
+        if (userId.isBlank() || schoolId.isBlank()) return
+        val existing = readNotificationIds(userId, schoolId).toMutableList()
+        ids.filter { it.isNotBlank() }.forEach { id ->
+            if (id !in existing) existing += id
+        }
+        val capped = existing.takeLast(400).toSet()
+        val editor = prefs.edit().putStringSet("notif_read:$userId:$schoolId", capped)
+        if (readUpToEpochMs != null) {
+            val prev = readBeforeEpochMs(userId, schoolId)
+            if (readUpToEpochMs > prev) {
+                editor.putLong("notif_read_before:$userId:$schoolId", readUpToEpochMs)
+            }
+        }
+        editor.apply()
+    }
+
+    fun isNotificationRead(userId: String, schoolId: String, id: String, createdAtIso: String?): Boolean {
+        if (id.isNotBlank() && id in readNotificationIds(userId, schoolId)) return true
+        val cutoff = readBeforeEpochMs(userId, schoolId)
+        if (cutoff <= 0L || createdAtIso.isNullOrBlank()) return false
+        val createdMs = parseEpochMs(createdAtIso) ?: return false
+        return createdMs <= cutoff
+    }
+
+    fun notificationsSeeded(userId: String, schoolId: String): Boolean {
+        if (userId.isBlank() || schoolId.isBlank()) return false
+        return prefs.getBoolean("notif_seeded:$userId:$schoolId", false)
+    }
+
+    fun notifiedIds(userId: String, schoolId: String): Set<String> {
+        if (userId.isBlank() || schoolId.isBlank()) return emptySet()
+        return prefs.getStringSet("notif_seen:$userId:$schoolId", emptySet())?.toSet() ?: emptySet()
+    }
+
+    fun recordNotifiedIds(userId: String, schoolId: String, ids: Collection<String>) {
+        if (userId.isBlank() || schoolId.isBlank()) return
+        val existing = notifiedIds(userId, schoolId).toMutableList()
+        ids.filter { it.isNotBlank() }.forEach { id ->
+            if (id !in existing) existing += id
+        }
+        prefs.edit()
+            .putBoolean("notif_seeded:$userId:$schoolId", true)
+            .putStringSet("notif_seen:$userId:$schoolId", existing.takeLast(400).toSet())
+            .apply()
+    }
+
+    private fun parseEpochMs(iso: String): Long? =
+        runCatching { java.time.Instant.parse(iso).toEpochMilli() }.getOrElse {
+            runCatching { java.time.OffsetDateTime.parse(iso).toInstant().toEpochMilli() }.getOrNull()
+        }
+
     fun parentChild(userId: String, schoolId: String): String =
         prefs.getString("parent_child:$userId:$schoolId", "").orEmpty()
 
@@ -172,10 +268,11 @@ class AppSettings(context: Context) {
     }
 
     fun resetForSignOut() {
-        prefs.edit()
+        val editor = prefs.edit()
             .remove("school_id")
             .remove("push_token_hash")
-            .apply()
+        prefs.all.keys.filter { it.startsWith("push_reg:") }.forEach(editor::remove)
+        editor.apply()
     }
 
     fun onboardingSeen(): Boolean = prefs.getBoolean("onboarding_seen", false)

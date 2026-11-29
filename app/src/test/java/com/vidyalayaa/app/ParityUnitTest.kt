@@ -8,7 +8,14 @@ import com.vidyalayaa.app.data.repo.RESOURCE_ORDER
 import com.vidyalayaa.app.data.repo.RESOURCE_SPECS
 import com.vidyalayaa.app.data.repo.RETIRABLE_RESOURCES
 import com.vidyalayaa.app.files.FileStore
+import com.vidyalayaa.app.push.NotificationBus
+import com.vidyalayaa.app.push.evaluateNotificationDelta
+import com.vidyalayaa.app.push.formatNotificationContent
+import com.vidyalayaa.app.ui.auth.LoginMode
+import com.vidyalayaa.app.ui.auth.initialLoginMode
 import com.vidyalayaa.app.ui.resources.buildResourceBody
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonObject
 import com.vidyalayaa.app.ui.shell.buildBottomTabs
 import com.vidyalayaa.app.ui.shell.buildDrawerEntries
 import com.vidyalayaa.app.ui.shell.normalizeRoute
@@ -333,5 +340,165 @@ class ParityUnitTest {
             creating = true,
         )
         assertEquals("3", ttBody["weekday"]?.jsonPrimitive?.contentOrNull)
+    }
+
+    @Test
+    fun loginModeInitializesRecoveryOrPasswordCleanly() {
+        assertEquals(LoginMode.PASSWORD, initialLoginMode(startRecovery = false))
+        assertEquals(LoginMode.RECOVERY, initialLoginMode(startRecovery = true))
+        assertEquals(setOf(LoginMode.PASSWORD, LoginMode.RECOVERY, LoginMode.OTP), LoginMode.entries.toSet())
+    }
+
+    @Test
+    fun notificationFormatterHandlesNestedPayloadAndFlatParentRows() {
+        val custom = kotlinx.serialization.json.buildJsonObject {
+            put("id", "notif-1")
+            put("kind", "CUSTOM")
+            put("created_at", "2026-11-28T09:00:00Z")
+            putJsonObject("payload") {
+                put("title", "Unit Test Timetable")
+                put("body", "Mathematics exam starts at 9:00 AM.")
+                put("link", "/academics/exams")
+            }
+        }
+        val formattedCustom = formatNotificationContent(custom)
+        assertEquals("notif-1", formattedCustom.id)
+        assertEquals("Unit Test Timetable", formattedCustom.title)
+        assertEquals("Mathematics exam starts at 9:00 AM.", formattedCustom.body)
+        assertEquals("CUSTOM", formattedCustom.kind)
+        assertEquals("2026-11-28T09:00:00Z", formattedCustom.createdAt)
+        assertEquals("/academics/exams", formattedCustom.link)
+
+        val arrivalLate = kotlinx.serialization.json.buildJsonObject {
+            put("id", "notif-2")
+            put("kind", "STUDENT_ARRIVED")
+            put("attendance_status", "LATE")
+        }
+        val formattedArrival = formatNotificationContent(arrivalLate)
+        assertEquals("Student arrival", formattedArrival.title)
+        assertEquals("Checked in at school (late).", formattedArrival.body)
+
+        val feeReminder = kotlinx.serialization.json.buildJsonObject {
+            put("id", "notif-3")
+            put("kind", "FEE_REMINDER")
+            put("fee_type", "Tuition")
+            put("amount_due", 5000.0)
+            put("amount_paid", 2000.0)
+            put("currency", "INR")
+            put("due_on", "2026-12-05")
+            put("link", "/fees")
+        }
+        val formattedFee = formatNotificationContent(feeReminder)
+        assertEquals("Tuition fee reminder", formattedFee.title)
+        org.junit.Assert.assertTrue(formattedFee.body.contains("due on 2026-12-05"))
+        org.junit.Assert.assertTrue(formattedFee.body.contains("3,000"))
+        assertEquals("/fees", formattedFee.link)
+
+        val announcement = kotlinx.serialization.json.buildJsonObject {
+            put("id", "notif-4")
+            put("kind", "ANNOUNCEMENT")
+            put("title", "Winter Break Notice")
+            put("body", "School closes on Friday.")
+            put("link", "resource/announcements")
+        }
+        val formattedAnnouncement = formatNotificationContent(announcement)
+        assertEquals("Winter Break Notice", formattedAnnouncement.title)
+        assertEquals("School closes on Friday.", formattedAnnouncement.body)
+        assertEquals("ANNOUNCEMENT", formattedAnnouncement.kind)
+        assertEquals("resource/announcements", formattedAnnouncement.link)
+    }
+
+    @Test
+    fun notificationDeltaSeedsWithoutAlertsAndNotifiesOnlyUnseenUnreadRows() {
+        val items = listOf(
+            kotlinx.serialization.json.buildJsonObject {
+                put("id", "n1")
+                put("kind", "CUSTOM")
+                putJsonObject("payload") {
+                    put("title", "First")
+                    put("body", "First body")
+                }
+            },
+            kotlinx.serialization.json.buildJsonObject {
+                put("id", "n2")
+                put("kind", "CUSTOM")
+                putJsonObject("payload") {
+                    put("title", "Second")
+                    put("body", "Second body")
+                }
+            },
+            kotlinx.serialization.json.buildJsonObject {
+                put("id", "n3")
+                put("kind", "CUSTOM")
+                putJsonObject("payload") {
+                    put("title", "Third")
+                    put("body", "Third body")
+                }
+            },
+        )
+        val isRead = { obj: kotlinx.serialization.json.JsonObject ->
+            obj["id"]?.jsonPrimitive?.contentOrNull == "n2"
+        }
+
+        val initial = evaluateNotificationDelta(
+            items = items,
+            isRead = isRead,
+            alreadySeeded = false,
+            seenIds = emptySet(),
+        )
+        assertEquals(2, initial.unreadCount)
+        assertEquals(0, initial.newAlerts.size)
+        assertEquals(listOf("n1", "n2", "n3"), initial.totalFetchedIds)
+
+        val incremental = evaluateNotificationDelta(
+            items = items,
+            isRead = isRead,
+            alreadySeeded = true,
+            seenIds = setOf("n1"),
+        )
+        assertEquals(2, incremental.unreadCount)
+        assertEquals(listOf("n3"), incremental.newAlerts.map { it.id })
+        assertEquals("Third", incremental.newAlerts.single().title)
+    }
+
+    @Test
+    fun notificationBusIncrementsMonotonically() {
+        val before = NotificationBus.updates.value
+        NotificationBus.emitUpdated()
+        val afterFirst = NotificationBus.updates.value
+        NotificationBus.emitUpdated()
+        val afterSecond = NotificationBus.updates.value
+        org.junit.Assert.assertTrue(afterFirst > before)
+        org.junit.Assert.assertTrue(afterSecond > afterFirst)
+    }
+
+    @Test
+    fun feePaymentReceivedNotificationFormatsCleanly() {
+        val item = buildJsonObject {
+            put("id", "pay-notif-1")
+            put("kind", "FEE_PAYMENT_RECEIVED")
+            put("created_at", "2026-11-29T10:00:00Z")
+            putJsonObject("payload") {
+                put("receipt_no", "ONL-1001")
+                put("amount", "2500.00")
+                put("currency", "INR")
+                put("payment_method", "UPI")
+            }
+        }
+        val formatted = formatNotificationContent(item)
+        assertEquals("Payment receipt ONL-1001", formatted.title)
+        assertTrue(formatted.body.contains("ONL-1001"))
+        assertTrue(formatted.body.contains("2,500") || formatted.body.contains("2500"))
+        assertEquals("FEE_PAYMENT_RECEIVED", formatted.kind)
+    }
+
+    @Test
+    fun feeStatusNormalizationMapsAllLifecycleStates() {
+        assertEquals("Paid", com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel("PAID"))
+        assertEquals("Overdue", com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel("OVERDUE"))
+        assertEquals("Partially Paid", com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel("PARTIAL"))
+        assertEquals("Pending", com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel("UNPAID"))
+        assertEquals("Waived", com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel("WAIVED"))
+        assertEquals("Voided", com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel("VOIDED"))
     }
 }

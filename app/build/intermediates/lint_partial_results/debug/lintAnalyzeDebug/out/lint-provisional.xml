@@ -24,6 +24,21 @@
     </incident>
 
     <incident
+        id="NotificationPermission"
+        severity="error"
+        message="When targeting Android 13 or higher, posting a permission requires holding the `POST_NOTIFICATIONS` permission">
+        <fix-data missing="android.permission.POST_NOTIFICATIONS"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
+            line="393"
+            column="17"
+            startOffset="16572"
+            endLine="393"
+            endColumn="90"
+            endOffset="16645"/>
+    </incident>
+
+    <incident
         id="UnusedAttribute"
         severity="warning"
         message="">
@@ -53,12 +68,12 @@
         message="Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/shell/Shell.kt"
-            line="248"
+            line="251"
             column="16"
-            startOffset="11604"
-            endLine="248"
+            startOffset="11735"
+            endLine="251"
             endColumn="56"
-            endOffset="11644"/>
+            endOffset="11775"/>
     </incident>
 
     <incident
@@ -67,12 +82,12 @@
         message="Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/shell/Shell.kt"
-            line="1193"
+            line="1213"
             column="16"
-            startOffset="51536"
-            endLine="1193"
+            startOffset="52307"
+            endLine="1213"
             endColumn="56"
-            endOffset="51576"/>
+            endOffset="52347"/>
     </incident>
 
     <incident
