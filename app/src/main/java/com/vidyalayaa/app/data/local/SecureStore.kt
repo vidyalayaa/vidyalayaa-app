@@ -9,7 +9,9 @@ import com.vidyalayaa.app.data.auth.Session
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -17,12 +19,22 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+interface KeyValueVault {
+    fun put(key: String, value: String)
+    fun get(key: String): String?
+    fun remove(key: String)
+    fun clearSession()
+    fun clearCache()
+    fun cache(key: String, json: String)
+    fun cached(key: String): String?
+}
+
 /**
  * AES-256-GCM values backed by a non-exportable Android Keystore key.
  * The key is invalidated when the device lock is reset, in which case the
  * stale session is discarded and the user signs in again.
  */
-class SecureStore(context: Context) {
+class SecureStore(context: Context) : KeyValueVault {
     private val prefs: SharedPreferences =
         context.getSharedPreferences("vidyalayaa_secure_v1", Context.MODE_PRIVATE)
     private val alias = "vidyalayaa.session.v1"
@@ -45,7 +57,7 @@ class SecureStore(context: Context) {
         return generator.generateKey()
     }
 
-    fun put(key: String, value: String) {
+    override fun put(key: String, value: String) {
         runCatching {
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(Cipher.ENCRYPT_MODE, key())
@@ -57,7 +69,7 @@ class SecureStore(context: Context) {
         }
     }
 
-    fun get(key: String): String? {
+    override fun get(key: String): String? {
         val raw = prefs.getString(key, null) ?: return null
         return runCatching {
             val payload = Base64.decode(raw, Base64.NO_WRAP)
@@ -73,26 +85,26 @@ class SecureStore(context: Context) {
         }
     }
 
-    fun remove(key: String) {
+    override fun remove(key: String) {
         prefs.edit().remove(key).commit()
     }
 
-    fun clearSession() {
+    override fun clearSession() {
         prefs.edit().remove(SESSION_KEY).commit()
     }
 
-    fun clearCache() {
+    override fun clearCache() {
         val editor = prefs.edit()
         prefs.all.keys.filter { it.startsWith(CACHE_PREFIX) }.forEach(editor::remove)
         editor.apply()
     }
 
-    fun cache(key: String, json: String) {
+    override fun cache(key: String, json: String) {
         val name = CACHE_PREFIX + sha256(key)
         put(name, json)
     }
 
-    fun cached(key: String): String? = get(CACHE_PREFIX + sha256(key))
+    override fun cached(key: String): String? = get(CACHE_PREFIX + sha256(key))
 
     private fun sha256(input: String): String {
         val bytes = java.security.MessageDigest.getInstance("SHA-256")
@@ -106,7 +118,7 @@ class SecureStore(context: Context) {
     }
 }
 
-class SessionStore(private val secure: SecureStore) {
+class SessionStore(private val secure: KeyValueVault) {
     private val json = Json { ignoreUnknownKeys = true }
 
     fun load(): Session? {
@@ -114,11 +126,11 @@ class SessionStore(private val secure: SecureStore) {
         return runCatching {
             val value = json.parseToJsonElement(raw).jsonObject
             Session(
-                accessToken = value["access_token"]?.toString()?.trim('"').orEmpty(),
-                refreshToken = value["refresh_token"]?.toString()?.trim('"').orEmpty(),
-                expiresAt = value["expires_at"]?.toString()?.trim('"')?.toLongOrNull() ?: 0L,
-                userId = value["user_id"]?.toString()?.trim('"').orEmpty(),
-                email = value["email"]?.toString()?.trim('"').orEmpty().ifBlank { null },
+                accessToken = value["access_token"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                refreshToken = value["refresh_token"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                expiresAt = value["expires_at"]?.jsonPrimitive?.contentOrNull?.toLongOrNull() ?: 0L,
+                userId = value["user_id"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                email = value["email"]?.jsonPrimitive?.contentOrNull?.ifBlank { null },
             )
         }.getOrNull()?.takeIf { it.accessToken.isNotBlank() && it.refreshToken.isNotBlank() }
     }
@@ -159,6 +171,19 @@ class AppSettings(context: Context) {
     var dynamicColor: Boolean
         get() = prefs.getBoolean("dynamic_color", false)
         set(value) = prefs.edit().putBoolean("dynamic_color", value).apply()
+
+    var appLockEnabled: Boolean
+        get() = prefs.getBoolean("app_lock_enabled", false)
+        set(value) = prefs.edit().putBoolean("app_lock_enabled", value).apply()
+
+    var appLockAuthMode: String
+        get() = prefs.getString("app_lock_auth_mode", "biometric_and_credential")
+            ?: "biometric_and_credential"
+        set(value) = prefs.edit().putString("app_lock_auth_mode", value).apply()
+
+    var appLockTimeoutSeconds: Long
+        get() = prefs.getLong("app_lock_timeout_seconds", 0L)
+        set(value) = prefs.edit().putLong("app_lock_timeout_seconds", value.coerceAtLeast(0L)).apply()
 
     var pushTokenHash: String?
         get() = prefs.getString("push_token_hash", null)
@@ -271,6 +296,7 @@ class AppSettings(context: Context) {
         val editor = prefs.edit()
             .remove("school_id")
             .remove("push_token_hash")
+            .remove("app_lock_enabled")
         prefs.all.keys.filter { it.startsWith("push_reg:") }.forEach(editor::remove)
         editor.apply()
     }

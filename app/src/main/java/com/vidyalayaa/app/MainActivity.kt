@@ -13,13 +13,15 @@ import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import androidx.activity.ComponentActivity
+import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.lifecycleScope
 import com.vidyalayaa.app.nfc.NfcBus
 import com.vidyalayaa.app.push.NotificationBus
 import com.vidyalayaa.app.push.NotificationSyncWorker
@@ -28,8 +30,9 @@ import com.vidyalayaa.app.push.buildNotificationOpenUri
 import com.vidyalayaa.app.ui.AppRoot
 import com.vidyalayaa.app.ui.state.AppViewModel
 import com.vidyalayaa.app.util.DeepLinkBus
+import kotlinx.coroutines.launch
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
     private val vm: AppViewModel by viewModels()
     private var nfcAdapter: NfcAdapter? = null
     private var nfcPendingIntent: PendingIntent? = null
@@ -49,12 +52,41 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val container = (application as VidyalayaaApp).container
+        if (savedInstanceState == null) {
+            container.appLock.onAppStart(hasActiveSession = container.auth.session != null)
+        }
+        lifecycleScope.launch {
+            container.appLock.state.collect { lockState ->
+                if (lockState.isLocked) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
+            }
+        }
         PushRegistrar.ensureChannel(this)
         askNotifications()
         initNfc()
         handleIntent(intent)
         setContent {
-            AppRoot(container = (application as VidyalayaaApp).container, vm = vm)
+            AppRoot(container = container, vm = vm)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val container = (application as VidyalayaaApp).container
+        if (!isChangingConfigurations) {
+            container.appLock.onForegrounded(hasActiveSession = container.auth.session != null)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        val container = (application as VidyalayaaApp).container
+        if (!isChangingConfigurations) {
+            container.appLock.onBackgrounded()
         }
     }
 

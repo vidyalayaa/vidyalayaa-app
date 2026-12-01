@@ -12,6 +12,7 @@ import com.vidyalayaa.app.data.net.ApiClient
 import com.vidyalayaa.app.data.repo.SchoolRepository
 import com.vidyalayaa.app.files.FileStore
 import com.vidyalayaa.app.push.PushRegistrar
+import com.vidyalayaa.app.security.AppLockController
 
 class AppContainer(context: Context) {
     val settings = AppSettings(context)
@@ -22,6 +23,7 @@ class AppContainer(context: Context) {
     val repo = SchoolRepository(api)
     val files = FileStore(context)
     val push = PushRegistrar(api, settings)
+    val appLock = AppLockController(context, settings)
 }
 
 class VidyalayaaApp : Application() {

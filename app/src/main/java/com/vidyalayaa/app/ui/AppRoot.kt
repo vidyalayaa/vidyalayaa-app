@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vidyalayaa.app.AppContainer
+import com.vidyalayaa.app.ui.auth.AppLockScreen
 import com.vidyalayaa.app.ui.auth.AuthenticatorEnrollScreen
 import com.vidyalayaa.app.ui.auth.BootErrorScreen
 import com.vidyalayaa.app.ui.auth.BootScreen
@@ -70,6 +71,7 @@ fun AppRoot(container: AppContainer, vm: AppViewModel) {
     var linkError by remember { mutableStateOf<String?>(null) }
     var showExploreOverlay by remember { mutableStateOf(false) }
     val deepLink by DeepLinkBus.uri.collectAsStateWithLifecycle()
+    val lockState by container.appLock.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) { vm.bootstrap() }
 
@@ -295,6 +297,14 @@ fun AppRoot(container: AppContainer, vm: AppViewModel) {
                     pendingRoute = pendingRoute,
                     onRouteConsumed = { pendingRoute = null },
                     onOpenExplore = { showExploreOverlay = true },
+                )
+            }
+
+            if (lockState.isLocked && container.auth.session != null && state.phase != Phase.SignedOut) {
+                AppLockScreen(
+                    lockState = lockState,
+                    onUnlocked = { container.appLock.unlock() },
+                    onSignOut = { vm.signOut() },
                 )
             }
 

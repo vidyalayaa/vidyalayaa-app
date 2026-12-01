@@ -63,10 +63,10 @@ com.vidyalayaa.app-activity-compose-1.11.0-61 C:\Users\anubh\.gradle\caches\8.13
 com.vidyalayaa.app-tracing-1.2.0-62 C:\Users\anubh\.gradle\caches\8.13\transforms\f96158a3efcb5f1136037cfd7eed531b\transformed\tracing-1.2.0\res
 com.vidyalayaa.app-lifecycle-process-2.9.4-63 C:\Users\anubh\.gradle\caches\8.13\transforms\f9ac72b5c04f2d647a8802f03dc5ec37\transformed\lifecycle-process-2.9.4\res
 com.vidyalayaa.app-coil-base-2.7.0-64 C:\Users\anubh\.gradle\caches\8.13\transforms\fef7d8de6c7cb5266d05fb51ee39c2cf\transformed\coil-base-2.7.0\res
-com.vidyalayaa.app-resValues-65 D:\AI\vidyalayaa-app\app\build\generated\res\resValues\debug
-com.vidyalayaa.app-updated_navigation_xml-66 D:\AI\vidyalayaa-app\app\build\generated\updated_navigation_xml\debug
-com.vidyalayaa.app-packageDebugResources-67 D:\AI\vidyalayaa-app\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.vidyalayaa.app-packageDebugResources-68 D:\AI\vidyalayaa-app\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.vidyalayaa.app-debug-69 D:\AI\vidyalayaa-app\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.vidyalayaa.app-debug-70 D:\AI\vidyalayaa-app\app\src\debug\res
-com.vidyalayaa.app-main-71 D:\AI\vidyalayaa-app\app\src\main\res
+com.vidyalayaa.app-resValues-65 D:\AI\App-and-Website\vidyalayaa-app\app\build\generated\res\resValues\debug
+com.vidyalayaa.app-updated_navigation_xml-66 D:\AI\App-and-Website\vidyalayaa-app\app\build\generated\updated_navigation_xml\debug
+com.vidyalayaa.app-packageDebugResources-67 D:\AI\App-and-Website\vidyalayaa-app\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.vidyalayaa.app-packageDebugResources-68 D:\AI\App-and-Website\vidyalayaa-app\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.vidyalayaa.app-debug-69 D:\AI\App-and-Website\vidyalayaa-app\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.vidyalayaa.app-debug-70 D:\AI\App-and-Website\vidyalayaa-app\app\src\debug\res
+com.vidyalayaa.app-main-71 D:\AI\App-and-Website\vidyalayaa-app\app\src\main\res

@@ -359,6 +359,17 @@ class PushRegistrar(
             return permissionOk && NotificationManagerCompat.from(context).areNotificationsEnabled()
         }
 
+        fun maskNotificationIfLocked(
+            appLockEnabled: Boolean,
+            title: String,
+            body: String,
+        ): Pair<String, String> =
+            if (appLockEnabled) {
+                "Vidyalayaa" to "You have a new school update. Unlock Vidyalayaa to view."
+            } else {
+                title.ifBlank { "Vidyalayaa" } to body.ifBlank { "A school update is available." }
+            }
+
         fun showSystemNotification(
             context: Context,
             title: String,
@@ -375,6 +386,9 @@ class PushRegistrar(
             }
             if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
 
+            val appLockEnabled = AppSettings(context).appLockEnabled
+            val (safeTitle, safeBody) = maskNotificationIfLocked(appLockEnabled, title, body)
+
             val intent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                 data = buildNotificationOpenUri(link, schoolId)
@@ -386,12 +400,23 @@ class PushRegistrar(
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
+            val publicVersion = NotificationCompat.Builder(context, CHANNEL)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setColor(android.graphics.Color.parseColor("#47651B"))
+                .setContentTitle("Vidyalayaa")
+                .setContentText("New school update")
+                .build()
             val notification = NotificationCompat.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setColor(android.graphics.Color.parseColor("#47651B"))
-                .setContentTitle(title.ifBlank { "Vidyalayaa" })
-                .setContentText(body.ifBlank { "A school update is available." })
-                .setStyle(NotificationCompat.BigTextStyle().bigText(body.ifBlank { "A school update is available." }))
+                .setContentTitle(safeTitle)
+                .setContentText(safeBody)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(safeBody))
+                .setVisibility(
+                    if (appLockEnabled) NotificationCompat.VISIBILITY_PRIVATE
+                    else NotificationCompat.VISIBILITY_PUBLIC,
+                )
+                .setPublicVersion(publicVersion)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true)
                 .setContentIntent(pending)

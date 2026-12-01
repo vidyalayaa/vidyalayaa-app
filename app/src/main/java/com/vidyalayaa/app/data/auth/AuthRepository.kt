@@ -4,7 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.util.Base64
 import com.vidyalayaa.app.BuildConfig
-import com.vidyalayaa.app.data.local.SecureStore
+import com.vidyalayaa.app.data.local.KeyValueVault
 import com.vidyalayaa.app.data.local.SessionStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -30,9 +30,11 @@ import java.util.concurrent.TimeUnit
  * platform, so tokens, MFA factors, sessions and password changes stay shared.
  */
 class AuthRepository(
-    context: Context,
-    private val secureStore: SecureStore,
+    context: Context?,
+    private val secureStore: KeyValueVault,
     private val sessionStore: SessionStore,
+    private val supabaseUrlOverride: String? = null,
+    private val anonKeyOverride: String? = null,
 ) {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val client = OkHttpClient.Builder()
@@ -48,13 +50,15 @@ class AuthRepository(
     var session: Session? = sessionStore.load()
         private set
 
-    val configured: Boolean
-        get() = BuildConfig.SUPABASE_URL.startsWith("https://") &&
-            !BuildConfig.SUPABASE_URL.contains("YOUR_") &&
-            BuildConfig.SUPABASE_ANON_KEY.length > 40 &&
-            !BuildConfig.SUPABASE_ANON_KEY.contains("YOUR_")
+    private val anonKey: String get() = anonKeyOverride ?: BuildConfig.SUPABASE_ANON_KEY
 
-    val supabaseUrl: String get() = BuildConfig.SUPABASE_URL.trimEnd('/')
+    val configured: Boolean
+        get() = (supabaseUrlOverride != null || BuildConfig.SUPABASE_URL.startsWith("https://")) &&
+            !supabaseUrl.contains("YOUR_") &&
+            anonKey.length > 40 &&
+            !anonKey.contains("YOUR_")
+
+    val supabaseUrl: String get() = (supabaseUrlOverride ?: BuildConfig.SUPABASE_URL).trimEnd('/')
     val redirectUri: String get() = BuildConfig.OAUTH_REDIRECT
 
     suspend fun signInWithPassword(email: String, password: String, captchaToken: String? = null): SignInResult =
@@ -266,7 +270,7 @@ class AuthRepository(
         val request = Request.Builder()
             .url("$supabaseUrl/auth/v1/factors/$factorId")
             .delete()
-            .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
+            .header("apikey", anonKey)
             .header("Authorization", "Bearer ${active.accessToken}")
             .build()
         client.newCall(request).execute().use { response ->
@@ -351,7 +355,7 @@ class AuthRepository(
         val request = Request.Builder()
             .url("$supabaseUrl/auth/v1/user")
             .put(payload.toString().toRequestBody(jsonMedia))
-            .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
+            .header("apikey", anonKey)
             .header("Authorization", "Bearer ${active.accessToken}")
             .header("Content-Type", "application/json")
             .build()
@@ -367,7 +371,7 @@ class AuthRepository(
         if (cached != null) return@withContext cached
         val request = Request.Builder()
             .url("$supabaseUrl/auth/v1/settings")
-            .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
+            .header("apikey", anonKey)
             .get()
             .build()
         val enabled = runCatching {
@@ -480,9 +484,15 @@ class AuthRepository(
         return Session.fromTokenResponse(result)
     }
 
-    suspend fun refreshIfNeeded(force: Boolean = false): Session? = withContext(Dispatchers.IO) {
+    suspend fun refreshIfNeeded(
+        force: Boolean = false,
+        failedAccessToken: String? = null,
+    ): Session? = withContext(Dispatchers.IO) {
         refreshMutex.withLock {
             val current = session ?: return@withLock null
+            if (failedAccessToken != null && current.accessToken != failedAccessToken && !current.expiresSoon) {
+                return@withLock current
+            }
             if (!force && !current.expiresSoon) return@withLock current
             val result = try {
                 postJson(
@@ -524,7 +534,7 @@ class AuthRepository(
                 val request = Request.Builder()
                     .url("$supabaseUrl/auth/v1/logout?scope=local")
                     .post("{}".toRequestBody(jsonMedia))
-                    .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
+                    .header("apikey", anonKey)
                     .header("Authorization", "Bearer ${active.accessToken}")
                     .build()
                 client.newCall(request).execute().close()
@@ -547,7 +557,7 @@ class AuthRepository(
         val builder = Request.Builder()
             .url(url)
             .post(payload.toString().toRequestBody(jsonMedia))
-            .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
+            .header("apikey", anonKey)
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
             .header("User-Agent", "Vidyalayaa-Android/1.0")
@@ -564,7 +574,7 @@ class AuthRepository(
     private fun getJson(url: String, active: Session): JsonObject {
         val request = Request.Builder()
             .url(url)
-            .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
+            .header("apikey", anonKey)
             .header("Accept", "application/json")
             .header("Authorization", "Bearer ${active.accessToken}")
             .build()

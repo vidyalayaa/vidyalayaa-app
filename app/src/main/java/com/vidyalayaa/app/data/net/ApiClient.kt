@@ -3,7 +3,7 @@ package com.vidyalayaa.app.data.net
 import com.vidyalayaa.app.BuildConfig
 import com.vidyalayaa.app.data.auth.AuthRepository
 import com.vidyalayaa.app.data.local.AppSettings
-import com.vidyalayaa.app.data.local.SecureStore
+import com.vidyalayaa.app.data.local.KeyValueVault
 import com.vidyalayaa.app.data.model.ApiException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -45,8 +45,10 @@ object SecurityEventBus {
 
 class ApiClient(
     private val auth: AuthRepository,
-    private val settings: AppSettings,
-    private val secureStore: SecureStore,
+    private val settings: AppSettings?,
+    private val secureStore: KeyValueVault,
+    private val baseUrlOverride: String? = null,
+    private val schoolIdOverride: String? = null,
 ) {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val jsonMedia = "application/json; charset=utf-8".toMediaType()
@@ -59,9 +61,9 @@ class ApiClient(
         .retryOnConnectionFailure(true)
         .build()
 
-    val baseUrl: String get() = settings.apiBaseUrl.trimEnd('/')
+    val baseUrl: String get() = (baseUrlOverride ?: settings?.apiBaseUrl.orEmpty()).trimEnd('/')
 
-    val schoolId: String get() = settings.selectedSchoolId
+    val schoolId: String get() = schoolIdOverride ?: settings?.selectedSchoolId.orEmpty()
 
     suspend fun me(): JsonElement = get("/me")
 
@@ -282,12 +284,14 @@ class ApiClient(
             val firstBody = response.body?.string()
             if (firstBody?.contains("SESSION_ENDED") == true) {
                 response.close()
+                SecurityEventBus.emit(SecurityPromptEvent.SessionEnded)
                 throw ApiException("SESSION_ENDED", 401, "This login session has ended. Sign in again.")
             }
             response.close()
-            val refreshed = auth.refreshIfNeeded(true) ?: throw ApiException(
-                "UNAUTHENTICATED", 401, "Your session expired. Sign in again.",
-            )
+            val refreshed = auth.refreshIfNeeded(force = true, failedAccessToken = token) ?: run {
+                SecurityEventBus.emit(SecurityPromptEvent.SessionEnded)
+                throw ApiException("UNAUTHENTICATED", 401, "Your session expired. Sign in again.")
+            }
             token = refreshed.accessToken
             response = try {
                 client.newCall(withToken(token)).execute()

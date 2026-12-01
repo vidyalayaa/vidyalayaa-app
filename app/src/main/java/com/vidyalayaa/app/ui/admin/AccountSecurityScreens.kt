@@ -1,10 +1,19 @@
 package com.vidyalayaa.app.ui.admin
 
+import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vidyalayaa.app.security.APP_LOCK_TIMEOUT_OPTIONS
+import com.vidyalayaa.app.security.AppLockAuthMode
+import com.vidyalayaa.app.security.NativeBiometricAuthenticator
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -239,6 +248,8 @@ fun SettingsScreen(
             container = container,
             mfaRequired = me.securityMfaRequired,
         )
+
+        AppLockSettingsCard(container = container)
 
         NotificationPrivacyCard(container = container)
 
@@ -2051,6 +2062,203 @@ private fun OffboardingRequestsCard(container: AppContainer) {
             },
             dismissButton = { TextButton(onClick = { selected = null }) { Text("Cancel") } },
         )
+    }
+}
+
+private tailrec fun Context.findFragmentHost(): FragmentActivity? = when (this) {
+    is FragmentActivity -> this
+    is ContextWrapper -> baseContext.findFragmentHost()
+    else -> null
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AppLockSettingsCard(container: AppContainer) {
+    val brand = MaterialTheme.brand
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val activity = remember(context) { context.findFragmentHost() }
+    val lockState by container.appLock.state.collectAsStateWithLifecycle()
+    var statusError by remember { mutableStateOf<String?>(null) }
+    var pendingAction by remember { mutableStateOf<(() -> Unit)?>(null) }
+
+    LaunchedEffect(Unit) {
+        container.appLock.refreshSupport()
+    }
+
+    val credentialLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            statusError = null
+            pendingAction?.invoke()
+        } else {
+            statusError = "Verification cancelled. App Lock settings were not changed."
+        }
+        pendingAction = null
+    }
+
+    fun verifyAndApply(action: () -> Unit) {
+        val host = activity ?: run {
+            statusError = "Unable to verify device identity."
+            return
+        }
+        statusError = null
+        pendingAction = action
+        NativeBiometricAuthenticator.authenticate(
+            activity = host,
+            mode = lockState.authMode,
+            title = "Confirm App Lock change",
+            subtitle = "Verify your identity to update App Lock settings",
+            onSuccess = {
+                statusError = null
+                action()
+                pendingAction = null
+            },
+            onLaunchDeviceCredentialFallback = { intent ->
+                credentialLauncher.launch(intent)
+            },
+            onError = { msg ->
+                statusError = msg
+                pendingAction = null
+            },
+            onCancelled = {
+                statusError = "Verification cancelled."
+                pendingAction = null
+            },
+        )
+    }
+
+    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = "SECURITY & PRIVACY · APP LOCK",
+                        style = MaterialTheme.typography.labelSmall,
+                        letterSpacing = 0.8.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = brand.muted,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = "App Lock",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = brand.ink,
+                    )
+                    Text(
+                        text = if (lockState.support.anySupported) {
+                            "Lock Vidyalayaa with biometrics or your phone's screen lock. Keeps your session signed in."
+                        } else {
+                            "Set up a fingerprint, face unlock, PIN, pattern, or password in Android Settings to use App Lock."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = brand.muted,
+                    )
+                }
+                Switch(
+                    checked = lockState.enabled,
+                    enabled = lockState.support.anySupported,
+                    onCheckedChange = { checked ->
+                        verifyAndApply {
+                            if (checked && lockState.authMode == AppLockAuthMode.BIOMETRIC_ONLY && !lockState.support.biometricAvailable) {
+                                container.appLock.setAuthMode(AppLockAuthMode.DEVICE_CREDENTIAL)
+                            }
+                            container.appLock.setEnabled(checked)
+                        }
+                    },
+                )
+            }
+
+            statusError?.let { msg ->
+                Text(msg, style = MaterialTheme.typography.bodySmall, color = brand.dangerInk)
+            }
+
+            if (lockState.enabled && lockState.support.anySupported) {
+                HorizontalDivider(color = brand.line)
+
+                val supportedModes = buildList {
+                    if (lockState.support.biometricAvailable && lockState.support.deviceCredentialAvailable) {
+                        add(AppLockAuthMode.BIOMETRIC_AND_CREDENTIAL)
+                    }
+                    if (lockState.support.biometricAvailable) {
+                        add(AppLockAuthMode.BIOMETRIC_ONLY)
+                    }
+                    if (lockState.support.deviceCredentialAvailable) {
+                        add(AppLockAuthMode.DEVICE_CREDENTIAL)
+                    }
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "Authentication method",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = brand.ink,
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        supportedModes.forEach { mode ->
+                            val selected = lockState.authMode == mode
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (selected) brand.accent.copy(alpha = 0.16f) else brand.surface,
+                                border = BorderStroke(1.dp, if (selected) brand.accentInk else brand.line),
+                                modifier = Modifier.clickable {
+                                    if (!selected) {
+                                        verifyAndApply { container.appLock.setAuthMode(mode) }
+                                    }
+                                },
+                            ) {
+                                Text(
+                                    text = mode.label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (selected) brand.accentInk else brand.ink,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "Relock timeout",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = brand.ink,
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        APP_LOCK_TIMEOUT_OPTIONS.forEach { option ->
+                            val selected = lockState.timeoutSeconds == option.seconds
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (selected) brand.accent.copy(alpha = 0.16f) else brand.surface,
+                                border = BorderStroke(1.dp, if (selected) brand.accentInk else brand.line),
+                                modifier = Modifier.clickable {
+                                    if (!selected) {
+                                        container.appLock.setTimeoutSeconds(option.seconds)
+                                    }
+                                },
+                            ) {
+                                Text(
+                                    text = option.label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (selected) brand.accentInk else brand.ink,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

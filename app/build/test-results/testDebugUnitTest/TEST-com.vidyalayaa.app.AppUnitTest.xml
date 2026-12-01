@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.vidyalayaa.app.AppUnitTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-29T11:22:46.409Z" hostname="ASUS" time="0.295">
+<testsuite name="com.vidyalayaa.app.AppUnitTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-01T09:36:34.561Z" hostname="ASUS" time="0.732">
   <properties/>
-  <testcase name="testMultiSchoolAccountNeedsPicker" classname="com.vidyalayaa.app.AppUnitTest" time="0.077"/>
-  <testcase name="testMoneyFormatting" classname="com.vidyalayaa.app.AppUnitTest" time="0.039"/>
-  <testcase name="testSingleMembershipIsSelectedAutomatically" classname="com.vidyalayaa.app.AppUnitTest" time="0.004"/>
-  <testcase name="testStaleStoredSelectionFallsBackToFirstMembership" classname="com.vidyalayaa.app.AppUnitTest" time="0.005"/>
-  <testcase name="testFormatInitials" classname="com.vidyalayaa.app.AppUnitTest" time="0.038"/>
-  <testcase name="testResolvedSchoolIsActive" classname="com.vidyalayaa.app.AppUnitTest" time="0.002"/>
-  <testcase name="testMeModelParsing" classname="com.vidyalayaa.app.AppUnitTest" time="0.049"/>
+  <testcase name="testMultiSchoolAccountNeedsPicker" classname="com.vidyalayaa.app.AppUnitTest" time="0.056"/>
+  <testcase name="testMoneyFormatting" classname="com.vidyalayaa.app.AppUnitTest" time="0.164"/>
+  <testcase name="testSingleMembershipIsSelectedAutomatically" classname="com.vidyalayaa.app.AppUnitTest" time="0.096"/>
+  <testcase name="testStaleStoredSelectionFallsBackToFirstMembership" classname="com.vidyalayaa.app.AppUnitTest" time="0.0"/>
+  <testcase name="testFormatInitials" classname="com.vidyalayaa.app.AppUnitTest" time="0.105"/>
+  <testcase name="testResolvedSchoolIsActive" classname="com.vidyalayaa.app.AppUnitTest" time="0.001"/>
+  <testcase name="testMeModelParsing" classname="com.vidyalayaa.app.AppUnitTest" time="0.111"/>
   <testcase name="testSuperAdminWithoutSchoolIsActive" classname="com.vidyalayaa.app.AppUnitTest" time="0.0"/>
-  <testcase name="testResourceSpecsIntegrity" classname="com.vidyalayaa.app.AppUnitTest" time="0.018"/>
-  <testcase name="testDateFormatting" classname="com.vidyalayaa.app.AppUnitTest" time="0.026"/>
+  <testcase name="testResourceSpecsIntegrity" classname="com.vidyalayaa.app.AppUnitTest" time="0.075"/>
+  <testcase name="testDateFormatting" classname="com.vidyalayaa.app.AppUnitTest" time="0.055"/>
   <testcase name="testMultiSchoolStoredSelectionIsReused" classname="com.vidyalayaa.app.AppUnitTest" time="0.0"/>
-  <testcase name="testRoleLabels" classname="com.vidyalayaa.app.AppUnitTest" time="0.001"/>
-  <testcase name="testNfcBus" classname="com.vidyalayaa.app.AppUnitTest" time="0.031"/>
+  <testcase name="testRoleLabels" classname="com.vidyalayaa.app.AppUnitTest" time="0.0"/>
+  <testcase name="testNfcBus" classname="com.vidyalayaa.app.AppUnitTest" time="0.06"/>
   <testcase name="testAccountWithoutMembershipsIsEmpty" classname="com.vidyalayaa.app.AppUnitTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

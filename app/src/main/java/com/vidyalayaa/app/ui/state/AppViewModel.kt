@@ -81,6 +81,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     SecurityPromptEvent.SessionEnded -> {
                         runCatching { auth.signOut() }
                         settings.resetForSignOut()
+                        container.appLock.onSignedOut()
                         api.clearCache()
                         _state.value = AppUiState(
                             phase = Phase.SignedOut,
@@ -281,6 +282,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             NotificationSyncWorker.cancel(getApplication())
             runCatching { auth.signOut() }
             settings.resetForSignOut()
+            container.appLock.onSignedOut()
             api.clearCache()
             _state.value = AppUiState(phase = Phase.SignedOut)
             onDone()

@@ -319,15 +319,6 @@ fun SchoolShell(
         onRouteConsumed()
     }
 
-    IdleSessionWarning(
-        idleExpiresAt = me.idleExpiresAt,
-        onStaySignedIn = {
-            vm.reportActivity()
-            vm.refreshMe()
-        },
-        onSignOut = { vm.signOut() },
-    )
-
     if (showAskDialog) {
         AskVidyalayaaDialog(
             container = container,
@@ -1004,60 +995,6 @@ private fun SchoolDeletionApprovalDialog(
 }
 
 @Composable
-private fun IdleSessionWarning(
-    idleExpiresAt: String?,
-    onStaySignedIn: () -> Unit,
-    onSignOut: () -> Unit,
-) {
-    val palette = MaterialTheme.brand
-    val deadlineMs = remember(idleExpiresAt) {
-        idleExpiresAt?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
-    }
-    var remainingSec by remember(deadlineMs) { mutableIntStateOf(Int.MAX_VALUE) }
-
-    LaunchedEffect(deadlineMs) {
-        if (deadlineMs == null) {
-            remainingSec = Int.MAX_VALUE
-            return@LaunchedEffect
-        }
-        while (true) {
-            val left = ((deadlineMs - System.currentTimeMillis()) / 1000L).toInt()
-            remainingSec = left
-            if (left <= 0) {
-                onSignOut()
-                break
-            }
-            delay(1000L)
-        }
-    }
-
-    if (deadlineMs != null && remainingSec in 1..60) {
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text("Session timing out", fontWeight = FontWeight.Bold) },
-            text = {
-                Text(
-                    "For your account security, this session will sign out automatically in ${remainingSec}s unless you choose to stay signed in.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.muted,
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = onStaySignedIn,
-                    colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
-                ) {
-                    Text("Stay signed in", fontWeight = FontWeight.SemiBold)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = onSignOut) { Text("Sign out now", color = palette.dangerInk) }
-            },
-        )
-    }
-}
-
-@Composable
 private fun AppNavHost(
     container: AppContainer,
     vm: AppViewModel,
@@ -1238,15 +1175,6 @@ private fun PlatformShell(
         nav.navigate(dest) { launchSingleTop = true }
         onRouteConsumed()
     }
-
-    IdleSessionWarning(
-        idleExpiresAt = me.idleExpiresAt,
-        onStaySignedIn = {
-            vm.reportActivity()
-            vm.refreshMe()
-        },
-        onSignOut = { vm.signOut() },
-    )
 
     val sections = remember {
         listOf(
