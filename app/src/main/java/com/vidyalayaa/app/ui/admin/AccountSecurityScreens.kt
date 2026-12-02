@@ -878,7 +878,7 @@ fun ProfileScreen(
                         )
                         StatusBadge(status = me.role.orEmpty().roleLabel(), roleBadge = true)
                     }
-                    if (isStaff) {
+                    if (isStaff && staffProfile?.strField("id").isNullOrBlank().not()) {
                         OutlinedButton(onClick = { showPhotoEditor = true }) { Text("Photo") }
                     }
                 }
