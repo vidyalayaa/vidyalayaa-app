@@ -1,4 +1,4 @@
-#Sat Nov 28 23:50:07 IST 2026
-base.0=D\:\\AI\\vidyalayaa-app\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
+#Sat Dec 05 18:11:06 IST 2026
+base.0=C\:\\Users\\anubh\\vidyalayaa-app\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
 renamed.0=classes.dex
 path.0=classes.dex

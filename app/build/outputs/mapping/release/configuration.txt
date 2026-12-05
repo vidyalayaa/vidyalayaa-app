@@ -1,4 +1,4 @@
-# The proguard configuration file for the following section is D:\AI\vidyalayaa-app\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
+# The proguard configuration file for the following section is C:\Users\anubh\vidyalayaa-app\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
 -keep class androidx.core.app.CoreComponentFactory { <init>(); }
 -keep class androidx.core.content.FileProvider { <init>(); }
 -keep class androidx.credentials.playservices.CredentialProviderMetadataHolder { <init>(); }
@@ -74,8 +74,8 @@
 -keep class androidx.core.widget.NestedScrollView { <init>(android.content.Context, android.util.AttributeSet); }
 
 
-# End of content from D:\AI\vidyalayaa-app\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
-# The proguard configuration file for the following section is D:\AI\vidyalayaa-app\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.13.2
+# End of content from C:\Users\anubh\vidyalayaa-app\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
+# The proguard configuration file for the following section is C:\Users\anubh\vidyalayaa-app\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.13.2
 # This is a configuration file for ProGuard.
 # http://proguard.sourceforge.net/index.html#manual/usage.html
 #
@@ -166,8 +166,8 @@
 # These classes are duplicated between android.jar and core-lambda-stubs.jar.
 -dontnote java.lang.invoke.**
 
-# End of content from D:\AI\vidyalayaa-app\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.13.2
-# The proguard configuration file for the following section is D:\AI\vidyalayaa-app\app\proguard-rules.pro
+# End of content from C:\Users\anubh\vidyalayaa-app\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.13.2
+# The proguard configuration file for the following section is C:\Users\anubh\vidyalayaa-app\app\proguard-rules.pro
 # WebView JavascriptInterface
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
@@ -203,50 +203,7 @@
 -keep class com.google.crypto.tink.** { *; }
 -dontwarn com.google.crypto.tink.**
 
-# End of content from D:\AI\vidyalayaa-app\app\proguard-rules.pro
-# The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\proguard.txt
-# Intentionally empty proguard rules to indicate this library is safe to shrink
-
-# End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\proguard.txt
-# Intentionally empty proguard rules to indicate this library is safe to shrink
-
-# End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\proguard.txt
-# The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\proguard.txt
-# Copyright (C) 2019 The Android Open Source Project
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-
-# NavArgsLazy creates NavArgs instances using reflection
--if public class ** implements androidx.navigation.NavArgs
--keepclassmembers public class <1> {
-    ** fromBundle(android.os.Bundle);
-}
-
-# Retain the @Navigator.Name annotation on each subclass of Navigator.
-# R8 full mode only retains annotations on items matched by a -keep rule,
-# hence the extra -keep rule for the subclasses of Navigator.
-#
-# A -keep rule for the Navigator.Name annotation class is not required
-# since the annotation is referenced from the code.
--keepattributes RuntimeVisibleAnnotations
--keep,allowobfuscation,allowshrinking class * extends androidx.navigation.Navigator
-
-# End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\proguard.txt
-# The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\proguard.txt
-# Intentionally empty proguard rules to indicate this library is safe to shrink
-
-# End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\proguard.txt
+# End of content from C:\Users\anubh\vidyalayaa-app\app\proguard-rules.pro
 # The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\proguard.txt
 -if class androidx.credentials.CredentialManager
 -keep class androidx.credentials.playservices.CredentialProviderPlayServicesImpl {
@@ -309,6 +266,49 @@
 }
 
 # End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\proguard.txt
+# Intentionally empty proguard rules to indicate this library is safe to shrink
+
+# End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\proguard.txt
+# Intentionally empty proguard rules to indicate this library is safe to shrink
+
+# End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\proguard.txt
+# The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\proguard.txt
+# Copyright (C) 2019 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# NavArgsLazy creates NavArgs instances using reflection
+-if public class ** implements androidx.navigation.NavArgs
+-keepclassmembers public class <1> {
+    ** fromBundle(android.os.Bundle);
+}
+
+# Retain the @Navigator.Name annotation on each subclass of Navigator.
+# R8 full mode only retains annotations on items matched by a -keep rule,
+# hence the extra -keep rule for the subclasses of Navigator.
+#
+# A -keep rule for the Navigator.Name annotation class is not required
+# since the annotation is referenced from the code.
+-keepattributes RuntimeVisibleAnnotations
+-keep,allowobfuscation,allowshrinking class * extends androidx.navigation.Navigator
+
+# End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\proguard.txt
+# The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\proguard.txt
+# Intentionally empty proguard rules to indicate this library is safe to shrink
+
+# End of content from C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\proguard.txt
 # The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\7fff44b4e99c39315afe812afdd76f3b\transformed\core-splashscreen-1.2.0\proguard.txt
 # Intentionally empty proguard rules to indicate this library is safe to shrink
 

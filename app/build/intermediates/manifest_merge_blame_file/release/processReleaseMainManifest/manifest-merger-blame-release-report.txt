@@ -9,48 +9,48 @@
 9        android:targetSdkVersion="36" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:5-67
-11-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:22-64
+11-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:5-67
+11-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:22-64
 12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-12-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:5-79
-12-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:22-76
+12-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:5-79
+12-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:22-76
 13    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-13-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:5-77
-13-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:22-74
+13-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:5-77
+13-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:22-74
 14    <uses-permission android:name="android.permission.CAMERA" />
-14-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:5-65
-14-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:22-62
+14-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:5-65
+14-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:22-62
 15
 16    <uses-feature
-16-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:5-85
+16-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:5-85
 17        android:name="android.hardware.camera"
-17-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:19-57
+17-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:19-57
 18        android:required="false" />
-18-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:58-82
+18-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:58-82
 19
 20    <uses-permission android:name="android.permission.NFC" />
-20-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:5-62
-20-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:22-59
+20-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:5-62
+20-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:22-59
 21
 22    <uses-feature
-22-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:5-82
+22-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:5-82
 23        android:name="android.hardware.nfc"
-23-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:19-54
+23-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:19-54
 24        android:required="false" />
-24-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:55-79
+24-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:55-79
 25
 26    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-26-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:5-76
-26-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:22-73
+26-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:5-76
+26-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:22-73
 27    <uses-permission
-27-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:5-107
+27-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:5-107
 28        android:name="android.permission.READ_EXTERNAL_STORAGE"
-28-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:22-77
+28-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:22-77
 29        android:maxSdkVersion="32" />
-29-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:78-104
+29-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:78-104
 30    <uses-permission android:name="android.permission.VIBRATE" />
-30-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:5-66
-30-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:22-63
+30-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:5-66
+30-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:22-63
 31    <uses-permission android:name="android.permission.USE_BIOMETRIC" /> <!-- suppress DeprecatedClassUsageInspection -->
 31-->[androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:24:5-72
 31-->[androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:24:22-69
@@ -82,175 +82,175 @@
 42-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:26:22-94
 43
 44    <application
-44-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:15:5-87:19
+44-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:15:5-87:19
 45        android:name="com.vidyalayaa.app.VidyalayaaApp"
-45-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:16:9-38
+45-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:16:9-38
 46        android:allowBackup="false"
-46-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:17:9-36
+46-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:17:9-36
 47        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 47-->[androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:28:18-86
 48        android:dataExtractionRules="@xml/data_extraction_rules"
-48-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:18:9-65
+48-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:18:9-65
 49        android:enableOnBackInvokedCallback="true"
-49-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:26:9-51
+49-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:26:9-51
 50        android:extractNativeLibs="false"
 51        android:fullBackupContent="false"
-51-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:19:9-42
+51-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:19:9-42
 52        android:icon="@mipmap/ic_launcher"
-52-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:20:9-43
+52-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:20:9-43
 53        android:label="@string/app_name"
-53-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:22:9-41
+53-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:22:9-41
 54        android:networkSecurityConfig="@xml/network_security_config"
-54-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:23:9-69
+54-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:23:9-69
 55        android:roundIcon="@mipmap/ic_launcher_round"
-55-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:21:9-54
+55-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:21:9-54
 56        android:supportsRtl="true"
-56-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:24:9-35
+56-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:24:9-35
 57        android:theme="@style/Theme.Vidyalayaa"
-57-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:25:9-48
+57-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:25:9-48
 58        android:usesCleartextTraffic="false" >
-58-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:27:9-45
+58-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:27:9-45
 59        <activity
-59-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:29:9-58:20
+59-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:29:9-58:20
 60            android:name="com.vidyalayaa.app.MainActivity"
-60-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:30:13-41
+60-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:30:13-41
 61            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
-61-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:33:13-94
+61-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:33:13-94
 62            android:exported="true"
-62-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:31:13-36
+62-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:31:13-36
 63            android:launchMode="singleTop"
-63-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:32:13-43
+63-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:32:13-43
 64            android:theme="@style/Theme.Vidyalayaa.Splash"
-64-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:35:13-59
+64-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:35:13-59
 65            android:windowSoftInputMode="adjustResize" >
-65-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:34:13-55
+65-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:34:13-55
 66            <intent-filter>
-66-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:36:13-39:29
+66-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:36:13-39:29
 67                <action android:name="android.intent.action.MAIN" />
-67-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:17-69
-67-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:25-66
+67-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:17-69
+67-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:25-66
 68
 69                <category android:name="android.intent.category.LAUNCHER" />
-69-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:17-77
-69-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:27-74
+69-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:17-77
+69-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:27-74
 70            </intent-filter>
 71            <intent-filter android:autoVerify="false" >
-71-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:13-45:29
-71-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:28-54
+71-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:13-45:29
+71-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:28-54
 72                <action android:name="android.intent.action.VIEW" />
-72-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
-72-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
+72-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
+72-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
 73
 74                <category android:name="android.intent.category.DEFAULT" />
-74-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
-74-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
+74-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
+74-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
 75                <category android:name="android.intent.category.BROWSABLE" />
-75-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
-75-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
+75-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
+75-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
 76
 77                <data
-77-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
+77-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
 78                    android:host="auth"
-78-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
+78-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
 79                    android:pathPrefix="/callback"
-79-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:71-101
+79-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:71-101
 80                    android:scheme="vidyalayaa" />
-80-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
+80-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
 81            </intent-filter>
 82            <intent-filter android:autoVerify="false" >
-82-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:13-51:29
-82-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:28-54
+82-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:13-51:29
+82-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:28-54
 83                <action android:name="android.intent.action.VIEW" />
-83-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
-83-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
+83-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
+83-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
 84
 85                <category android:name="android.intent.category.DEFAULT" />
-85-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
-85-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
+85-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
+85-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
 86                <category android:name="android.intent.category.BROWSABLE" />
-86-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
-86-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
+86-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
+86-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
 87
 88                <data
-88-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
+88-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
 89                    android:host="open"
-89-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
+89-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
 90                    android:scheme="vidyalayaa" />
-90-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
+90-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
 91            </intent-filter>
 92            <intent-filter android:autoVerify="false" >
-92-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:13-57:29
-92-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:28-54
+92-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:13-57:29
+92-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:28-54
 93                <action android:name="android.intent.action.VIEW" />
-93-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
-93-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
+93-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
+93-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
 94
 95                <category android:name="android.intent.category.DEFAULT" />
-95-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
-95-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
+95-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
+95-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
 96                <category android:name="android.intent.category.BROWSABLE" />
-96-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
-96-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
+96-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
+96-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
 97
 98                <data
-98-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
+98-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
 99                    android:host="vidyalayaa-tech.web.app"
-99-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
+99-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
 100                    android:pathPrefix="/auth/"
-100-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:71-101
+100-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:71-101
 101                    android:scheme="https" />
-101-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
+101-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
 102            </intent-filter>
 103        </activity>
 104
 105        <service
-105-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:60:9-66:19
+105-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:60:9-66:19
 106            android:name="com.vidyalayaa.app.push.VidyalayaaMessagingService"
-106-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:61:13-60
+106-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:61:13-60
 107            android:exported="false" >
-107-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:62:13-37
+107-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:62:13-37
 108            <intent-filter>
-108-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:63:13-65:29
+108-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:63:13-65:29
 109                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-109-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
-109-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
+109-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
+109-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
 110            </intent-filter>
 111        </service>
 112
 113        <meta-data
-113-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:49
+113-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:49
 114            android:name="com.google.firebase.messaging.default_notification_channel_id"
-114-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:69:13-89
+114-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:69:13-89
 115            android:value="vidyalayaa_alerts" />
-115-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-46
+115-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-46
 116        <meta-data
-116-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:71:9-73:60
+116-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:71:9-73:60
 117            android:name="com.google.firebase.messaging.default_notification_icon"
-117-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:72:13-83
+117-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:72:13-83
 118            android:resource="@drawable/ic_notification" />
-118-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:73:13-57
+118-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:73:13-57
 119        <meta-data
-119-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:74:9-76:57
+119-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:74:9-76:57
 120            android:name="com.google.firebase.messaging.default_notification_color"
-120-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:75:13-84
+120-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:75:13-84
 121            android:resource="@color/brand_lime_dark" />
-121-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:76:13-54
+121-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:76:13-54
 122
 123        <provider
 124            android:name="androidx.core.content.FileProvider"
-124-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:79:13-62
+124-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:79:13-62
 125            android:authorities="com.vidyalayaa.app.fileprovider"
-125-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:80:13-64
+125-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:80:13-64
 126            android:exported="false"
-126-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:81:13-37
+126-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:81:13-37
 127            android:grantUriPermissions="true" >
-127-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:82:13-47
+127-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:82:13-47
 128            <meta-data
-128-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:83:13-85:54
+128-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:83:13-85:54
 129                android:name="android.support.FILE_PROVIDER_PATHS"
-129-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:84:17-67
+129-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:84:17-67
 130                android:resource="@xml/file_paths" />
-130-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:85:17-51
+130-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:85:17-51
 131        </provider>
 132
 133        <service
@@ -359,10 +359,10 @@
 192            android:exported="false" >
 192-->[com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:49:13-37
 193            <intent-filter android:priority="-500" >
-193-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:63:13-65:29
+193-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:63:13-65:29
 194                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-194-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
-194-->D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
+194-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
+194-->C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
 195            </intent-filter>
 196        </service>
 197        <service

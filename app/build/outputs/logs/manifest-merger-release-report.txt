@@ -1,28 +1,28 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:78:9-86:20
+INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:78:9-86:20
 	android:grantUriPermissions
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:82:13-47
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:82:13-47
 	android:authorities
-		INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:80:13-64
+		INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:80:13-64
 	android:exported
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:81:13-37
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:81:13-37
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:79:13-62
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:79:13-62
 manifest
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:1-88:12
-INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:1-88:12
-INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:1-88:12
-INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:1-88:12
-MERGED from [androidx.browser:browser:1.9.0] C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.navigation:navigation-runtime-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.navigation:navigation-common-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.navigation:navigation-compose-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\AndroidManifest.xml:2:1-7:12
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:1-88:12
+INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:1-88:12
+INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:1-88:12
+INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:1-88:12
 MERGED from [androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:17:1-52:12
 MERGED from [com.google.android.libraries.identity.googleid:googleid:1.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\75e6360e0fc445999424bdc854e48a35\transformed\googleid-1.1.1\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.credentials:credentials:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\97d8d9b3b730e497c074a002013b9a68\transformed\credentials-1.5.0\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:17:1-29:12
+MERGED from [androidx.browser:browser:1.9.0] C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-compose-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.core:core-splashscreen:1.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7fff44b4e99c39315afe812afdd76f3b\transformed\core-splashscreen-1.2.0\AndroidManifest.xml:17:1-22:12
 MERGED from [io.coil-kt:coil-compose:2.7.0] C:\Users\anubh\.gradle\caches\8.13\transforms\39b94f4d6b58b5c3f7cb80923e002e23\transformed\coil-compose-2.7.0\AndroidManifest.xml:2:1-7:12
 MERGED from [io.coil-kt:coil-compose-base:2.7.0] C:\Users\anubh\.gradle\caches\8.13\transforms\4669f1cf0a8f3f10e0715887248228d2\transformed\coil-compose-base-2.7.0\AndroidManifest.xml:2:1-7:12
@@ -123,23 +123,23 @@ MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] C:\Users\anubh\.
 MERGED from [com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:15:1-41:12
 MERGED from [com.google.android.datatransport:transport-api:3.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\2db3e05d1d1ccfb335e236d89294938a\transformed\transport-api-3.1.0\AndroidManifest.xml:15:1-20:12
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\cf10e3d89e48b20f84bbf6fea271b329\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
-MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7810d1a82282eadbfbb384ebc546acae\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\anubh\.gradle\caches\8.13\transforms\d84b3267c4c7c0a58194bad87655ee4a\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7810d1a82282eadbfbb384ebc546acae\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\anubh\.gradle\caches\8.13\transforms\cf90f2c700d3af2ff6e67cc60c640c6e\transformed\exifinterface-1.3.7\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\anubh\.gradle\caches\8.13\transforms\640433e711f962c5eb974cefc62d831f\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.print:print:1.0.0] C:\Users\anubh\.gradle\caches\8.13\transforms\89daec18e4988c2f09a28d3b5de7a267\transformed\print-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.sqlite:sqlite-framework:2.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\566de88127a07034ae856ce3d87e5570\transformed\sqlite-framework-2.4.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c292c81564ee14ca8b312e07ca35b9fe\transformed\sqlite-2.4.0\AndroidManifest.xml:17:1-22:12
 	package
-		INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
 	android:versionName
-		INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
 	android:versionCode
-		INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
 	xmlns:android
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:11-69
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:2:11-69
 uses-permission#android.permission.INTERNET
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:5-67
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:5-67
 MERGED from [com.google.android.gms:play-services-cloud-messaging:17.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\55a8abcbbe95dc080830dc2c17a6fdbe\transformed\play-services-cloud-messaging-17.2.0\AndroidManifest.xml:8:5-67
 MERGED from [com.google.android.gms:play-services-cloud-messaging:17.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\55a8abcbbe95dc080830dc2c17a6fdbe\transformed\play-services-cloud-messaging-17.2.0\AndroidManifest.xml:8:5-67
 MERGED from [com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\aaa9d132d87324f2938c00c17dd0c017\transformed\firebase-installations-19.0.1\AndroidManifest.xml:8:5-67
@@ -147,9 +147,9 @@ MERGED from [com.google.firebase:firebase-installations:19.0.1] C:\Users\anubh\.
 MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:25:5-67
 MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\c5fdb9778b878911ed4b7465240187cf\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:25:5-67
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:22-64
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:4:22-64
 uses-permission#android.permission.ACCESS_NETWORK_STATE
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:5-79
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:5-79
 MERGED from [com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:22:5-79
 MERGED from [com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:22:5-79
 MERGED from [com.google.android.gms:play-services-cloud-messaging:17.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\55a8abcbbe95dc080830dc2c17a6fdbe\transformed\play-services-cloud-messaging-17.2.0\AndroidManifest.xml:7:5-79
@@ -163,50 +163,50 @@ MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Us
 MERGED from [com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:22:5-79
 MERGED from [com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\anubh\.gradle\caches\8.13\transforms\00cb92c14093d0af46fa73bc693bbbef\transformed\transport-runtime-3.1.9\AndroidManifest.xml:22:5-79
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:22-76
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:5:22-76
 uses-permission#android.permission.POST_NOTIFICATIONS
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:5-77
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:5-77
 MERGED from [com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:23:5-77
 MERGED from [com.google.firebase:firebase-messaging:25.0.1] C:\Users\anubh\.gradle\caches\8.13\transforms\8a67f10f4bf43ff69dc7cfb32f8e3a22\transformed\firebase-messaging-25.0.1\AndroidManifest.xml:23:5-77
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:22-74
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:6:22-74
 uses-permission#android.permission.CAMERA
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:5-65
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:5-65
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:22-62
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:7:22-62
 uses-feature#android.hardware.camera
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:5-85
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:5-85
 	android:required
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:58-82
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:58-82
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:19-57
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:8:19-57
 uses-permission#android.permission.NFC
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:5-62
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:5-62
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:22-59
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:9:22-59
 uses-feature#android.hardware.nfc
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:5-82
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:5-82
 	android:required
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:55-79
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:55-79
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:19-54
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:10:19-54
 uses-permission#android.permission.READ_MEDIA_IMAGES
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:5-76
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:5-76
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:22-73
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:11:22-73
 uses-permission#android.permission.READ_EXTERNAL_STORAGE
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:5-107
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:5-107
 	android:maxSdkVersion
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:78-104
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:78-104
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:22-77
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:12:22-77
 uses-permission#android.permission.VIBRATE
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:5-66
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:5-66
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:22-63
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:13:22-63
 application
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:15:5-87:19
-INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:15:5-87:19
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:15:5-87:19
+INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:15:5-87:19
 MERGED from [androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:23:5-50:19
 MERGED from [androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:23:5-50:19
 MERGED from [com.google.android.gms:play-services-auth:21.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\63e2bf650b308f4778c98de0143a0a2c\transformed\play-services-auth-21.1.1\AndroidManifest.xml:22:5-38:19
@@ -256,137 +256,129 @@ MERGED from [com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\cf10e3d89e48b20f84bbf6fea271b329\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\cf10e3d89e48b20f84bbf6fea271b329\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
 	android:extractNativeLibs
-		INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
 	android:roundIcon
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:21:9-54
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:21:9-54
 	android:icon
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:20:9-43
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:20:9-43
 	android:networkSecurityConfig
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:23:9-69
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:23:9-69
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.17.0] C:\Users\anubh\.gradle\caches\8.13\transforms\3774525d9c87860a80459aa83beab4c0\transformed\core-1.17.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:24:9-35
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:24:9-35
 	android:label
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:22:9-41
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:22:9-41
 	android:fullBackupContent
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:19:9-42
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:19:9-42
 	android:allowBackup
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:17:9-36
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:17:9-36
 	android:theme
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:25:9-48
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:25:9-48
 	android:enableOnBackInvokedCallback
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:26:9-51
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:26:9-51
 	android:dataExtractionRules
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:18:9-65
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:18:9-65
 	android:usesCleartextTraffic
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:27:9-45
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:27:9-45
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:16:9-38
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:16:9-38
 activity#com.vidyalayaa.app.MainActivity
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:29:9-58:20
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:29:9-58:20
 	android:launchMode
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:32:13-43
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:32:13-43
 	android:windowSoftInputMode
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:34:13-55
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:34:13-55
 	android:exported
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:31:13-36
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:31:13-36
 	android:configChanges
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:33:13-94
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:33:13-94
 	android:theme
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:35:13-59
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:35:13-59
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:30:13-41
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:30:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:36:13-39:29
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:36:13-39:29
 action#android.intent.action.MAIN
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:17-69
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:17-69
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:25-66
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:37:25-66
 category#android.intent.category.LAUNCHER
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:17-77
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:17-77
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:27-74
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:38:27-74
 intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:auth+data:pathPrefix:/callback+data:scheme:vidyalayaa
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:13-45:29
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:13-45:29
 	android:autoVerify
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:28-54
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:40:28-54
 action#android.intent.action.VIEW
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:17-69
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:41:25-66
 category#android.intent.category.DEFAULT
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:17-76
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:42:27-73
 category#android.intent.category.BROWSABLE
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:17-78
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:43:27-75
 data
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:17-104
 	android:host
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:51-70
 	android:scheme
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:23-50
 	android:pathPrefix
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:71-101
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:44:71-101
 intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:open+data:scheme:vidyalayaa
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:13-51:29
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:13-51:29
 	android:autoVerify
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:28-54
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:46:28-54
 intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:vidyalayaa-tech.web.app+data:pathPrefix:/auth/+data:scheme:https
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:13-57:29
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:13-57:29
 	android:autoVerify
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:28-54
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:52:28-54
 service#com.vidyalayaa.app.push.VidyalayaaMessagingService
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:60:9-66:19
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:60:9-66:19
 	android:exported
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:62:13-37
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:62:13-37
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:61:13-60
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:61:13-60
 intent-filter#action:name:com.google.firebase.MESSAGING_EVENT
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:63:13-65:29
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:63:13-65:29
 action#com.google.firebase.MESSAGING_EVENT
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:17-78
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:64:25-75
 meta-data#com.google.firebase.messaging.default_notification_channel_id
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:49
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:68:9-70:49
 	android:value
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-46
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:70:13-46
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:69:13-89
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:69:13-89
 meta-data#com.google.firebase.messaging.default_notification_icon
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:71:9-73:60
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:71:9-73:60
 	android:resource
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:73:13-57
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:73:13-57
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:72:13-83
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:72:13-83
 meta-data#com.google.firebase.messaging.default_notification_color
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:74:9-76:57
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:74:9-76:57
 	android:resource
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:76:13-54
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:76:13-54
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:75:13-84
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:75:13-84
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:83:13-85:54
+ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:83:13-85:54
 	android:resource
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:85:17-51
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:85:17-51
 	android:name
-		ADDED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:84:17-67
+		ADDED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml:84:17-67
 uses-sdk
-INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
-INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
-MERGED from [androidx.browser:browser:1.9.0] C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.browser:browser:1.9.0] C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.navigation:navigation-runtime-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\AndroidManifest.xml:20:5-44
-MERGED from [androidx.navigation:navigation-runtime-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\AndroidManifest.xml:20:5-44
-MERGED from [androidx.navigation:navigation-common-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\AndroidManifest.xml:20:5-44
-MERGED from [androidx.navigation:navigation-common-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\AndroidManifest.xml:20:5-44
-MERGED from [androidx.navigation:navigation-compose-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\AndroidManifest.xml:5:5-44
-MERGED from [androidx.navigation:navigation-compose-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\AndroidManifest.xml:5:5-44
+INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
 MERGED from [androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:21:5-44
 MERGED from [androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:21:5-44
 MERGED from [com.google.android.libraries.identity.googleid:googleid:1.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\75e6360e0fc445999424bdc854e48a35\transformed\googleid-1.1.1\AndroidManifest.xml:5:5-44
@@ -395,6 +387,14 @@ MERGED from [androidx.credentials:credentials:1.5.0] C:\Users\anubh\.gradle\cach
 MERGED from [androidx.credentials:credentials:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\97d8d9b3b730e497c074a002013b9a68\transformed\credentials-1.5.0\AndroidManifest.xml:5:5-44
 MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.biometric:biometric:1.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c18b9e242c0ab0f3fef350b093e3c400\transformed\biometric-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.browser:browser:1.9.0] C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.browser:browser:1.9.0] C:\Users\anubh\.gradle\caches\8.13\transforms\92faf30d0e59fd2a02fcf55794e14e14\transformed\browser-1.9.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\67ea71c2b873ad3960daf1a7a58019ec\transformed\navigation-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\4cdef30e676b9687e23a9005f02d9c9d\transformed\navigation-common-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-compose-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose-android:2.9.5] C:\Users\anubh\.gradle\caches\8.13\transforms\a2dff0c3ce7c03d10bd0159077d48850\transformed\navigation-compose-release\AndroidManifest.xml:5:5-44
 MERGED from [androidx.core:core-splashscreen:1.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7fff44b4e99c39315afe812afdd76f3b\transformed\core-splashscreen-1.2.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.core:core-splashscreen:1.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7fff44b4e99c39315afe812afdd76f3b\transformed\core-splashscreen-1.2.0\AndroidManifest.xml:20:5-44
 MERGED from [io.coil-kt:coil-compose:2.7.0] C:\Users\anubh\.gradle\caches\8.13\transforms\39b94f4d6b58b5c3f7cb80923e002e23\transformed\coil-compose-2.7.0\AndroidManifest.xml:5:5-44
@@ -595,10 +595,10 @@ MERGED from [com.google.android.datatransport:transport-api:3.1.0] C:\Users\anub
 MERGED from [com.google.android.datatransport:transport-api:3.1.0] C:\Users\anubh\.gradle\caches\8.13\transforms\2db3e05d1d1ccfb335e236d89294938a\transformed\transport-api-3.1.0\AndroidManifest.xml:18:5-44
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\cf10e3d89e48b20f84bbf6fea271b329\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\anubh\.gradle\caches\8.13\transforms\cf10e3d89e48b20f84bbf6fea271b329\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7810d1a82282eadbfbb384ebc546acae\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7810d1a82282eadbfbb384ebc546acae\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\anubh\.gradle\caches\8.13\transforms\d84b3267c4c7c0a58194bad87655ee4a\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\anubh\.gradle\caches\8.13\transforms\d84b3267c4c7c0a58194bad87655ee4a\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7810d1a82282eadbfbb384ebc546acae\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\anubh\.gradle\caches\8.13\transforms\7810d1a82282eadbfbb384ebc546acae\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\anubh\.gradle\caches\8.13\transforms\cf90f2c700d3af2ff6e67cc60c640c6e\transformed\exifinterface-1.3.7\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.exifinterface:exifinterface:1.3.7] C:\Users\anubh\.gradle\caches\8.13\transforms\cf90f2c700d3af2ff6e67cc60c640c6e\transformed\exifinterface-1.3.7\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\anubh\.gradle\caches\8.13\transforms\640433e711f962c5eb974cefc62d831f\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
@@ -610,9 +610,9 @@ MERGED from [androidx.sqlite:sqlite-framework:2.4.0] C:\Users\anubh\.gradle\cach
 MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c292c81564ee14ca8b312e07ca35b9fe\transformed\sqlite-2.4.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\anubh\.gradle\caches\8.13\transforms\c292c81564ee14ca8b312e07ca35b9fe\transformed\sqlite-2.4.0\AndroidManifest.xml:20:5-44
 	android:targetSdkVersion
-		INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\anubh\vidyalayaa-app\app\src\main\AndroidManifest.xml
 service#androidx.credentials.playservices.CredentialProviderMetadataHolder
 ADDED from [androidx.credentials:credentials-play-services-auth:1.5.0] C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\AndroidManifest.xml:24:9-32:19
 	android:enabled
