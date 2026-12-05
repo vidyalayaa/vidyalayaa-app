@@ -35,23 +35,24 @@ jobs:
             platforms;android-36
             build-tools;35.0.0
 
-      - name: Decode Keystore
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
-        id: keystore
-        uses: timheuer/base64-to-file@v1.2
-        with:
-          fileName: 'keystore.jks'
-          encodedString: ${{ secrets.KEYSTORE_BASE64 }}
-
-      - name: Create keystore.properties
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+      - name: Configure Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          cat > keystore.properties <<EOF
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > keystore.jks
+            cat > keystore.properties <<EOF
           storeFile=keystore.jks
-          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
-          keyAlias=${{ secrets.KEY_ALIAS }}
-          keyPassword=${{ secrets.KEY_PASSWORD }}
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
           EOF
+          else
+            echo "KEYSTORE_BASE64 not set; building unsigned release APK."
+          fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
