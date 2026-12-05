@@ -683,6 +683,12 @@ fun ResourceDetailScreen(
                             Spacer(Modifier.height(16.dp))
                             Button(
                                 onClick = {
+                                    // Client-side validation for required fields
+                                    val missing = validateRequiredFields(spec, values, booleans)
+                                    if (missing.isNotEmpty()) {
+                                        error = "Please fill in all required fields: ${missing.joinToString(", ")}"
+                                        return@Button
+                                    }
                                     saving = true
                                     error = null
                                     scope.launch {
@@ -854,6 +860,30 @@ internal fun SelectField(
             }
         }
     }
+}
+
+/**
+ * Validates required fields before saving. Returns a list of missing required field labels,
+ * or empty list if all required fields are filled.
+ */
+internal fun validateRequiredFields(
+    spec: ResourceSpec,
+    values: Map<String, String>,
+    booleans: Map<String, Boolean>,
+): List<String> {
+    val missing = mutableListOf<String>()
+    spec.fields.forEach { field ->
+        if (!field.optional) {
+            val hasValue = when (field.type) {
+                FieldType.CHECKBOX -> booleans[field.key] == true
+                else -> values[field.key]?.trim()?.isNotBlank() == true
+            }
+            if (!hasValue) {
+                missing.add(field.label)
+            }
+        }
+    }
+    return missing
 }
 
 internal fun buildResourceBody(
