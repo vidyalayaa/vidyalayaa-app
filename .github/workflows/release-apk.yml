@@ -29,6 +29,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          api-level: 36
+          ndk-version: r27c
+          build-tools-version: '35.0.0'
+          cmdline-tools-version: 'latest'
 
       - name: Decode Keystore
         id: keystore
