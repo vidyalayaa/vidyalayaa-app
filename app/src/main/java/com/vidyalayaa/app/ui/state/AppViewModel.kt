@@ -279,6 +279,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val currentUserId = _state.value.me?.id.orEmpty()
             val currentSchoolId = _state.value.me?.school?.schoolId ?: settings.selectedSchoolId
             runCatching { container.push.unregister(currentUserId, currentSchoolId) }
+            // Revoke only this Android session on the backend so website & other devices stay independent.
+            auth.currentSessionId()?.let { sid -> runCatching { repo.endSession(sid) } }
             NotificationSyncWorker.cancel(getApplication())
             runCatching { auth.signOut() }
             settings.resetForSignOut()

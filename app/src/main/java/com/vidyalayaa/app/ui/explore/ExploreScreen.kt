@@ -73,6 +73,9 @@ import com.vidyalayaa.app.ui.components.StatusBadge
 import com.vidyalayaa.app.ui.components.SupportContactDialog
 import com.vidyalayaa.app.ui.components.SurfaceCard
 import com.vidyalayaa.app.ui.components.ThemeToggleButton
+import com.vidyalayaa.app.ui.legal.LegalDoc
+import com.vidyalayaa.app.ui.legal.LegalDocumentDialog
+import com.vidyalayaa.app.ui.legal.LegalLinksRow
 import com.vidyalayaa.app.ui.theme.brand
 
 private data class ExploreRoleTab(
@@ -242,11 +245,16 @@ fun ExploreScreen(
     var selectedRoleIndex by remember { mutableIntStateOf(0) }
     var expandedFaqIndex by remember { mutableIntStateOf(-1) }
     var showSupportDialog by remember { mutableStateOf(false) }
+    var activeLegalDoc by remember { mutableStateOf<LegalDoc?>(null) }
 
     BackHandler { onSignInOrWorkspace() }
 
     if (showSupportDialog) {
         SupportContactDialog(onDismiss = { showSupportDialog = false })
+    }
+
+    activeLegalDoc?.let { doc ->
+        LegalDocumentDialog(initialDoc = doc, onDismiss = { activeLegalDoc = null })
     }
 
     Column(
@@ -647,17 +655,23 @@ fun ExploreScreen(
             }
 
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text("vidyalayaa.", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = brand.muted)
-                    Text(
-                        SUPPORT_EMAIL,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = brand.muted,
-                        modifier = Modifier.clickable { showSupportDialog = true },
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("vidyalayaa.", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = brand.muted)
+                        Text(
+                            SUPPORT_EMAIL,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = brand.muted,
+                            modifier = Modifier.clickable { showSupportDialog = true },
+                        )
+                    }
+                    LegalLinksRow(
+                        onOpenDoc = { activeLegalDoc = it },
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                     )
                 }
             }

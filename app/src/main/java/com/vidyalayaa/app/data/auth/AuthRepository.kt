@@ -548,6 +548,8 @@ class AuthRepository(
 
     fun currentJwt(): JsonObject? = session?.claims
 
+    fun currentSessionId(): String? = parseJwtSessionId(session?.claims)
+
     private fun postJson(
         url: String,
         payload: JsonObject,
@@ -560,8 +562,8 @@ class AuthRepository(
             .header("apikey", anonKey)
             .header("Accept", "application/json")
             .header("Content-Type", "application/json")
-            .header("User-Agent", "Vidyalayaa-Android/1.0")
-            .header("X-Client-Info", "vidyalayaa-android/1.0")
+            .header("User-Agent", "Vidyalayaa-Android/${BuildConfig.VERSION_NAME}")
+            .header("X-Client-Info", "vidyalayaa-android/${BuildConfig.VERSION_NAME}")
         val token = overrideToken ?: if (authorized) session?.accessToken else null
         if (!token.isNullOrBlank()) builder.header("Authorization", "Bearer $token")
         client.newCall(builder.build()).execute().use { response ->
@@ -576,6 +578,8 @@ class AuthRepository(
             .url(url)
             .header("apikey", anonKey)
             .header("Accept", "application/json")
+            .header("User-Agent", "Vidyalayaa-Android/${BuildConfig.VERSION_NAME}")
+            .header("X-Client-Info", "vidyalayaa-android/${BuildConfig.VERSION_NAME}")
             .header("Authorization", "Bearer ${active.accessToken}")
             .build()
         client.newCall(request).execute().use { response ->
@@ -675,5 +679,15 @@ class AuthException(
 ) : Exception(message) {
     val isCaptchaRequired: Boolean
         get() = code == "captcha_required" ||
+                code == "cloudflare_challenge" ||
                 message?.contains("captcha", ignoreCase = true) == true
+}
+
+internal fun parseJwtSessionId(claims: JsonObject?): String? {
+    val raw = (claims?.get("session_id") as? JsonElement)
+        ?.let { runCatching { it.jsonPrimitive.content }.getOrNull() }
+        ?.trim()
+        ?: return null
+    val uuidPattern = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+    return if (uuidPattern.matches(raw)) raw else null
 }

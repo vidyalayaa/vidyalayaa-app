@@ -12,8 +12,8 @@
         errorLine1="            prefs.edit().remove(key).commit()"
         errorLine2="                                     ~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="71"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="83"
             column="38"/>
     </issue>
 
@@ -28,8 +28,8 @@
         errorLine1="        prefs.edit().remove(key).commit()"
         errorLine2="                                 ~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="77"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="89"
             column="34"/>
     </issue>
 
@@ -44,8 +44,8 @@
         errorLine1="        prefs.edit().remove(SESSION_KEY).commit()"
         errorLine2="                                         ~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="81"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="93"
             column="42"/>
     </issue>
 
@@ -60,7 +60,7 @@
         errorLine1="        android:enableOnBackInvokedCallback=&quot;true&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\AndroidManifest.xml"
             line="26"
             column="9"/>
     </issue>
@@ -78,7 +78,7 @@
         errorLine1="    &lt;uses-permission android:name=&quot;android.permission.READ_MEDIA_IMAGES&quot; />"
         errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\AndroidManifest.xml"
             line="11"
             column="36"/>
     </issue>
@@ -86,7 +86,7 @@
     <issue
         id="AndroidGradlePluginVersion"
         severity="Warning"
-        message="A newer version of Gradle than 8.13 is available: 8.14.8"
+        message="A newer version of Gradle than 8.13 is available: 8.14.9"
         category="Correctness"
         priority="4"
         summary="Obsolete Android Gradle Plugin Version"
@@ -94,7 +94,7 @@
         errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\gradle\wrapper\gradle-wrapper.properties"
+            file="D:\AI\App-and-Website\vidyalayaa-app\gradle\wrapper\gradle-wrapper.properties"
             line="3"
             column="17"/>
     </issue>
@@ -110,7 +110,7 @@
         errorLine1="    implementation(&quot;androidx.core:core-ktx:1.17.0&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
             line="109"
             column="20"/>
     </issue>
@@ -126,8 +126,24 @@
         errorLine1="    implementation(&quot;androidx.activity:activity-compose:1.11.0&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
             line="111"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        severity="Warning"
+        message="A newer version of androidx.biometric:biometric than 1.1.0 is available: 1.4.0"
+        category="Correctness"
+        priority="4"
+        summary="Obsolete Gradle Dependency"
+        explanation="This detector looks for usages of libraries where the version you are using is not the current stable release. Using older versions is fine, and there are cases where you deliberately want to stick with an older version. However, you may simply not be aware that a more recent version is available, and that is what this lint check helps find."
+        errorLine1="    implementation(&quot;androidx.biometric:biometric:1.1.0&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="112"
             column="20"/>
     </issue>
 
@@ -142,8 +158,8 @@
         errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-runtime-ktx:2.9.4&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="112"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="113"
             column="20"/>
     </issue>
 
@@ -158,8 +174,8 @@
         errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-runtime-compose:2.9.4&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="113"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="114"
             column="20"/>
     </issue>
 
@@ -174,8 +190,8 @@
         errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="114"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="115"
             column="20"/>
     </issue>
 
@@ -190,8 +206,8 @@
         errorLine1="    implementation(&quot;androidx.navigation:navigation-compose:2.9.5&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="115"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="116"
             column="20"/>
     </issue>
 
@@ -206,8 +222,8 @@
         errorLine1="    implementation(&quot;androidx.browser:browser:1.9.0&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="116"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="117"
             column="20"/>
     </issue>
 
@@ -222,8 +238,8 @@
         errorLine1="    implementation(&quot;androidx.credentials:credentials:1.5.0&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="117"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="118"
             column="20"/>
     </issue>
 
@@ -238,8 +254,8 @@
         errorLine1="    implementation(&quot;androidx.credentials:credentials-play-services-auth:1.5.0&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="118"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="119"
             column="20"/>
     </issue>
 
@@ -254,8 +270,8 @@
         errorLine1="    implementation(&quot;com.google.android.libraries.identity.googleid:googleid:1.1.1&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="119"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="120"
             column="20"/>
     </issue>
 
@@ -270,15 +286,15 @@
         errorLine1="    implementation(&quot;androidx.work:work-runtime-ktx:2.10.5&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="120"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="121"
             column="20"/>
     </issue>
 
     <issue
         id="GradleDependency"
         severity="Warning"
-        message="A newer version of com.google.firebase:firebase-bom than 34.4.0 is available: 35.2.0"
+        message="A newer version of com.google.firebase:firebase-bom than 34.4.0 is available: 35.3.0"
         category="Correctness"
         priority="4"
         summary="Obsolete Gradle Dependency"
@@ -286,8 +302,8 @@
         errorLine1="    implementation(platform(&quot;com.google.firebase:firebase-bom:34.4.0&quot;))"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="138"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="139"
             column="20"/>
     </issue>
 
@@ -302,8 +318,8 @@
         errorLine1="    implementation(&quot;org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="131"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="132"
             column="20"/>
     </issue>
 
@@ -318,8 +334,8 @@
         errorLine1="    implementation(&quot;org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="132"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="133"
             column="20"/>
     </issue>
 
@@ -334,8 +350,8 @@
         errorLine1="    implementation(&quot;com.squareup.okhttp3:okhttp:4.12.0&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="134"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="135"
             column="20"/>
     </issue>
 
@@ -350,8 +366,8 @@
         errorLine1="    implementation(&quot;com.google.zxing:core:3.5.3&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="136"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="137"
             column="20"/>
     </issue>
 
@@ -366,8 +382,8 @@
         errorLine1="    testImplementation(&quot;org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2&quot;)"
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="142"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="143"
             column="24"/>
     </issue>
 
@@ -382,8 +398,8 @@
         errorLine1="    testImplementation(&quot;com.squareup.okhttp3:mockwebserver:4.12.0&quot;)"
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="143"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="144"
             column="24"/>
     </issue>
 
@@ -398,8 +414,8 @@
         errorLine1="    testImplementation(&quot;org.json:json:20240303&quot;)"
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\build.gradle.kts"
-            line="144"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts"
+            line="145"
             column="24"/>
     </issue>
 
@@ -414,7 +430,7 @@
         errorLine1="    val wide = LocalConfiguration.current.screenWidthDp >= 840"
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt"
             line="251"
             column="16"/>
     </issue>
@@ -430,8 +446,8 @@
         errorLine1="    val wide = LocalConfiguration.current.screenWidthDp >= 840"
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt"
-            line="1213"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt"
+            line="1160"
             column="16"/>
     </issue>
 
@@ -446,8 +462,8 @@
         errorLine1="fun GoogleLogo(modifier: Modifier = Modifier.size(20.dp)) {"
         errorLine2="               ~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="175"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
+            line="178"
             column="16"/>
     </issue>
 
@@ -462,7 +478,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt"
             line="416"
             column="5"/>
     </issue>
@@ -478,7 +494,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt"
             line="643"
             column="5"/>
     </issue>
@@ -494,7 +510,7 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\MediaComponents.kt"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\MediaComponents.kt"
             line="126"
             column="5"/>
     </issue>
@@ -510,8 +526,8 @@
         errorLine1="    modifier: Modifier = Modifier,"
         errorLine2="    ~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\resources\ResourceScreens.kt"
-            line="827"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\resources\ResourceScreens.kt"
+            line="833"
             column="5"/>
     </issue>
 
@@ -526,8 +542,8 @@
         errorLine1="                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt"
-            line="150"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt"
+            line="182"
             column="21"/>
     </issue>
 
@@ -542,7 +558,7 @@
         errorLine1="        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
         errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\notifications\NotificationsScreens.kt"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\notifications\NotificationsScreens.kt"
             line="190"
             column="26"/>
     </issue>
@@ -556,7 +572,7 @@
         summary="Obsolete SDK_INT Version Check"
         explanation="This check flags version checks that are not necessary, because the `minSdkVersion` (or surrounding known API level) is already at least as high as the version checked for.&#xA;&#xA;Similarly, it also looks for resources in `-vNN` folders, such as `values-v14` where the version qualifier is less than or equal to the `minSdkVersion`, where the contents should be merged into the best folder.">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\res\mipmap-anydpi-v26"/>
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\res\mipmap-anydpi-v26"/>
     </issue>
 
     <issue
@@ -570,7 +586,7 @@
         errorLine1="    &lt;color name=&quot;brand_lime&quot;>#C7F55B&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\res\values\colors.xml"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\res\values\colors.xml"
             line="4"
             column="12"/>
     </issue>
@@ -586,7 +602,7 @@
         errorLine1="    &lt;color name=&quot;white&quot;>#FFFFFF&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\res\values\colors.xml"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\res\values\colors.xml"
             line="7"
             column="12"/>
     </issue>
@@ -602,8 +618,8 @@
         errorLine1="                                    Intent(Intent.ACTION_SENDTO, Uri.parse(&quot;mailto:$SUPPORT_EMAIL&quot;)),"
         errorLine2="                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\admin\AccountSecurityScreens.kt"
-            line="1587"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\admin\AccountSecurityScreens.kt"
+            line="1624"
             column="66"/>
     </issue>
 
@@ -618,8 +634,8 @@
         errorLine1="        return Uri.parse(&quot;$supabaseUrl/auth/v1/authorize&quot;).buildUpon()"
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\auth\AuthRepository.kt"
-            line="390"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\auth\AuthRepository.kt"
+            line="394"
             column="16"/>
     </issue>
 
@@ -634,8 +650,8 @@
         errorLine1="        val bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.RGB_565)"
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="2040"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
+            line="2102"
             column="19"/>
     </issue>
 
@@ -650,8 +666,8 @@
         errorLine1="                bmp.setPixel(x, y, if (matrix[x, y]) android.graphics.Color.BLACK else android.graphics.Color.WHITE)"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="2043"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
+            line="2105"
             column="17"/>
     </issue>
 
@@ -666,8 +682,8 @@
         errorLine1="    runCatching { intent.launchUrl(context, Uri.parse(url)) }"
         errorLine2="                                            ~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="2057"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
+            line="2119"
             column="45"/>
     </issue>
 
@@ -682,8 +698,8 @@
         errorLine1="            val viewIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))"
         errorLine2="                                                        ~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
-            line="2059"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt"
+            line="2121"
             column="57"/>
     </issue>
 
@@ -698,7 +714,7 @@
         errorLine1="                        data = Uri.parse(&quot;mailto:$SUPPORT_EMAIL?subject=${Uri.encode(&quot;Vidyalayaa support&quot;)}&quot;)"
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt"
             line="270"
             column="32"/>
     </issue>
@@ -714,9 +730,25 @@
         errorLine1="                        data = Uri.parse(&quot;mailto:$SUPPORT_EMAIL?subject=${Uri.encode(&quot;Vidyalayaa support&quot;)}&quot;)"
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt"
             line="270"
             column="32"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `String.toUri` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="                                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }"
+        errorLine2="                                                                                               ~~~~~~~~~~~~~~">
+        <location
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\fees\FeesAdvancedDialogs.kt"
+            line="235"
+            column="96"/>
     </issue>
 
     <issue
@@ -730,7 +762,7 @@
         errorLine1="            Bitmap.createScaledBitmap(square, targetSize, targetSize, true)"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\files\FileStore.kt"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\files\FileStore.kt"
             line="164"
             column="13"/>
     </issue>
@@ -746,8 +778,8 @@
         errorLine1="                    DeepLinkBus.emit(Uri.parse(&quot;vidyalayaa://open/$clean&quot;))"
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt"
-            line="115"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt"
+            line="147"
             column="38"/>
     </issue>
 
@@ -762,8 +794,8 @@
         errorLine1="    val parsed = Uri.parse(base)"
         errorLine2="                 ~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
-            line="158"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
+            line="165"
             column="18"/>
     </issue>
 
@@ -778,8 +810,24 @@
         errorLine1="                .setColor(android.graphics.Color.parseColor(&quot;#47651B&quot;))"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
-            line="384"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
+            line="405"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `String.toColorInt` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="                .setColor(android.graphics.Color.parseColor(&quot;#47651B&quot;))"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt"
+            line="411"
             column="27"/>
     </issue>
 
@@ -794,8 +842,8 @@
         errorLine1="            prefs.edit().putString(key, Base64.encodeToString(payload, Base64.NO_WRAP)).commit()"
         errorLine2="            ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="56"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="68"
             column="13"/>
     </issue>
 
@@ -810,8 +858,8 @@
         errorLine1="            prefs.edit().remove(key).commit()"
         errorLine2="            ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="71"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="83"
             column="13"/>
     </issue>
 
@@ -826,8 +874,8 @@
         errorLine1="        prefs.edit().remove(key).commit()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="77"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="89"
             column="9"/>
     </issue>
 
@@ -842,8 +890,8 @@
         errorLine1="        prefs.edit().remove(SESSION_KEY).commit()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="81"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="93"
             column="9"/>
     </issue>
 
@@ -858,8 +906,8 @@
         errorLine1="        val editor = prefs.edit()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="85"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="97"
             column="22"/>
     </issue>
 
@@ -874,8 +922,8 @@
         errorLine1="            prefs.edit().putString(&quot;api_base_url&quot;, value.trim().trimEnd(&apos;/&apos;)).apply()"
         errorLine2="            ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="148"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="160"
             column="13"/>
     </issue>
 
@@ -890,8 +938,8 @@
         errorLine1="        set(value) = prefs.edit().putString(&quot;school_id&quot;, value).apply()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="153"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="165"
             column="22"/>
     </issue>
 
@@ -906,8 +954,8 @@
         errorLine1="        set(value) = prefs.edit().putString(&quot;theme_mode&quot;, value).apply()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="157"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="169"
             column="22"/>
     </issue>
 
@@ -922,8 +970,56 @@
         errorLine1="        set(value) = prefs.edit().putBoolean(&quot;dynamic_color&quot;, value).apply()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="161"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="173"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        set(value) = prefs.edit().putBoolean(&quot;app_lock_enabled&quot;, value).apply()"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="177"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        set(value) = prefs.edit().putString(&quot;app_lock_auth_mode&quot;, value).apply()"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="182"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        set(value) = prefs.edit().putLong(&quot;app_lock_timeout_seconds&quot;, value.coerceAtLeast(0L)).apply()"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="186"
             column="22"/>
     </issue>
 
@@ -938,8 +1034,8 @@
         errorLine1="        set(value) = prefs.edit().putString(&quot;push_token_hash&quot;, value).apply()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="165"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="190"
             column="22"/>
     </issue>
 
@@ -954,8 +1050,8 @@
         errorLine1="        val editor = prefs.edit()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="174"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="199"
             column="22"/>
     </issue>
 
@@ -970,8 +1066,8 @@
         errorLine1="        val editor = prefs.edit().remove(&quot;push_token_hash&quot;)"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="181"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="206"
             column="22"/>
     </issue>
 
@@ -986,8 +1082,8 @@
         errorLine1="        prefs.edit().putBoolean(&quot;notif_enabled:$userId:$schoolId&quot;, enabled).apply()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="193"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="218"
             column="9"/>
     </issue>
 
@@ -1002,8 +1098,8 @@
         errorLine1="        val editor = prefs.edit().putStringSet(&quot;notif_read:$userId:$schoolId&quot;, capped)"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="218"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="243"
             column="22"/>
     </issue>
 
@@ -1018,8 +1114,8 @@
         errorLine1="        prefs.edit()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="252"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="277"
             column="9"/>
     </issue>
 
@@ -1034,8 +1130,8 @@
         errorLine1="        prefs.edit().putString(&quot;parent_child:$userId:$schoolId&quot;, childId).apply()"
         errorLine2="        ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="267"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="292"
             column="9"/>
     </issue>
 
@@ -1050,8 +1146,8 @@
         errorLine1="        val editor = prefs.edit()"
         errorLine2="                     ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="271"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="296"
             column="22"/>
     </issue>
 
@@ -1066,8 +1162,8 @@
         errorLine1="    fun markOnboardingSeen() = prefs.edit().putBoolean(&quot;onboarding_seen&quot;, true).apply()"
         errorLine2="                               ~~~~~~~~~~~~">
         <location
-            file="D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
-            line="280"
+            file="D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt"
+            line="306"
             column="32"/>
     </issue>
 

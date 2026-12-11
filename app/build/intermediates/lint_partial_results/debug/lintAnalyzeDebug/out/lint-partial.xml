@@ -4,20 +4,20 @@
             <map id="GET_CREDENTIAL_CALLS">
                 <location id="0"
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                    line="455"
+                    line="475"
                     column="21"
-                    startOffset="18858"
-                    endLine="455"
+                    startOffset="19712"
+                    endLine="475"
                     endColumn="52"
-                    endOffset="18889"/>
+                    endOffset="19743"/>
                 <location id="1"
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                    line="468"
+                    line="488"
                     column="25"
-                    startOffset="19599"
-                    endLine="468"
+                    startOffset="20453"
+                    endLine="488"
                     endColumn="56"
-                    endOffset="19630"/>
+                    endOffset="20484"/>
             </map>
         <entry
             name="SAW_NO_CREDENTIAL_EXCEPTION"
@@ -27,20 +27,20 @@
             <map id="OPTION_REFS">
                 <location id="0"
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                    line="451"
+                    line="471"
                     column="34"
-                    startOffset="18614"
-                    endLine="451"
+                    startOffset="19468"
+                    endLine="471"
                     endColumn="59"
-                    endOffset="18639"/>
+                    endOffset="19493"/>
                 <location id="1"
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                    line="461"
+                    line="481"
                     column="46"
-                    startOffset="19167"
-                    endLine="461"
+                    startOffset="20021"
+                    endLine="481"
                     endColumn="63"
-                    endOffset="19184"/>
+                    endOffset="20038"/>
             </map>
         <entry
             name="SAW_CREATE_FROM"
@@ -61,12 +61,12 @@
                     <map id="android.intent.action.SENDTO (used to start an activity)">
                         <location id="0"
                             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/admin/AccountSecurityScreens.kt"
-                            line="1587"
+                            line="1624"
                             column="37"
-                            startOffset="73682"
-                            endLine="1587"
+                            startOffset="75459"
+                            endLine="1624"
                             endColumn="101"
-                            endOffset="73746"/>
+                            endOffset="75523"/>
                         <location id="1"
                             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/components/Common.kt"
                             line="269"
@@ -79,12 +79,20 @@
                     <map id="android.intent.action.VIEW (used to start an activity)">
                         <location id="0"
                             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/auth/AuthScreens.kt"
-                            line="2059"
+                            line="2121"
                             column="30"
-                            startOffset="90771"
-                            endLine="2059"
+                            startOffset="93626"
+                            endLine="2121"
                             endColumn="72"
-                            endOffset="90813"/>
+                            endOffset="93668"/>
+                        <location id="1"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/fees/FeesAdvancedDialogs.kt"
+                            line="235"
+                            column="69"
+                            startOffset="11389"
+                            endLine="235"
+                            endColumn="111"
+                            endOffset="11431"/>
                     </map>
             </map>
     </map>

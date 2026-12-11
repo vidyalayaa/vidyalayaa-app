@@ -30,12 +30,12 @@
         <fix-data missing="android.permission.POST_NOTIFICATIONS"/>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/push/Push.kt"
-            line="393"
+            line="425"
             column="17"
-            startOffset="16572"
-            endLine="393"
+            startOffset="18139"
+            endLine="425"
             endColumn="90"
-            endOffset="16645"/>
+            endOffset="18212"/>
     </incident>
 
     <incident
@@ -82,12 +82,12 @@
         message="Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/vidyalayaa/app/ui/shell/Shell.kt"
-            line="1213"
+            line="1160"
             column="16"
-            startOffset="52307"
-            endLine="1213"
+            startOffset="50681"
+            endLine="1160"
             endColumn="56"
-            endOffset="52347"/>
+            endOffset="50721"/>
     </incident>
 
     <incident

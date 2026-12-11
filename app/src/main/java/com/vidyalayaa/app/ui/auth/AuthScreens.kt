@@ -130,6 +130,9 @@ import com.vidyalayaa.app.ui.components.SupportContactDialog
 import com.vidyalayaa.app.ui.components.SurfaceCard
 import com.vidyalayaa.app.ui.components.ThemeToggleButton
 import com.vidyalayaa.app.ui.components.friendlyMessage
+import com.vidyalayaa.app.ui.legal.LegalDoc
+import com.vidyalayaa.app.ui.legal.LegalDocumentDialog
+import com.vidyalayaa.app.ui.legal.LegalLinksRow
 import com.vidyalayaa.app.ui.theme.brand
 import com.vidyalayaa.app.util.roleLabel
 import kotlinx.coroutines.delay
@@ -266,6 +269,16 @@ fun LoginScreen(
     var otpChallengeCounter by remember { mutableIntStateOf(0) }
 
     var showSupportDialog by remember { mutableStateOf(false) }
+    var activeLegalDoc by remember { mutableStateOf<LegalDoc?>(null) }
+    var offerBrowserGoogleFallback by remember { mutableStateOf(false) }
+
+    fun resetTurnstileIfConsumed(error: Throwable?) {
+        val offlineError = error is AuthException && error.code == "OFFLINE"
+        if (!offlineError) {
+            captchaToken = null
+            challengeCounter += 1
+        }
+    }
 
     fun switchMode(target: LoginMode) {
         captchaToken = null
@@ -288,6 +301,10 @@ fun LoginScreen(
 
     if (showSupportDialog) {
         SupportContactDialog(onDismiss = { showSupportDialog = false })
+    }
+
+    activeLegalDoc?.let { doc ->
+        LegalDocumentDialog(initialDoc = doc, onDismiss = { activeLegalDoc = null })
     }
 
     if (showTurnstileModal) {
@@ -318,6 +335,7 @@ fun LoginScreen(
         error = null
         message = null
         scope.launch {
+            var caught: Throwable? = null
             try {
                 val result = container.auth.signInWithPassword(email, password, tokenOverride)
                 if (result.needsMfa) {
@@ -327,6 +345,7 @@ fun LoginScreen(
                     onAuthenticated()
                 }
             } catch (e: Exception) {
+                caught = e
                 if (e is AuthException && e.isCaptchaRequired) {
                     pendingCaptchaAction = { freshToken -> submitPassword(freshToken) }
                     showTurnstileModal = true
@@ -335,8 +354,7 @@ fun LoginScreen(
                     error = e.message ?: "Sign-in failed."
                 }
             } finally {
-                captchaToken = null
-                challengeCounter += 1
+                resetTurnstileIfConsumed(caught)
                 busy = false
             }
         }
@@ -352,11 +370,13 @@ fun LoginScreen(
         error = null
         message = null
         scope.launch {
+            var caught: Throwable? = null
             try {
                 container.auth.requestPasswordReset(email, tokenOverride)
                 cooldownSeconds = 60
                 message = "If this account exists, a recovery link has been sent."
             } catch (e: Exception) {
+                caught = e
                 if (e is AuthException && e.isCaptchaRequired) {
                     pendingCaptchaAction = { freshToken -> submitRecovery(freshToken) }
                     showTurnstileModal = true
@@ -365,8 +385,7 @@ fun LoginScreen(
                     error = e.message ?: "Could not send recovery link."
                 }
             } finally {
-                captchaToken = null
-                challengeCounter += 1
+                resetTurnstileIfConsumed(caught)
                 busy = false
             }
         }
@@ -415,16 +434,16 @@ fun LoginScreen(
                 googleError = "Complete the security check to finish signing in with Google."
             } else {
                 googleError = e.message ?: "Google sign-in could not be completed."
-                captchaToken = null
-                challengeCounter += 1
+                resetTurnstileIfConsumed(e)
             }
         }
     }
 
-    fun signInGoogle() {
+    fun launchGoogleCredentialFlow(tokenForExchange: String?) {
         if (googleBusy || busy) return
         googleBusy = true
         googleError = null
+        offerBrowserGoogleFallback = false
         error = null
         message = null
         scope.launch {
@@ -441,6 +460,7 @@ fun LoginScreen(
                 }
                 if (webClientId.isBlank()) {
                     googleError = "Google client configuration is missing in this build."
+                    offerBrowserGoogleFallback = true
                     return@launch
                 }
 
@@ -471,7 +491,7 @@ fun LoginScreen(
 
                 val googleCred = extractGoogleCredential(credResult.getOrNull()?.credential)
                 if (googleCred != null) {
-                    exchangeGoogleIdToken(googleCred.idToken, rawNonce, captchaToken)
+                    exchangeGoogleIdToken(googleCred.idToken, rawNonce, tokenForExchange)
                     return@launch
                 }
 
@@ -480,22 +500,35 @@ fun LoginScreen(
                 val looksLikeConfigError = listOf("16", "10", "28444", "developer", "caller", "reauth", "configuration")
                     .any { rawErrMsg.contains(it, ignoreCase = true) }
                 val sha1 = appSigningSha1(context)
+                offerBrowserGoogleFallback = err !is GetCredentialCancellationException || looksLikeConfigError
                 googleError = when {
                     err is GetCredentialCancellationException && !looksLikeConfigError ->
-                        "Google sign-in did not complete in the Google account prompt (package ${context.packageName}, SHA-1 ${sha1 ?: "unavailable"}). Ensure this app SHA-1 is added as an Android OAuth client in Google Cloud Console, or sign in with email & password below."
+                        "Google sign-in was cancelled. Try again or sign in with email & password below."
                     err is NoCredentialException ->
-                        "No eligible Google account credential was returned. Sign in with your email and password or email code below."
+                        "No eligible Google account credential was returned. Try browser Google sign-in below or sign in with email."
                     err is GetCredentialException ->
                         "Google Play Services could not verify this app (${err.message ?: err.type}). Package ${context.packageName}, SHA-1 ${sha1 ?: "unavailable"}."
                     else ->
-                        "Could not read a Google ID token on this device. Please try again or sign in with email and password."
+                        "Could not read a Google ID token on this device. Try browser Google sign-in or email & password."
                 }
             } catch (e: Exception) {
                 googleError = e.message ?: "Could not complete Google sign-in. Please try again."
+                offerBrowserGoogleFallback = true
             } finally {
                 googleBusy = false
             }
         }
+    }
+
+    fun signInGoogle() {
+        if (googleBusy || busy) return
+        if (BuildConfig.TURNSTILE_SITE_KEY.isNotBlank() && captchaToken.isNullOrBlank()) {
+            googleError = null
+            pendingCaptchaAction = { freshToken -> launchGoogleCredentialFlow(freshToken) }
+            showTurnstileModal = true
+            return
+        }
+        launchGoogleCredentialFlow(captchaToken)
     }
 
     fun sendOtp(tokenOverride: String? = otpCaptchaToken) {
@@ -507,11 +540,13 @@ fun LoginScreen(
         otpBusy = true
         otpError = null
         scope.launch {
+            var caught: Throwable? = null
             try {
                 container.auth.sendEmailOtp(otpEmail, tokenOverride)
                 cooldownSeconds = 60
                 otpSent = true
             } catch (e: Exception) {
+                caught = e
                 if (e is AuthException && e.isCaptchaRequired) {
                     pendingCaptchaAction = { fresh -> sendOtp(fresh) }
                     showTurnstileModal = true
@@ -520,8 +555,11 @@ fun LoginScreen(
                     otpError = e.message ?: "Could not send sign-in email."
                 }
             } finally {
-                otpCaptchaToken = null
-                otpChallengeCounter += 1
+                val offlineError = caught is AuthException && caught.code == "OFFLINE"
+                if (!offlineError) {
+                    otpCaptchaToken = null
+                    otpChallengeCounter += 1
+                }
                 otpBusy = false
             }
         }
@@ -727,6 +765,19 @@ fun LoginScreen(
                         googleError?.let {
                             Spacer(Modifier.height(6.dp))
                             AuthFeedbackBanner(it, isError = true)
+                            if (offerBrowserGoogleFallback) {
+                                Spacer(Modifier.height(4.dp))
+                                OutlinedButton(
+                                    onClick = {
+                                        runCatching { openCustomTab(context, container.auth.beginGoogleSignIn()) }
+                                            .onFailure { err -> googleError = err.message ?: "Could not open Google OAuth." }
+                                    },
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.fillMaxWidth().height(38.dp),
+                                ) {
+                                    Text("Use Google OAuth (returns to app)", style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
                         }
 
                         Spacer(Modifier.height(6.dp))
@@ -1132,6 +1183,10 @@ fun LoginScreen(
                         color = palette.muted,
                     )
                 }
+                LegalLinksRow(
+                    onOpenDoc = { activeLegalDoc = it },
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                )
             }
         }
     }
@@ -1724,6 +1779,11 @@ fun SchoolWelcomeScreen(
     var invError by remember { mutableStateOf<String?>(null) }
     var respondingId by remember { mutableStateOf<String?>(null) }
     var refreshInv by remember { mutableIntStateOf(0) }
+    var activeLegalDoc by remember { mutableStateOf<LegalDoc?>(null) }
+
+    activeLegalDoc?.let { doc ->
+        LegalDocumentDialog(initialDoc = doc, onDismiss = { activeLegalDoc = null })
+    }
 
     LaunchedEffect(refreshInv) {
         invLoading = true
@@ -1968,6 +2028,8 @@ fun SchoolWelcomeScreen(
         }
         Spacer(Modifier.height(24.dp))
         Text("Your school. Your people. In sync.", style = MaterialTheme.typography.labelSmall, color = palette.muted)
+        Spacer(Modifier.height(8.dp))
+        LegalLinksRow(onOpenDoc = { activeLegalDoc = it }, modifier = Modifier.fillMaxWidth())
     }
 }
 

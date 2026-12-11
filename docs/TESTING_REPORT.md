@@ -1,29 +1,31 @@
 # Testing Report — Vidyalayaa Android
 
 ## 1. Automated Verification Summary
-Verified against the final Kotlin, test, and XML resource source code via:
+Verified against the final Kotlin, test, and XML resource source code (`versionCode = 6`, `versionName = "1.1.4"`) via:
 
 ```powershell
-.\gradlew.bat testDebugUnitTest lintDebug assembleDebug assembleRelease bundleRelease --no-daemon --max-workers=2
+.\gradlew.bat testDebugUnitTest bundleRelease --no-daemon --max-workers=2
+jarsigner -verify app\build\outputs\bundle\release\app-release.aab
 ```
 
 - **Exit Code**: `0` (`BUILD SUCCESSFUL`)
 - **Unit Test Suites (`:app:testDebugUnitTest`)**:
-  - `com.vidyalayaa.app.AppUnitTest`: **14 tests, 0 failures, 0 errors, 0 skipped** (`1.007s`)
-  - `com.vidyalayaa.app.ParityUnitTest`: **11 tests, 0 failures, 0 errors, 0 skipped** (`0.939s`)
-  - **Total**: **25 / 25 JVM unit tests passing**
-- **Android Lint (`:app:lintDebug`, [`lint-results-debug.txt`](../app/build/reports/lint-results-debug.txt))**:
-  - **0 errors**, **63 non-blocking warnings** (after fixing `MissingPermission` in [`Push.kt`](../app/src/main/java/com/vidyalayaa/app/push/Push.kt) and `NewApi` `windowLightNavigationBar` attributes in [`values/themes.xml`](../app/src/main/res/values/themes.xml) and [`values-night/themes.xml`](../app/src/main/res/values-night/themes.xml)).
-- **Compilation & R8 Shrinking**:
-  - `:app:compileDebugKotlin` & `:app:compileReleaseKotlin` — passed with 0 errors (3 non-blocking Compose `Icons.AutoMirrored` deprecation warnings in `Shell.kt`).
-  - `:app:minifyReleaseWithR8` — passed cleanly after final edits.
+  - `com.vidyalayaa.app.AppLockTest`: **7 tests, 0 failures, 0 errors, 0 skipped**
+  - `com.vidyalayaa.app.AppUnitTest`: **14 tests, 0 failures, 0 errors, 0 skipped**
+  - `com.vidyalayaa.app.ParityUnitTest`: **21 tests, 0 failures, 0 errors, 0 skipped**
+  - `com.vidyalayaa.app.SessionManagementTest`: **6 tests, 0 failures, 0 errors, 0 skipped**
+  - **Total**: **48 / 48 JVM unit tests passing**
+- **Android Lint (`:app:lintDebug`, [`lint-results-debug.html`](../app/build/reports/lint-results-debug.html))**:
+  - **0 errors**, **73 non-blocking warnings**.
+- **Compilation, R8 Shrinking & Signing**:
+  - `:app:compileDebugKotlin` & `:app:compileReleaseKotlin` — passed with 0 errors.
+  - `:app:minifyReleaseWithR8` & `:app:signReleaseBundle` — passed cleanly (`jarsigner -verify` → `jar verified.`).
 
 ## 2. Generated Build Artifacts
 | Artifact | File Path | Observed Size (Bytes) |
 |---|---|---|
-| Debug APK | [`app/build/outputs/apk/debug/app-debug.apk`](../app/build/outputs/apk/debug/app-debug.apk) | `26,551,510` |
-| Release APK (unsigned) | [`app/build/outputs/apk/release/app-release-unsigned.apk`](../app/build/outputs/apk/release/app-release-unsigned.apk) | `4,319,855` |
-| Release AAB | [`app/build/outputs/bundle/release/app-release.aab`](../app/build/outputs/bundle/release/app-release.aab) | `9,324,956` |
+| Debug APK | [`app/build/outputs/apk/debug/app-debug.apk`](../app/build/outputs/apk/debug/app-debug.apk) | `26,805,361` |
+| Release AAB (signed) | [`app/build/outputs/bundle/release/app-release.aab`](../app/build/outputs/bundle/release/app-release.aab) | `9,859,265` |
 
 ## 3. Unit Test Coverage Details
 - [`AppUnitTest.kt`](../app/src/test/java/com/vidyalayaa/app/AppUnitTest.kt): Name initials, role display labels, ISO date formatting, currency formatting, `RESOURCE_SPECS` metadata integrity, `Me.from(...)` JSON deserialization, `NfcBus` tap event lifecycle, and multi-school workspace resolution (`decideWorkspace`).

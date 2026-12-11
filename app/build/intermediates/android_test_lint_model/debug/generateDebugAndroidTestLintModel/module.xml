@@ -1,6 +1,6 @@
 <lint-module
     format="1"
-    dir="D:\AI\vidyalayaa-app\app"
+    dir="D:\AI\App-and-Website\vidyalayaa-app\app"
     name=":app"
     type="APP"
     maven="Vidyalayaa:app:unspecified"

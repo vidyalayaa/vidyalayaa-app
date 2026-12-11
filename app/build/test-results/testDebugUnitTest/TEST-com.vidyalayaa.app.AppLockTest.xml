@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.vidyalayaa.app.AppLockTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-01T09:36:34.129Z" hostname="ASUS" time="0.332">
+<testsuite name="com.vidyalayaa.app.AppLockTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-11T12:41:09.194Z" hostname="ASUS" time="0.32">
   <properties/>
-  <testcase name="testAppRestartLocksWhenEnabledAndSessionActive" classname="com.vidyalayaa.app.AppLockTest" time="0.011"/>
-  <testcase name="testBackgroundForegroundRespectsConfigurableRelockTimeout" classname="com.vidyalayaa.app.AppLockTest" time="0.072"/>
-  <testcase name="testDeviceSupportAndAuthModes" classname="com.vidyalayaa.app.AppLockTest" time="0.091"/>
-  <testcase name="testSignOutClearsLockState" classname="com.vidyalayaa.app.AppLockTest" time="0.003"/>
-  <testcase name="testAppRestartDoesNotLockWhenSignedOutOrDisabledOrUnsupported" classname="com.vidyalayaa.app.AppLockTest" time="0.003"/>
-  <testcase name="testBackgroundForegroundImmediateRelock" classname="com.vidyalayaa.app.AppLockTest" time="0.026"/>
-  <testcase name="testNotificationMaskingWhenAppLockEnabled" classname="com.vidyalayaa.app.AppLockTest" time="0.035"/>
+  <testcase name="testAppRestartLocksWhenEnabledAndSessionActive" classname="com.vidyalayaa.app.AppLockTest" time="0.043"/>
+  <testcase name="testBackgroundForegroundRespectsConfigurableRelockTimeout" classname="com.vidyalayaa.app.AppLockTest" time="0.039"/>
+  <testcase name="testDeviceSupportAndAuthModes" classname="com.vidyalayaa.app.AppLockTest" time="0.06"/>
+  <testcase name="testSignOutClearsLockState" classname="com.vidyalayaa.app.AppLockTest" time="0.001"/>
+  <testcase name="testAppRestartDoesNotLockWhenSignedOutOrDisabledOrUnsupported" classname="com.vidyalayaa.app.AppLockTest" time="0.001"/>
+  <testcase name="testBackgroundForegroundImmediateRelock" classname="com.vidyalayaa.app.AppLockTest" time="0.002"/>
+  <testcase name="testNotificationMaskingWhenAppLockEnabled" classname="com.vidyalayaa.app.AppLockTest" time="0.126"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

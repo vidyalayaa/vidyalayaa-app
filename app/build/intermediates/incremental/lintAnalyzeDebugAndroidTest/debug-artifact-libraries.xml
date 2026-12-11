@@ -171,6 +171,20 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="androidx.loader:loader:1.0.0@aar"
+      jars="C:\Users\anubh\.gradle\caches\8.13\transforms\c897cd925ee29601c768c1933b187271\transformed\loader-1.0.0\jars\classes.jar"
+      resolved="androidx.loader:loader:1.0.0"
+      provided="true"
+      folder="C:\Users\anubh\.gradle\caches\8.13\transforms\c897cd925ee29601c768c1933b187271\transformed\loader-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.work:work-runtime-ktx:2.10.5@aar"
       jars="C:\Users\anubh\.gradle\caches\8.13\transforms\dd6153ac7cc1176e85d7ceb3716b0f51\transformed\work-runtime-ktx-2.10.5\jars\classes.jar"
       resolved="androidx.work:work-runtime-ktx:2.10.5"
@@ -321,19 +335,6 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.lifecycle:lifecycle-livedata-core:2.9.4@aar"
-      jars="C:\Users\anubh\.gradle\caches\8.13\transforms\984d752b0eebffc85e2e4bc34aa2e381\transformed\lifecycle-livedata-core-2.9.4\jars\classes.jar"
-      resolved="androidx.lifecycle:lifecycle-livedata-core:2.9.4"
-      folder="C:\Users\anubh\.gradle\caches\8.13\transforms\984d752b0eebffc85e2e4bc34aa2e381\transformed\lifecycle-livedata-core-2.9.4"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
       name="androidx.lifecycle:lifecycle-runtime-android:2.9.4@aar"
       jars="C:\Users\anubh\.gradle\caches\8.13\transforms\0eb18b447853f11035852cdea551ce43\transformed\lifecycle-runtime-release\jars\classes.jar"
       resolved="androidx.lifecycle:lifecycle-runtime-android:2.9.4"
@@ -415,20 +416,6 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.loader:loader:1.0.0@aar"
-      jars="C:\Users\anubh\.gradle\caches\8.13\transforms\c897cd925ee29601c768c1933b187271\transformed\loader-1.0.0\jars\classes.jar"
-      resolved="androidx.loader:loader:1.0.0"
-      provided="true"
-      folder="C:\Users\anubh\.gradle\caches\8.13\transforms\c897cd925ee29601c768c1933b187271\transformed\loader-1.0.0"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
       name="androidx.customview:customview:1.0.0@aar"
       jars="C:\Users\anubh\.gradle\caches\8.13\transforms\4e06def788e6332149582b2bbc593d3f\transformed\customview-1.0.0\jars\classes.jar"
       resolved="androidx.customview:customview:1.0.0"
@@ -465,6 +452,19 @@
       resolved="androidx.lifecycle:lifecycle-livedata:2.9.4"
       provided="true"
       folder="C:\Users\anubh\.gradle\caches\8.13\transforms\3b821d288be277d63a39eab3f4128640\transformed\lifecycle-livedata-2.9.4"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.lifecycle:lifecycle-livedata-core:2.9.4@aar"
+      jars="C:\Users\anubh\.gradle\caches\8.13\transforms\984d752b0eebffc85e2e4bc34aa2e381\transformed\lifecycle-livedata-core-2.9.4\jars\classes.jar"
+      resolved="androidx.lifecycle:lifecycle-livedata-core:2.9.4"
+      folder="C:\Users\anubh\.gradle\caches\8.13\transforms\984d752b0eebffc85e2e4bc34aa2e381\transformed\lifecycle-livedata-core-2.9.4"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1179,6 +1179,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="androidx.collection:collection-jvm:1.5.0@jar"
+      jars="C:\Users\anubh\.gradle\caches\modules-2\files-2.1\androidx.collection\collection-jvm\1.5.0\7ba2c69414d46ebc2dd76598bdd0a75c54281a57\collection-jvm-1.5.0.jar"
+      resolved="androidx.collection:collection-jvm:1.5.0"/>
+  <library
       name="androidx.arch.core:core-runtime:2.2.0@aar"
       jars="C:\Users\anubh\.gradle\caches\8.13\transforms\7810d1a82282eadbfbb384ebc546acae\transformed\core-runtime-2.2.0\jars\classes.jar"
       resolved="androidx.arch.core:core-runtime:2.2.0"
@@ -1191,10 +1195,6 @@
       symbolFile="R.txt"
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
-  <library
-      name="androidx.collection:collection-jvm:1.5.0@jar"
-      jars="C:\Users\anubh\.gradle\caches\modules-2\files-2.1\androidx.collection\collection-jvm\1.5.0\7ba2c69414d46ebc2dd76598bdd0a75c54281a57\collection-jvm-1.5.0.jar"
-      resolved="androidx.collection:collection-jvm:1.5.0"/>
   <library
       name="androidx.arch.core:core-common:2.2.0@jar"
       jars="C:\Users\anubh\.gradle\caches\modules-2\files-2.1\androidx.arch.core\core-common\2.2.0\5e1b8b81dfd5f52c56a8d53b18ca759c19a301f3\core-common-2.2.0.jar"

@@ -501,4 +501,72 @@ class ParityUnitTest {
         assertEquals("Waived", com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel("WAIVED"))
         assertEquals("Voided", com.vidyalayaa.app.ui.fees.normalizeFeeStatusLabel("VOIDED"))
     }
+
+    @Test
+    fun parseJwtSessionIdValidatesUuidClaims() {
+        val valid = buildJsonObject { put("session_id", "123e4567-e89b-12d3-a456-426614174000") }
+        val invalid = buildJsonObject { put("session_id", "not-a-uuid") }
+        assertEquals("123e4567-e89b-12d3-a456-426614174000", com.vidyalayaa.app.data.auth.parseJwtSessionId(valid))
+        assertNull(com.vidyalayaa.app.data.auth.parseJwtSessionId(invalid))
+        assertNull(com.vidyalayaa.app.data.auth.parseJwtSessionId(null))
+    }
+
+    @Test
+    fun authExceptionDetectsCaptchaAndCloudflareChallenges() {
+        assertTrue(com.vidyalayaa.app.data.auth.AuthException("err", 400, "captcha_required").isCaptchaRequired)
+        assertTrue(com.vidyalayaa.app.data.auth.AuthException("err", 403, "cloudflare_challenge").isCaptchaRequired)
+        assertFalse(com.vidyalayaa.app.data.auth.AuthException("offline", 0, "OFFLINE").isCaptchaRequired)
+    }
+
+    @Test
+    fun otaSyncStateMatchesPlatformRules() {
+        assertEquals("NONE", com.vidyalayaa.app.ui.platform.otaSyncState(buildJsonObject { }).code)
+        assertEquals(
+            "UP_TO_DATE",
+            com.vidyalayaa.app.ui.platform.otaSyncState(
+                buildJsonObject {
+                    put("assigned_ota_version", "1.4.0")
+                    put("assigned_ota_enabled", true)
+                    put("firmware_version", "1.4.0")
+                },
+            ).code,
+        )
+        assertEquals(
+            "BLOCKED",
+            com.vidyalayaa.app.ui.platform.otaSyncState(
+                buildJsonObject {
+                    put("assigned_ota_version", "1.4.0")
+                    put("assigned_ota_enabled", true)
+                    put("firmware_version", "1.3.0")
+                    put("status", "ACTIVE")
+                },
+            ).code,
+        )
+        assertEquals(
+            "PENDING_OTA",
+            com.vidyalayaa.app.ui.platform.otaSyncState(
+                buildJsonObject {
+                    put("assigned_ota_version", "1.4.0")
+                    put("assigned_ota_enabled", true)
+                    put("firmware_version", "1.3.0")
+                    put("status", "ACTIVE")
+                    put("hardware_verified_at", "2026-12-06T10:00:00Z")
+                    put("assigned_release_enabled", true)
+                    put("hardware_model", "ESP32_ECO3_4MB")
+                    put("assigned_release_hardware_model", "ESP32_ECO3_4MB")
+                },
+            ).code,
+        )
+        assertEquals("-52 dBm (Strong)", com.vidyalayaa.app.ui.platform.formatWifiSignal(-52))
+        assertEquals("-88 dBm (Weak)", com.vidyalayaa.app.ui.platform.formatWifiSignal(-88))
+    }
+
+    @Test
+    fun legalDocRoutesResolveCleanly() {
+        assertEquals(com.vidyalayaa.app.ui.legal.LegalDoc.DISCLAIMER, com.vidyalayaa.app.ui.legal.parseLegalDoc("disclaimer"))
+        assertEquals(com.vidyalayaa.app.ui.legal.LegalDoc.TERMS, com.vidyalayaa.app.ui.legal.parseLegalDoc("terms"))
+        assertEquals(com.vidyalayaa.app.ui.legal.LegalDoc.PRIVACY, com.vidyalayaa.app.ui.legal.parseLegalDoc("privacy"))
+        assertEquals(com.vidyalayaa.app.ui.legal.LegalDoc.PREFERENCES, com.vidyalayaa.app.ui.legal.parseLegalDoc("preferences"))
+        assertEquals(com.vidyalayaa.app.ui.legal.LegalDoc.DISCLAIMER, com.vidyalayaa.app.ui.legal.parseLegalDoc("unknown"))
+    }
 }

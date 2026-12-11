@@ -1,0 +1,8 @@
+# Keystores and local signing credentials
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pepk
+keystore.base64
+local.properties

@@ -7334,6 +7334,23 @@
                     }
                 },
                 {
+                    "source": "D:\\AI\\App-and-Website\\vidyalayaa-app\\app\\src\\main\\res\\values\\strings.xml",
+                    "from": {
+                        "startLines": "2,4,3",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,172,103",
+                        "endColumns": "47,121,68",
+                        "endOffsets": "98,289,167"
+                    },
+                    "to": {
+                        "startLines": "392,515,516",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "24508,34608,34730",
+                        "endColumns": "47,121,68",
+                        "endOffsets": "24551,34725,34794"
+                    }
+                },
+                {
                     "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\67ea71c2b873ad3960daf1a7a58019ec\\transformed\\navigation-runtime-release\\res\\values\\values.xml",
                     "from": {
                         "startLines": "2,3,10,13",
@@ -7350,23 +7367,6 @@
                         "endLines": "321,2228,3216,3219",
                         "endColumns": "52,24,24,24",
                         "endOffsets": "20178,146245,179694,179809"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\anubh\\vidyalayaa-app\\app\\src\\main\\res\\values\\strings.xml",
-                    "from": {
-                        "startLines": "2,4,3",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "57,176,106",
-                        "endColumns": "47,121,68",
-                        "endOffsets": "100,293,170"
-                    },
-                    "to": {
-                        "startLines": "392,515,516",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "24508,34608,34730",
-                        "endColumns": "47,121,68",
-                        "endOffsets": "24551,34725,34794"
                     }
                 },
                 {
@@ -7403,25 +7403,6 @@
                         "startOffsets": "21650",
                         "endColumns": "53",
                         "endOffsets": "21699"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\anubh\\vidyalayaa-app\\app\\src\\main\\res\\values\\themes.xml",
-                    "from": {
-                        "startLines": "2,10",
-                        "startColumns": "4,4",
-                        "startOffsets": "104,599",
-                        "endLines": "8,15",
-                        "endColumns": "12,12",
-                        "endOffsets": "591,983"
-                    },
-                    "to": {
-                        "startLines": "1996,2003",
-                        "startColumns": "4,4",
-                        "startOffsets": "132757,133241",
-                        "endLines": "2002,2008",
-                        "endColumns": "12,12",
-                        "endOffsets": "133236,133620"
                     }
                 },
                 {
@@ -7554,23 +7535,6 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\anubh\\vidyalayaa-app\\app\\src\\main\\res\\values\\colors.xml",
-                    "from": {
-                        "startLines": "5,2,3,4,6",
-                        "startColumns": "4,4,4,4,4",
-                        "startOffsets": "199,57,102,148,246",
-                        "endColumns": "45,43,44,49,39",
-                        "endOffsets": "240,96,142,193,281"
-                    },
-                    "to": {
-                        "startLines": "67,68,69,70,137",
-                        "startColumns": "4,4,4,4,4",
-                        "startOffsets": "3378,3424,3468,3513,8146",
-                        "endColumns": "45,43,44,49,39",
-                        "endOffsets": "3419,3463,3508,3558,8181"
-                    }
-                },
-                {
                     "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\732d9a3fd1a49244a3a19221d99adfef\\transformed\\appcompat-resources-1.7.0\\res\\values\\values.xml",
                     "from": {
                         "startLines": "2,18,24,34,50",
@@ -7676,6 +7640,42 @@
                         "startOffsets": "20006,20183",
                         "endColumns": "53,66",
                         "endOffsets": "20055,20245"
+                    }
+                },
+                {
+                    "source": "D:\\AI\\App-and-Website\\vidyalayaa-app\\app\\src\\main\\res\\values\\themes.xml",
+                    "from": {
+                        "startLines": "2,10",
+                        "startColumns": "4,4",
+                        "startOffsets": "102,589",
+                        "endLines": "8,15",
+                        "endColumns": "12,12",
+                        "endOffsets": "583,968"
+                    },
+                    "to": {
+                        "startLines": "1996,2003",
+                        "startColumns": "4,4",
+                        "startOffsets": "132757,133241",
+                        "endLines": "2002,2008",
+                        "endColumns": "12,12",
+                        "endOffsets": "133236,133620"
+                    }
+                },
+                {
+                    "source": "D:\\AI\\App-and-Website\\vidyalayaa-app\\app\\src\\main\\res\\values\\colors.xml",
+                    "from": {
+                        "startLines": "5,2,3,4,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "194,55,99,144,240",
+                        "endColumns": "45,43,44,49,39",
+                        "endOffsets": "235,94,139,189,275"
+                    },
+                    "to": {
+                        "startLines": "67,68,69,70,137",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "3378,3424,3468,3513,8146",
+                        "endColumns": "45,43,44,49,39",
+                        "endOffsets": "3419,3463,3508,3558,8181"
                     }
                 },
                 {
@@ -9170,6 +9170,25 @@
             "outputFile": "com.vidyalayaa.app-release-68:/values-night-v8_values-night-v8.arsc.flat",
             "map": [
                 {
+                    "source": "D:\\AI\\App-and-Website\\vidyalayaa-app\\app\\src\\main\\res\\values-night\\themes.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "4",
+                        "startOffsets": "242",
+                        "endLines": "10",
+                        "endColumns": "12",
+                        "endOffsets": "723"
+                    },
+                    "to": {
+                        "startLines": "12",
+                        "startColumns": "4",
+                        "startOffsets": "877",
+                        "endLines": "18",
+                        "endColumns": "12",
+                        "endOffsets": "1356"
+                    }
+                },
+                {
                     "source": "C:\\Users\\anubh\\.gradle\\caches\\8.13\\transforms\\7fff44b4e99c39315afe812afdd76f3b\\transformed\\core-splashscreen-1.2.0\\res\\values-night-v8\\values-night-v8.xml",
                     "from": {
                         "startLines": "2",
@@ -9186,25 +9205,6 @@
                         "endLines": "4",
                         "endColumns": "12",
                         "endOffsets": "240"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\anubh\\vidyalayaa-app\\app\\src\\main\\res\\values-night\\themes.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "4",
-                        "startOffsets": "246",
-                        "endLines": "10",
-                        "endColumns": "12",
-                        "endOffsets": "733"
-                    },
-                    "to": {
-                        "startLines": "12",
-                        "startColumns": "4",
-                        "startOffsets": "877",
-                        "endLines": "18",
-                        "endColumns": "12",
-                        "endOffsets": "1356"
                     }
                 },
                 {

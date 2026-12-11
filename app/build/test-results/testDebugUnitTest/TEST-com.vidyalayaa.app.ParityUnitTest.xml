@@ -1,22 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.vidyalayaa.app.ParityUnitTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-01T09:36:35.302Z" hostname="ASUS" time="0.561">
+<testsuite name="com.vidyalayaa.app.ParityUnitTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-11T12:41:10.180Z" hostname="ASUS" time="1.45">
   <properties/>
   <testcase name="roleCapabilitiesAndPlatformFlagsMatchWebAccessRules" classname="com.vidyalayaa.app.ParityUnitTest" time="0.002"/>
-  <testcase name="csvExportNeutralizesSpreadsheetFormulaInjection" classname="com.vidyalayaa.app.ParityUnitTest" time="0.022"/>
-  <testcase name="googleClientIdConfiguredForNativeSignIn" classname="com.vidyalayaa.app.ParityUnitTest" time="0.0"/>
+  <testcase name="csvExportNeutralizesSpreadsheetFormulaInjection" classname="com.vidyalayaa.app.ParityUnitTest" time="0.038"/>
+  <testcase name="googleClientIdConfiguredForNativeSignIn" classname="com.vidyalayaa.app.ParityUnitTest" time="0.012"/>
   <testcase name="repositoryMaxPageSizeStaysWithinApiContractLimit" classname="com.vidyalayaa.app.ParityUnitTest" time="0.0"/>
   <testcase name="notificationBusIncrementsMonotonically" classname="com.vidyalayaa.app.ParityUnitTest" time="0.001"/>
-  <testcase name="loginModeInitializesRecoveryOrPasswordCleanly" classname="com.vidyalayaa.app.ParityUnitTest" time="0.025"/>
-  <testcase name="resourceBodyBuilderMatchesBackendZodContracts" classname="com.vidyalayaa.app.ParityUnitTest" time="0.131"/>
-  <testcase name="feePaymentReceivedNotificationFormatsCleanly" classname="com.vidyalayaa.app.ParityUnitTest" time="0.015"/>
-  <testcase name="shellNavigationMatchesAllSixRolePermissionsAndGuards" classname="com.vidyalayaa.app.ParityUnitTest" time="0.21"/>
+  <testcase name="loginModeInitializesRecoveryOrPasswordCleanly" classname="com.vidyalayaa.app.ParityUnitTest" time="0.032"/>
+  <testcase name="legalDocRoutesResolveCleanly" classname="com.vidyalayaa.app.ParityUnitTest" time="0.004"/>
+  <testcase name="resourceBodyBuilderMatchesBackendZodContracts" classname="com.vidyalayaa.app.ParityUnitTest" time="0.181"/>
+  <testcase name="feePaymentReceivedNotificationFormatsCleanly" classname="com.vidyalayaa.app.ParityUnitTest" time="0.021"/>
+  <testcase name="shellNavigationMatchesAllSixRolePermissionsAndGuards" classname="com.vidyalayaa.app.ParityUnitTest" time="0.662"/>
   <testcase name="meAndFactorModelsParseWebsiteSessionFields" classname="com.vidyalayaa.app.ParityUnitTest" time="0.002"/>
-  <testcase name="notificationDeltaSeedsWithoutAlertsAndNotifiesOnlyUnseenUnreadRows" classname="com.vidyalayaa.app.ParityUnitTest" time="0.008"/>
-  <testcase name="notificationFormatterHandlesNestedPayloadAndFlatParentRows" classname="com.vidyalayaa.app.ParityUnitTest" time="0.004"/>
+  <testcase name="notificationDeltaSeedsWithoutAlertsAndNotifiesOnlyUnseenUnreadRows" classname="com.vidyalayaa.app.ParityUnitTest" time="0.007"/>
+  <testcase name="parseJwtSessionIdValidatesUuidClaims" classname="com.vidyalayaa.app.ParityUnitTest" time="0.04"/>
+  <testcase name="notificationFormatterHandlesNestedPayloadAndFlatParentRows" classname="com.vidyalayaa.app.ParityUnitTest" time="0.003"/>
+  <testcase name="otaSyncStateMatchesPlatformRules" classname="com.vidyalayaa.app.ParityUnitTest" time="0.055"/>
   <testcase name="notificationDeepLinkNormalizationMapsWebsiteRoutes" classname="com.vidyalayaa.app.ParityUnitTest" time="0.001"/>
-  <testcase name="resourceSpecsCoverAllOrderedEntitiesAndGovernanceFlags" classname="com.vidyalayaa.app.ParityUnitTest" time="0.002"/>
-  <testcase name="brandTokensMatchWebsiteThemeCss" classname="com.vidyalayaa.app.ParityUnitTest" time="0.108"/>
-  <testcase name="feeStatusNormalizationMapsAllLifecycleStates" classname="com.vidyalayaa.app.ParityUnitTest" time="0.02"/>
+  <testcase name="resourceSpecsCoverAllOrderedEntitiesAndGovernanceFlags" classname="com.vidyalayaa.app.ParityUnitTest" time="0.001"/>
+  <testcase name="authExceptionDetectsCaptchaAndCloudflareChallenges" classname="com.vidyalayaa.app.ParityUnitTest" time="0.001"/>
+  <testcase name="brandTokensMatchWebsiteThemeCss" classname="com.vidyalayaa.app.ParityUnitTest" time="0.298"/>
+  <testcase name="feeStatusNormalizationMapsAllLifecycleStates" classname="com.vidyalayaa.app.ParityUnitTest" time="0.052"/>
   <testcase name="googleNonceHashMatchesSupabaseSha256HexContract" classname="com.vidyalayaa.app.ParityUnitTest" time="0.006"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

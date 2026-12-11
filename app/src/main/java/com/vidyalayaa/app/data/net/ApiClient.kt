@@ -328,8 +328,8 @@ class ApiClient(
 
     private fun addCommonHeaders(builder: Request.Builder) {
         builder.header("Accept", "application/json")
-        builder.header("User-Agent", "Vidyalayaa-Android/1.0")
-        builder.header("X-Client-Info", "vidyalayaa-android/1.0")
+        builder.header("User-Agent", "Vidyalayaa-Android/${BuildConfig.VERSION_NAME}")
+        builder.header("X-Client-Info", "vidyalayaa-android/${BuildConfig.VERSION_NAME}")
         if (schoolId.isNotBlank()) builder.header("X-School-Id", schoolId)
         if (BuildConfig.DEBUG) builder.header("X-Debug-Client", "android")
     }

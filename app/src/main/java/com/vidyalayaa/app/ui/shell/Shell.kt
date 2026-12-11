@@ -1123,6 +1123,16 @@ private fun AppNavHost(
         composable("settings") { SettingsScreen(container, vm, me, nav) }
         composable("security") { SecurityScreen(container, me, nav) }
         composable(
+            route = "legal/{doc}",
+            arguments = listOf(navArgument("doc") { type = NavType.StringType }),
+        ) { entry ->
+            com.vidyalayaa.app.ui.legal.LegalDocumentScreen(
+                initialDoc = com.vidyalayaa.app.ui.legal.parseLegalDoc(entry.arguments?.getString("doc")),
+                onClearCache = { vm.clearCache() },
+                onBack = { nav.popBackStack() },
+            )
+        }
+        composable(
             route = "platform/{section}",
             arguments = listOf(navArgument("section") { type = NavType.StringType }),
         ) { entry ->
@@ -1380,6 +1390,16 @@ private fun PlatformShell(
                     composable("account") { AccountSettingsScreen(container, vm, me, nav) }
                     composable("security") { SecurityScreen(container, me, nav) }
                     composable("settings") { SettingsScreen(container, vm, me, nav) }
+                    composable(
+                        route = "legal/{doc}",
+                        arguments = listOf(navArgument("doc") { type = NavType.StringType }),
+                    ) { entry ->
+                        com.vidyalayaa.app.ui.legal.LegalDocumentScreen(
+                            initialDoc = com.vidyalayaa.app.ui.legal.parseLegalDoc(entry.arguments?.getString("doc")),
+                            onClearCache = { vm.clearCache() },
+                            onBack = { nav.popBackStack() },
+                        )
+                    }
                 }
             }
         }

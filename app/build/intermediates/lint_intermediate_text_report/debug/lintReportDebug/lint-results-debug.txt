@@ -1,10 +1,10 @@
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:71: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:83: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
             prefs.edit().remove(key).commit()
                                      ~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:77: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:89: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs.edit().remove(key).commit()
                                  ~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:81: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:93: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs.edit().remove(SESSION_KEY).commit()
                                          ~~~~~~~~
 
@@ -13,7 +13,7 @@ D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore
    commit blocks and writes its data to persistent storage immediately, apply
    will handle it in the background.
 
-D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:26: Warning: Attribute enableOnBackInvokedCallback is only used in API level 33 and higher (current min is 26) [UnusedAttribute]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\AndroidManifest.xml:26: Warning: Attribute enableOnBackInvokedCallback is only used in API level 33 and higher (current min is 26) [UnusedAttribute]
         android:enableOnBackInvokedCallback="true"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -34,7 +34,7 @@ D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:26: Warning: Attribute ena
    can be unused too, such as the new <tag> element in layouts introduced in
    API 21.
 
-D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:11: Warning: Your app is currently not handling Selected Photos Access introduced in Android 14+ [SelectedPhotoAccess]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\AndroidManifest.xml:11: Warning: Your app is currently not handling Selected Photos Access introduced in Android 14+ [SelectedPhotoAccess]
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -48,7 +48,7 @@ D:\AI\vidyalayaa-app\app\src\main\AndroidManifest.xml:11: Warning: Your app is c
 
    https://developer.android.com/about/versions/14/changes/partial-photo-video-access
 
-D:\AI\vidyalayaa-app\gradle\wrapper\gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.13 is available: 8.14.8 [AndroidGradlePluginVersion]
+D:\AI\App-and-Website\vidyalayaa-app\gradle\wrapper\gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.13 is available: 8.14.9 [AndroidGradlePluginVersion]
 distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -59,40 +59,43 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
    with an older version. However, you may simply not be aware that a more
    recent version is available, and that is what this lint check helps find.
 
-D:\AI\vidyalayaa-app\app\build.gradle.kts:109: Warning: A newer version of androidx.core:core-ktx than 1.17.0 is available: 1.19.1 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:109: Warning: A newer version of androidx.core:core-ktx than 1.17.0 is available: 1.19.1 [GradleDependency]
     implementation("androidx.core:core-ktx:1.17.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:111: Warning: A newer version of androidx.activity:activity-compose than 1.11.0 is available: 1.13.0 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:111: Warning: A newer version of androidx.activity:activity-compose than 1.11.0 is available: 1.13.0 [GradleDependency]
     implementation("androidx.activity:activity-compose:1.11.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:112: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.9.4 is available: 2.11.1 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:112: Warning: A newer version of androidx.biometric:biometric than 1.1.0 is available: 1.4.0 [GradleDependency]
+    implementation("androidx.biometric:biometric:1.1.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:113: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.9.4 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:113: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.9.4 is available: 2.11.1 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:114: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.9.4 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:114: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.9.4 is available: 2.11.1 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:115: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.9.4 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:115: Warning: A newer version of androidx.navigation:navigation-compose than 2.9.5 is available: 2.10.2 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:116: Warning: A newer version of androidx.navigation:navigation-compose than 2.9.5 is available: 2.10.2 [GradleDependency]
     implementation("androidx.navigation:navigation-compose:2.9.5")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:116: Warning: A newer version of androidx.browser:browser than 1.9.0 is available: 1.10.0 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:117: Warning: A newer version of androidx.browser:browser than 1.9.0 is available: 1.10.0 [GradleDependency]
     implementation("androidx.browser:browser:1.9.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:117: Warning: A newer version of androidx.credentials:credentials than 1.5.0 is available: 1.6.0 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:118: Warning: A newer version of androidx.credentials:credentials than 1.5.0 is available: 1.6.0 [GradleDependency]
     implementation("androidx.credentials:credentials:1.5.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:118: Warning: A newer version of androidx.credentials:credentials-play-services-auth than 1.5.0 is available: 1.6.0 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:119: Warning: A newer version of androidx.credentials:credentials-play-services-auth than 1.5.0 is available: 1.6.0 [GradleDependency]
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:119: Warning: A newer version of com.google.android.libraries.identity.googleid:googleid than 1.1.1 is available: 1.2.1 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:120: Warning: A newer version of com.google.android.libraries.identity.googleid:googleid than 1.1.1 is available: 1.2.1 [GradleDependency]
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:120: Warning: A newer version of androidx.work:work-runtime-ktx than 2.10.5 is available: 2.12.0 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:121: Warning: A newer version of androidx.work:work-runtime-ktx than 2.10.5 is available: 2.12.0 [GradleDependency]
     implementation("androidx.work:work-runtime-ktx:2.10.5")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:138: Warning: A newer version of com.google.firebase:firebase-bom than 34.4.0 is available: 35.2.0 [GradleDependency]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:139: Warning: A newer version of com.google.firebase:firebase-bom than 34.4.0 is available: 35.3.0 [GradleDependency]
     implementation(platform("com.google.firebase:firebase-bom:34.4.0"))
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -103,25 +106,25 @@ D:\AI\vidyalayaa-app\app\build.gradle.kts:138: Warning: A newer version of com.g
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-D:\AI\vidyalayaa-app\app\build.gradle.kts:131: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.10.2 is available: 1.11.0 [NewerVersionAvailable]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:132: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.10.2 is available: 1.11.0 [NewerVersionAvailable]
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:132: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.9.0 is available: 1.13.0 [NewerVersionAvailable]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:133: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.9.0 is available: 1.13.0 [NewerVersionAvailable]
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:134: Warning: A newer version of com.squareup.okhttp3:okhttp than 4.12.0 is available: 5.5.1 [NewerVersionAvailable]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:135: Warning: A newer version of com.squareup.okhttp3:okhttp than 4.12.0 is available: 5.5.1 [NewerVersionAvailable]
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:136: Warning: A newer version of com.google.zxing:core than 3.5.3 is available: 3.5.4 [NewerVersionAvailable]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:137: Warning: A newer version of com.google.zxing:core than 3.5.3 is available: 3.5.4 [NewerVersionAvailable]
     implementation("com.google.zxing:core:3.5.3")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:142: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-test than 1.10.2 is available: 1.11.0 [NewerVersionAvailable]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:143: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-test than 1.10.2 is available: 1.11.0 [NewerVersionAvailable]
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:143: Warning: A newer version of com.squareup.okhttp3:mockwebserver than 4.12.0 is available: 5.5.1 [NewerVersionAvailable]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:144: Warning: A newer version of com.squareup.okhttp3:mockwebserver than 4.12.0 is available: 5.5.1 [NewerVersionAvailable]
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\build.gradle.kts:144: Warning: A newer version of org.json:json than 20240303 is available: 20260814 [NewerVersionAvailable]
+D:\AI\App-and-Website\vidyalayaa-app\app\build.gradle.kts:145: Warning: A newer version of org.json:json than 20240303 is available: 20260814 [NewerVersionAvailable]
     testImplementation("org.json:json:20240303")
                        ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -133,10 +136,10 @@ D:\AI\vidyalayaa-app\app\build.gradle.kts:144: Warning: A newer version of org.j
    MavenCentral dependency, and connects to the library every time, which
    makes it more flexible but also much slower.
 
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt:251: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt:251: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
     val wide = LocalConfiguration.current.screenWidthDp >= 840
                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt:1213: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt:1160: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
     val wide = LocalConfiguration.current.screenWidthDp >= 840
                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -152,19 +155,19 @@ D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\shell\Shell.kt:1213
    Identifier: androidx.compose.ui
    Feedback: https://issuetracker.google.com/issues/new?component=612128
 
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:175: Warning: Optional Modifier parameter should have a default value of Modifier [ModifierParameter from androidx.compose.ui]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:178: Warning: Optional Modifier parameter should have a default value of Modifier [ModifierParameter from androidx.compose.ui]
 fun GoogleLogo(modifier: Modifier = Modifier.size(20.dp)) {
                ~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt:416: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt:416: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
     modifier: Modifier = Modifier,
     ~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt:643: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt:643: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
     modifier: Modifier = Modifier,
     ~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\MediaComponents.kt:126: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\MediaComponents.kt:126: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
     modifier: Modifier = Modifier,
     ~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\resources\ResourceScreens.kt:827: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\resources\ResourceScreens.kt:833: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
     modifier: Modifier = Modifier,
     ~~~~~~~~
 
@@ -180,13 +183,13 @@ D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\resources\ResourceS
    Identifier: androidx.compose.ui
    Feedback: https://issuetracker.google.com/issues/new?component=612128
 
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt:150: Warning: Unnecessary; Build.VERSION.SDK_INT >= Build.VERSION_CODES.O is always true here (SDK_INT ≥ 26 and < 31) [ObsoleteSdkInt]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt:182: Warning: Unnecessary; Build.VERSION.SDK_INT >= Build.VERSION_CODES.O is always true here (SDK_INT ≥ 26 and < 31) [ObsoleteSdkInt]
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\notifications\NotificationsScreens.kt:190: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\notifications\NotificationsScreens.kt:190: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
         val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\res\mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\res\mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
 
    Explanation for issues of type "ObsoleteSdkInt":
    This check flags version checks that are not necessary, because the
@@ -197,10 +200,10 @@ D:\AI\vidyalayaa-app\app\src\main\res\mipmap-anydpi-v26: Warning: This folder co
    where the version qualifier is less than or equal to the minSdkVersion,
    where the contents should be merged into the best folder.
 
-D:\AI\vidyalayaa-app\app\src\main\res\values\colors.xml:4: Warning: The resource R.color.brand_lime appears to be unused [UnusedResources]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\res\values\colors.xml:4: Warning: The resource R.color.brand_lime appears to be unused [UnusedResources]
     <color name="brand_lime">#C7F55B</color>
            ~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\res\values\colors.xml:7: Warning: The resource R.color.white appears to be unused [UnusedResources]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\res\values\colors.xml:7: Warning: The resource R.color.white appears to be unused [UnusedResources]
     <color name="white">#FFFFFF</color>
            ~~~~~~~~~~~~
 
@@ -237,94 +240,109 @@ D:\AI\vidyalayaa-app\app\src\main\res\values\colors.xml:7: Warning: The resource
    </lint>
    ```
 
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\admin\AccountSecurityScreens.kt:1587: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\admin\AccountSecurityScreens.kt:1624: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
                                     Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_EMAIL")),
                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\auth\AuthRepository.kt:390: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\auth\AuthRepository.kt:394: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
         return Uri.parse("$supabaseUrl/auth/v1/authorize").buildUpon()
                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:2040: Warning: Use the KTX function createBitmap instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:2102: Warning: Use the KTX function createBitmap instead? [UseKtx]
         val bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.RGB_565)
                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:2043: Warning: Use the KTX extension function Bitmap.set instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:2105: Warning: Use the KTX extension function Bitmap.set instead? [UseKtx]
                 bmp.setPixel(x, y, if (matrix[x, y]) android.graphics.Color.BLACK else android.graphics.Color.WHITE)
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:2057: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:2119: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
     runCatching { intent.launchUrl(context, Uri.parse(url)) }
                                             ~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:2059: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\auth\AuthScreens.kt:2121: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
             val viewIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                                                         ~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt:270: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt:270: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
                         data = Uri.parse("mailto:$SUPPORT_EMAIL?subject=${Uri.encode("Vidyalayaa support")}")
                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt:270: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\components\Common.kt:270: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
                         data = Uri.parse("mailto:$SUPPORT_EMAIL?subject=${Uri.encode("Vidyalayaa support")}")
                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\files\FileStore.kt:164: Warning: Use the KTX extension function Bitmap.scale instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\ui\fees\FeesAdvancedDialogs.kt:235: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                                                                                               ~~~~~~~~~~~~~~
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\files\FileStore.kt:164: Warning: Use the KTX extension function Bitmap.scale instead? [UseKtx]
             Bitmap.createScaledBitmap(square, targetSize, targetSize, true)
             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt:115: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\MainActivity.kt:147: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
                     DeepLinkBus.emit(Uri.parse("vidyalayaa://open/$clean"))
                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt:158: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt:165: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
     val parsed = Uri.parse(base)
                  ~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt:384: Warning: Use the KTX extension function String.toColorInt instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt:405: Warning: Use the KTX extension function String.toColorInt instead? [UseKtx]
                 .setColor(android.graphics.Color.parseColor("#47651B"))
                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:56: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\push\Push.kt:411: Warning: Use the KTX extension function String.toColorInt instead? [UseKtx]
+                .setColor(android.graphics.Color.parseColor("#47651B"))
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:68: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             prefs.edit().putString(key, Base64.encodeToString(payload, Base64.NO_WRAP)).commit()
             ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:71: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:83: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             prefs.edit().remove(key).commit()
             ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:77: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:89: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs.edit().remove(key).commit()
         ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:81: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:93: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs.edit().remove(SESSION_KEY).commit()
         ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:85: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:97: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         val editor = prefs.edit()
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:148: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:160: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             prefs.edit().putString("api_base_url", value.trim().trimEnd('/')).apply()
             ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:153: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:165: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         set(value) = prefs.edit().putString("school_id", value).apply()
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:157: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:169: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         set(value) = prefs.edit().putString("theme_mode", value).apply()
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:161: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:173: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         set(value) = prefs.edit().putBoolean("dynamic_color", value).apply()
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:165: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:177: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(value) = prefs.edit().putBoolean("app_lock_enabled", value).apply()
+                     ~~~~~~~~~~~~
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:182: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(value) = prefs.edit().putString("app_lock_auth_mode", value).apply()
+                     ~~~~~~~~~~~~
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:186: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        set(value) = prefs.edit().putLong("app_lock_timeout_seconds", value.coerceAtLeast(0L)).apply()
+                     ~~~~~~~~~~~~
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:190: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         set(value) = prefs.edit().putString("push_token_hash", value).apply()
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:174: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:199: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         val editor = prefs.edit()
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:181: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:206: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         val editor = prefs.edit().remove("push_token_hash")
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:193: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:218: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs.edit().putBoolean("notif_enabled:$userId:$schoolId", enabled).apply()
         ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:218: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:243: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         val editor = prefs.edit().putStringSet("notif_read:$userId:$schoolId", capped)
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:252: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:277: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs.edit()
         ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:267: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:292: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs.edit().putString("parent_child:$userId:$schoolId", childId).apply()
         ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:271: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:296: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         val editor = prefs.edit()
                      ~~~~~~~~~~~~
-D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:280: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+D:\AI\App-and-Website\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore.kt:306: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
     fun markOnboardingSeen() = prefs.edit().putBoolean("onboarding_seen", true).apply()
                                ~~~~~~~~~~~~
 
@@ -384,4 +402,4 @@ D:\AI\vidyalayaa-app\app\src\main\java\com\vidyalayaa\app\data\local\SecureStore
    </lint>
    ```
 
-0 errors, 67 warnings
+0 errors, 73 warnings

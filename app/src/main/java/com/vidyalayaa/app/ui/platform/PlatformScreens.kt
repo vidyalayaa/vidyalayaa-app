@@ -335,6 +335,10 @@ private fun PlatformFirmwarePanel(
     var pendingToggle by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
     var approvalReason by remember { mutableStateOf("") }
     var acceptanceRef by remember { mutableStateOf("") }
+    var devices by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var inspectDevice by remember { mutableStateOf<JsonObject?>(null) }
+    var verifyDevice by remember { mutableStateOf<JsonObject?>(null) }
+    var assignDevice by remember { mutableStateOf<JsonObject?>(null) }
 
     val binPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
@@ -349,9 +353,10 @@ private fun PlatformFirmwarePanel(
 
     LaunchedEffect(refresh) {
         loading = true
-        runCatching { container.repo.platformGet("/firmware-releases", mapOf("page" to "1")).objects("data") }
-            .onSuccess { releases = it }
-            .onFailure { error = it.friendlyMessage() }
+        runCatching {
+            releases = container.repo.platformGet("/firmware-releases", mapOf("page" to "1")).objects("data")
+            devices = container.repo.platformGet("/devices", mapOf("page" to "1")).objects("data")
+        }.onFailure { error = it.friendlyMessage() }
         loading = false
     }
 
@@ -457,6 +462,52 @@ private fun PlatformFirmwarePanel(
             },
             dismissButton = { TextButton(enabled = !busy, onClick = { pendingToggle = null }) { Text("Cancel") } },
         )
+    }
+
+    if (!loading && devices.isNotEmpty()) {
+        SectionTitle("Reader hardware & update assignments (${devices.size})")
+        devices.forEach { dev ->
+            val sync = otaSyncState(dev)
+            val conn = dev.nonBlank("connectivity") ?: "OFFLINE"
+            SurfaceCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(dev.nonBlank("device_code") ?: "Device", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "${dev.nonBlank("school_name") ?: "Unassigned"} · FW ${dev.nonBlank("firmware_version") ?: "—"} · OTA ${dev.nonBlank("assigned_ota_version") ?: "—"} (${sync.code})",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.muted,
+                        )
+                    }
+                    StatusBadge(conn, positive = conn == "ONLINE")
+                }
+                Spacer(Modifier.height(6.dp))
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedButton(onClick = { inspectDevice = dev }) { Text("Inspect") }
+                    OutlinedButton(onClick = { verifyDevice = dev }) { Text("Verify hardware") }
+                    OutlinedButton(onClick = { assignDevice = dev }) { Text("Assign update") }
+                }
+            }
+        }
+    }
+
+    inspectDevice?.let { dev ->
+        DeviceInspectDialog(
+            device = dev,
+            onVerify = { inspectDevice = null; verifyDevice = dev },
+            onAssign = { inspectDevice = null; assignDevice = dev },
+            onDismiss = { inspectDevice = null },
+        )
+    }
+    verifyDevice?.let { dev ->
+        VerifyHardwareDialog(container, dev, { verifyDevice = null }) {
+            verifyDevice = null; onDone("Hardware verification saved.")
+        }
+    }
+    assignDevice?.let { dev ->
+        AssignOtaDialog(container, dev, { assignDevice = null }) {
+            assignDevice = null; onDone("OTA assignment updated.")
+        }
     }
 }
 
@@ -625,6 +676,9 @@ private fun PlatformPagedListSection(
     var ticketDialog by remember { mutableStateOf<JsonObject?>(null) }
     var auditInspector by remember { mutableStateOf<JsonObject?>(null) }
     var devReasonAction by remember { mutableStateOf<Pair<JsonObject, String>?>(null) }
+    var inspectDevice by remember { mutableStateOf<JsonObject?>(null) }
+    var verifyDevice by remember { mutableStateOf<JsonObject?>(null) }
+    var assignDevice by remember { mutableStateOf<JsonObject?>(null) }
 
     LaunchedEffect(section, page, search, refresh) {
         if (search.isNotBlank()) delay(250)
@@ -706,11 +760,28 @@ private fun PlatformPagedListSection(
                                 OutlinedButton(onClick = { closureTarget = row to "request" }) { Text("Closure") }
                             }
                         }
-                        "devices" -> if (row.nonBlank("status") != "REVOKED") {
+                        "devices" -> {
+                            val sync = otaSyncState(row)
+                            val conn = row.nonBlank("connectivity")
+                            if (conn != null || row.nonBlank("assigned_ota_version") != null) {
+                                Text(
+                                    "Connectivity: ${conn ?: "OFFLINE"} · FW ${row.nonBlank("firmware_version") ?: "—"} · OTA ${row.nonBlank("assigned_ota_version") ?: "—"} (${sync.code})",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.muted,
+                                )
+                            }
                             Spacer(Modifier.height(6.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedButton(onClick = { devReasonAction = row to "rotate" }) { Text("Rotate cred") }
-                                TextButton(onClick = { devReasonAction = row to "revoke" }) { Text("Revoke", color = palette.dangerInk) }
+                            Row(
+                                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                OutlinedButton(onClick = { inspectDevice = row }) { Text("Inspect") }
+                                OutlinedButton(onClick = { verifyDevice = row }) { Text("Verify hardware") }
+                                OutlinedButton(onClick = { assignDevice = row }) { Text("Assign update") }
+                                if (row.nonBlank("status") != "REVOKED") {
+                                    OutlinedButton(onClick = { devReasonAction = row to "rotate" }) { Text("Rotate cred") }
+                                    TextButton(onClick = { devReasonAction = row to "revoke" }) { Text("Revoke", color = palette.dangerInk) }
+                                }
                             }
                         }
                         "plans" -> {
@@ -839,6 +910,24 @@ private fun PlatformPagedListSection(
             },
             dismissButton = { TextButton(onClick = { devReasonAction = null }) { Text("Cancel") } },
         )
+    }
+    inspectDevice?.let { dev ->
+        DeviceInspectDialog(
+            device = dev,
+            onVerify = { inspectDevice = null; verifyDevice = dev },
+            onAssign = { inspectDevice = null; assignDevice = dev },
+            onDismiss = { inspectDevice = null },
+        )
+    }
+    verifyDevice?.let { dev ->
+        VerifyHardwareDialog(container, dev, { verifyDevice = null }) {
+            verifyDevice = null; onNotice("Hardware verification saved.")
+        }
+    }
+    assignDevice?.let { dev ->
+        AssignOtaDialog(container, dev, { assignDevice = null }) {
+            assignDevice = null; onNotice("OTA assignment updated.")
+        }
     }
 }
 
@@ -1547,5 +1636,233 @@ private fun OffboardingActionDialog(container: AppContainer, row: JsonObject, mo
             ) { Text("Confirm") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}
+
+internal data class OtaSyncState(val code: String, val note: String)
+
+internal fun otaSyncState(row: JsonObject): OtaSyncState {
+    val assignedVer = row.nonBlank("assigned_ota_version")
+    val assignedEnabled = row.bool("assigned_ota_enabled") == true
+    if (assignedVer == null || !assignedEnabled) {
+        return OtaSyncState("NONE", "No active OTA assignment.")
+    }
+    if (row.nonBlank("firmware_version") == assignedVer) {
+        return OtaSyncState("UP_TO_DATE", "Device is running the assigned release.")
+    }
+    val status = row.nonBlank("status") ?: "UNKNOWN"
+    if (status != "ACTIVE") {
+        return OtaSyncState("BLOCKED", "Device status is $status.")
+    }
+    if (row.nonBlank("hardware_verified_at") == null) {
+        return OtaSyncState("BLOCKED", "Verify physical hardware before OTA can be offered.")
+    }
+    if (row.bool("assigned_release_enabled") != true) {
+        return OtaSyncState("BLOCKED", "Assigned firmware release is currently disabled.")
+    }
+    if (row.nonBlank("hardware_model") != row.nonBlank("assigned_release_hardware_model")) {
+        return OtaSyncState("BLOCKED", "Device hardware model does not match release.")
+    }
+    return OtaSyncState("PENDING_OTA", "Ready for download on the device's next online heartbeat.")
+}
+
+internal fun formatWifiSignal(rssi: Int?): String {
+    if (rssi == null) return "—"
+    val quality = when {
+        rssi >= -55 -> "Strong"
+        rssi >= -70 -> "Good"
+        rssi >= -82 -> "Fair"
+        else -> "Weak"
+    }
+    return "$rssi dBm ($quality)"
+}
+
+@Composable
+private fun DeviceInspectDialog(
+    device: JsonObject,
+    onVerify: () -> Unit,
+    onAssign: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val palette = MaterialTheme.brand
+    val ota = remember(device) { otaSyncState(device) }
+    val connectivity = device.nonBlank("connectivity") ?: "OFFLINE"
+    val verified = device.nonBlank("hardware_verified_at") != null
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = palette.surface,
+        title = { Text("${device.nonBlank("device_code") ?: "Device"} — ${device.nonBlank("name") ?: "Reader"}") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    "${device.nonBlank("school_name") ?: "Unassigned"} · Health, hardware & OTA",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.muted,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StatusBadge(connectivity, positive = connectivity == "ONLINE")
+                    StatusBadge(if (verified) "Verified" else "Unverified", positive = verified)
+                    StatusBadge(ota.code, positive = ota.code == "UP_TO_DATE")
+                }
+                SectionTitle("Health & telemetry")
+                InfoRow("Device status", device.nonBlank("status") ?: "—")
+                InfoRow("Last seen", formatDateTime(device.nonBlank("last_seen_at")))
+                InfoRow("Last sync", formatDateTime(device.nonBlank("last_sync_at")))
+                InfoRow("NFC reader", device.nonBlank("reader_status") ?: "UNKNOWN")
+                InfoRow("DS3231 RTC", device.nonBlank("rtc_status") ?: "UNKNOWN")
+                InfoRow("Wi-Fi signal", formatWifiSignal(device.int("wifi_rssi_dbm")))
+                InfoRow("Storage used", device.int("storage_used_pct")?.let { "$it%" } ?: "—")
+                InfoRow("Pending queue", (device.int("pending_event_count") ?: 0).toString())
+                InfoRow("Purged seq", (device.int("last_purged_sequence") ?: 0).toString())
+                InfoRow("Config version", device.int("config_version")?.toString() ?: "—")
+
+                SectionTitle("Hardware verification")
+                InfoRow("Serial", device.nonBlank("hardware_serial") ?: "—")
+                InfoRow("Hardware model", device.nonBlank("hardware_model") ?: "—")
+                InfoRow("Chip revision", device.int("verified_chip_revision")?.toString() ?: "—")
+                InfoRow("Flash size", device.int("verified_flash_bytes")?.let { "$it B" } ?: "—")
+                InfoRow("Verified at", formatDateTime(device.nonBlank("hardware_verified_at")))
+                InfoRow("Verification ref", device.nonBlank("hardware_verification_ref") ?: "—")
+                device.nonBlank("revoked_at")?.let {
+                    InfoRow("Revoked at", formatDateTime(it))
+                    InfoRow("Revoke reason", device.nonBlank("revoked_reason") ?: "—")
+                }
+
+                SectionTitle("OTA status")
+                Text(ota.note, style = MaterialTheme.typography.bodySmall, color = palette.muted)
+                InfoRow("Running firmware", device.nonBlank("firmware_version") ?: "—")
+                InfoRow("Assigned version", device.nonBlank("assigned_ota_version") ?: "—")
+                InfoRow("Assignment active", device.bool("assigned_ota_enabled")?.toString() ?: "—")
+                InfoRow("Channel", device.nonBlank("assigned_ota_channel") ?: "—")
+                InfoRow("Release enabled", device.bool("assigned_release_enabled")?.toString() ?: "—")
+                InfoRow("Security version", device.int("assigned_release_security_version")?.toString() ?: "—")
+                InfoRow("Image size", device.int("assigned_release_size")?.let { "$it B" } ?: "—")
+                InfoRow("Assigned at", formatDateTime(device.nonBlank("assigned_ota_at")))
+                InfoRow("Acceptance ref", device.nonBlank("assigned_ota_ref") ?: "—")
+                InfoRow("Reason", device.nonBlank("assigned_ota_reason") ?: "—")
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = onVerify, modifier = Modifier.weight(1f)) { Text("Verify hardware") }
+                    OutlinedButton(onClick = onAssign, modifier = Modifier.weight(1f)) { Text("Assign update") }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+    )
+}
+
+@Composable
+private fun VerifyHardwareDialog(
+    container: AppContainer,
+    device: JsonObject,
+    onDismiss: () -> Unit,
+    onSaved: () -> Unit,
+) {
+    val palette = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    var chipRev by remember { mutableStateOf(device.int("verified_chip_revision")?.toString() ?: "300") }
+    var flashBytes by remember { mutableStateOf(device.int("verified_flash_bytes")?.toString() ?: "4194304") }
+    var verificationRef by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        containerColor = palette.surface,
+        title = { Text("Record physical hardware verification") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Profile: ESP32_ECO3_4MB", style = MaterialTheme.typography.bodySmall, color = palette.muted)
+                LabeledField("Chip revision *", chipRev, { chipRev = it }, keyboardType = KeyboardType.Number)
+                LabeledField("Flash bytes *", flashBytes, { flashBytes = it }, keyboardType = KeyboardType.Number)
+                LabeledField("Verification ref *", verificationRef, { verificationRef = it })
+                error?.let { Text(it, color = palette.dangerInk, style = MaterialTheme.typography.bodySmall) }
+            }
+        },
+        confirmButton = {
+            Button(
+                enabled = !busy && chipRev.toIntOrNull() != null && flashBytes.toIntOrNull() != null && verificationRef.trim().length >= 3,
+                onClick = {
+                    busy = true
+                    error = null
+                    scope.launch {
+                        runCatching {
+                            container.repo.platformPatch(
+                                "/devices/${device.string("id").orEmpty()}/hardware",
+                                buildJsonObject {
+                                    put("hardware_model", "ESP32_ECO3_4MB")
+                                    put("chip_revision", chipRev.toInt())
+                                    put("flash_bytes", flashBytes.toInt())
+                                    put("verification_ref", verificationRef.trim())
+                                },
+                            )
+                        }.onSuccess { onSaved() }.onFailure { error = it.friendlyMessage() }
+                        busy = false
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+            ) { Text(if (busy) "Saving…" else "Save") }
+        },
+        dismissButton = { TextButton(enabled = !busy, onClick = onDismiss) { Text("Cancel") } },
+    )
+}
+
+@Composable
+private fun AssignOtaDialog(
+    container: AppContainer,
+    device: JsonObject,
+    onDismiss: () -> Unit,
+    onSaved: () -> Unit,
+) {
+    val palette = MaterialTheme.brand
+    val scope = rememberCoroutineScope()
+    var version by remember { mutableStateOf(device.nonBlank("assigned_ota_version").orEmpty()) }
+    var enabled by remember { mutableStateOf(false) }
+    var reason by remember { mutableStateOf("") }
+    var acceptanceRef by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        containerColor = palette.surface,
+        title = { Text("Assign or withdraw reader update") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LabeledField("Firmware version *", version, { version = it })
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = enabled, onCheckedChange = { enabled = it })
+                    Text("Enabled for download", style = MaterialTheme.typography.bodySmall)
+                }
+                LabeledField("Reason (min 10 chars) *", reason, { reason = it }, singleLine = false)
+                LabeledField("Acceptance ref (min 10 chars) *", acceptanceRef, { acceptanceRef = it })
+                error?.let { Text(it, color = palette.dangerInk, style = MaterialTheme.typography.bodySmall) }
+            }
+        },
+        confirmButton = {
+            Button(
+                enabled = !busy && version.isNotBlank() && reason.trim().length >= 10 && acceptanceRef.trim().length >= 10,
+                onClick = {
+                    busy = true
+                    error = null
+                    scope.launch {
+                        runCatching {
+                            container.repo.platformPost(
+                                "/devices/${device.string("id").orEmpty()}/ota",
+                                buildJsonObject {
+                                    put("version", version.trim())
+                                    put("enabled", enabled)
+                                    put("reason", reason.trim())
+                                    put("acceptance_ref", acceptanceRef.trim())
+                                },
+                            )
+                        }.onSuccess { onSaved() }.onFailure { error = it.friendlyMessage() }
+                        busy = false
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+            ) { Text(if (busy) "Saving…" else "Confirm") }
+        },
+        dismissButton = { TextButton(enabled = !busy, onClick = onDismiss) { Text("Cancel") } },
     )
 }

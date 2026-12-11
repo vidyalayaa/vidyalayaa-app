@@ -133,7 +133,8 @@ private fun buildTurnstileHtml(siteKey: String, theme: String, bgHex: String): S
                 },
                 'error-callback': function(code) {
                   if (window.AndroidBridge) {
-                    window.AndroidBridge.onCaptchaError('Security check unavailable (' + code + ').');
+                    var suffix = (code !== undefined && code !== null && String(code) !== '') ? ' (code ' + code + ')' : '';
+                    window.AndroidBridge.onCaptchaError('Security check unavailable' + suffix + '.');
                   }
                 },
                 'timeout-callback': function() {
@@ -217,6 +218,9 @@ fun InlineTurnstileChallenge(
                                 settings.domStorageEnabled = true
                                 settings.databaseEnabled = true
                                 settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                                settings.userAgentString = settings.userAgentString
+                                    .replace("; wv)", ")")
+                                    .replace(" wv)", ")")
                                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                 webChromeClient = WebChromeClient()
                                 addJavascriptInterface(

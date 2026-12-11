@@ -1,4 +1,4 @@
-# The proguard configuration file for the following section is C:\Users\anubh\vidyalayaa-app\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
+# The proguard configuration file for the following section is D:\AI\App-and-Website\vidyalayaa-app\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
 -keep class androidx.core.app.CoreComponentFactory { <init>(); }
 -keep class androidx.core.content.FileProvider { <init>(); }
 -keep class androidx.credentials.playservices.CredentialProviderMetadataHolder { <init>(); }
@@ -74,8 +74,8 @@
 -keep class androidx.core.widget.NestedScrollView { <init>(android.content.Context, android.util.AttributeSet); }
 
 
-# End of content from C:\Users\anubh\vidyalayaa-app\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
-# The proguard configuration file for the following section is C:\Users\anubh\vidyalayaa-app\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.13.2
+# End of content from D:\AI\App-and-Website\vidyalayaa-app\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
+# The proguard configuration file for the following section is D:\AI\App-and-Website\vidyalayaa-app\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.13.2
 # This is a configuration file for ProGuard.
 # http://proguard.sourceforge.net/index.html#manual/usage.html
 #
@@ -166,8 +166,8 @@
 # These classes are duplicated between android.jar and core-lambda-stubs.jar.
 -dontnote java.lang.invoke.**
 
-# End of content from C:\Users\anubh\vidyalayaa-app\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.13.2
-# The proguard configuration file for the following section is C:\Users\anubh\vidyalayaa-app\app\proguard-rules.pro
+# End of content from D:\AI\App-and-Website\vidyalayaa-app\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.13.2
+# The proguard configuration file for the following section is D:\AI\App-and-Website\vidyalayaa-app\app\proguard-rules.pro
 # WebView JavascriptInterface
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
@@ -203,7 +203,7 @@
 -keep class com.google.crypto.tink.** { *; }
 -dontwarn com.google.crypto.tink.**
 
-# End of content from C:\Users\anubh\vidyalayaa-app\app\proguard-rules.pro
+# End of content from D:\AI\App-and-Website\vidyalayaa-app\app\proguard-rules.pro
 # The proguard configuration file for the following section is C:\Users\anubh\.gradle\caches\8.13\transforms\49f8eb12c9109d129fb73303573affac\transformed\credentials-play-services-auth-1.5.0\proguard.txt
 -if class androidx.credentials.CredentialManager
 -keep class androidx.credentials.playservices.CredentialProviderPlayServicesImpl {

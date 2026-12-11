@@ -14,6 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vidyalayaa.app.security.APP_LOCK_TIMEOUT_OPTIONS
 import com.vidyalayaa.app.security.AppLockAuthMode
 import com.vidyalayaa.app.security.NativeBiometricAuthenticator
+import com.vidyalayaa.app.ui.legal.LegalDoc
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -252,6 +253,31 @@ fun SettingsScreen(
         AppLockSettingsCard(container = container)
 
         NotificationPrivacyCard(container = container)
+
+        SurfaceCard(modifier = Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = "POLICIES & PREFERENCES",
+                    style = MaterialTheme.typography.labelSmall,
+                    letterSpacing = 0.8.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = brand.muted,
+                )
+                Text(
+                    text = "Review Vidyalayaa's legal notices and manage on-device storage preferences in-app.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = brand.muted,
+                )
+                LegalDoc.entries.forEachIndexed { index, doc ->
+                    if (index > 0) HorizontalDivider(color = brand.line)
+                    LinkRow(
+                        title = doc.label,
+                        subtitle = doc.eyebrow.lowercase(Locale.US).replaceFirstChar { it.titlecase(Locale.US) },
+                        onClick = { nav.navigate("legal/${doc.routeKey}") },
+                    )
+                }
+            }
+        }
 
         if (role == "school_admin") {
             SecurityPolicyPanel(container = container)
