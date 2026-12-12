@@ -93,10 +93,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.vidyalayaa.app.AppContainer
 import com.vidyalayaa.app.BuildConfig
+import com.vidyalayaa.app.data.auth.AuthException
 import com.vidyalayaa.app.data.auth.AuthFactor
 import com.vidyalayaa.app.data.auth.TotpEnrollment
 import com.vidyalayaa.app.data.model.Me
-import com.vidyalayaa.app.ui.auth.InlineTurnstileChallenge
+import com.vidyalayaa.app.ui.auth.TurnstileDialog
 import com.vidyalayaa.app.ui.auth.generateQrBitmap
 import com.vidyalayaa.app.ui.components.EmptyState
 import com.vidyalayaa.app.ui.components.ErrorState
@@ -457,8 +458,40 @@ fun AccountSettingsScreen(
     var pwFeedback by remember { mutableStateOf<String?>(null) }
     var pwError by remember { mutableStateOf<String?>(null) }
 
-    var setupTurnstileToken by remember { mutableStateOf<String?>(null) }
-    var setupChallengeKey by remember { mutableIntStateOf(0) }
+    var showTurnstileModal by remember { mutableStateOf(false) }
+
+    fun sendPasswordSetupEmail(captchaToken: String? = null) {
+        scope.launch {
+            pwBusy = true
+            pwError = null
+            pwFeedback = null
+            try {
+                container.auth.requestPasswordReset(email, captchaToken)
+                pwFeedback = "Password setup email sent to $email. Opening the email link will return inside the app."
+            } catch (t: Throwable) {
+                if (t is AuthException && t.isCaptchaRequired) {
+                    showTurnstileModal = true
+                    pwError = "Complete the security check to send the password setup email."
+                } else {
+                    pwError = t.friendlyMessage()
+                }
+            } finally {
+                pwBusy = false
+            }
+        }
+    }
+
+    if (showTurnstileModal) {
+        TurnstileDialog(
+            siteKey = BuildConfig.TURNSTILE_SITE_KEY,
+            baseUrl = BuildConfig.WEB_URL,
+            onSuccess = { token ->
+                showTurnstileModal = false
+                sendPasswordSetupEmail(token)
+            },
+            onDismiss = { showTurnstileModal = false },
+        )
+    }
 
     suspend fun loadAccountState() {
         loading = true
@@ -629,33 +662,8 @@ fun AccountSettingsScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = brand.muted,
                     )
-                    InlineTurnstileChallenge(
-                        challengeKey = setupChallengeKey,
-                        onToken = { setupTurnstileToken = it },
-                    )
                     OutlinedButton(
-                        onClick = {
-                            val token = setupTurnstileToken
-                            if (token.isNullOrBlank()) {
-                                pwError = "Complete the security check above first."
-                                return@OutlinedButton
-                            }
-                            scope.launch {
-                                pwBusy = true
-                                pwError = null
-                                pwFeedback = null
-                                try {
-                                    container.auth.requestPasswordReset(email, token)
-                                    pwFeedback = "Password setup email sent to $email. Opening the email link will return inside the app."
-                                } catch (t: Throwable) {
-                                    pwError = t.friendlyMessage()
-                                } finally {
-                                    setupTurnstileToken = null
-                                    setupChallengeKey++
-                                    pwBusy = false
-                                }
-                            }
-                        },
+                        onClick = { sendPasswordSetupEmail() },
                         enabled = !pwBusy,
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth(),

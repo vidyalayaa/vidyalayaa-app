@@ -1,7 +1,7 @@
 # Testing Report — Vidyalayaa Android
 
 ## 1. Automated Verification Summary
-Verified against the final Kotlin, test, and XML resource source code (`versionCode = 6`, `versionName = "1.1.4"`) via:
+Verified against the final Kotlin, test, and XML resource source code (`versionCode = 7`, `versionName = "1.1.5"`) via:
 
 ```powershell
 .\gradlew.bat testDebugUnitTest bundleRelease --no-daemon --max-workers=2
@@ -25,7 +25,7 @@ jarsigner -verify app\build\outputs\bundle\release\app-release.aab
 | Artifact | File Path | Observed Size (Bytes) |
 |---|---|---|
 | Debug APK | [`app/build/outputs/apk/debug/app-debug.apk`](../app/build/outputs/apk/debug/app-debug.apk) | `26,805,361` |
-| Release AAB (signed) | [`app/build/outputs/bundle/release/app-release.aab`](../app/build/outputs/bundle/release/app-release.aab) | `9,859,265` |
+| Release AAB (signed) | [`app/build/outputs/bundle/release/app-release.aab`](../app/build/outputs/bundle/release/app-release.aab) | `9,858,479` |
 
 ## 3. Unit Test Coverage Details
 - [`AppUnitTest.kt`](../app/src/test/java/com/vidyalayaa/app/AppUnitTest.kt): Name initials, role display labels, ISO date formatting, currency formatting, `RESOURCE_SPECS` metadata integrity, `Me.from(...)` JSON deserialization, `NfcBus` tap event lifecycle, and multi-school workspace resolution (`decideWorkspace`).

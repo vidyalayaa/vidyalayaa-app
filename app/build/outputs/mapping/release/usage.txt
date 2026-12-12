@@ -8379,7 +8379,6 @@ androidx.compose.foundation.shape.RoundedCornerShapeKt:
     public static final androidx.compose.foundation.shape.RoundedCornerShape RoundedCornerShape(int,int,int,int)
     public static synthetic androidx.compose.foundation.shape.RoundedCornerShape RoundedCornerShape$default(float,float,float,float,int,java.lang.Object)
     public static synthetic androidx.compose.foundation.shape.RoundedCornerShape RoundedCornerShape$default(int,int,int,int,int,java.lang.Object)
-    public static synthetic androidx.compose.foundation.shape.RoundedCornerShape RoundedCornerShape-a9UjIt4$default(float,float,float,float,int,java.lang.Object)
 androidx.compose.foundation.text.AndroidCursorHandle_androidKt:
     private static final float Sqrt2
     public static final float getCursorHandleHeight()
@@ -56662,6 +56661,7 @@ androidx.compose.foundation.layout.BoxWithConstraintsScopeImpl:
     public final synthetic androidx.compose.foundation.layout.BoxScopeInstance $$delegate_0
     public final androidx.compose.ui.Modifier align(androidx.compose.ui.Alignment)
     public static long getConstraints-msEJaDk()
+    public final float getMaxHeight-D9Ej5fM()
 androidx.compose.foundation.layout.ColumnKt:
     public static final long createColumnConstraints(boolean,int,int,int)
 androidx.compose.foundation.layout.ColumnMeasurePolicy$$InternalSyntheticLambda$5$93799c5b77012d168efd67c43296083bb51e28a72c984b9c422e3047cc6c12be$0:
@@ -60968,6 +60968,7 @@ androidx.compose.material3.Typography:
     public static androidx.compose.ui.text.TextStyle getDisplaySmallEmphasized$material3()
     public static androidx.compose.ui.text.TextStyle getHeadlineLarge()
     public static androidx.compose.ui.text.TextStyle getHeadlineLargeEmphasized$material3()
+    public final androidx.compose.ui.text.TextStyle getHeadlineMedium()
     public static androidx.compose.ui.text.TextStyle getHeadlineMediumEmphasized$material3()
     public final androidx.compose.ui.text.TextStyle getHeadlineSmall()
     public static androidx.compose.ui.text.TextStyle getHeadlineSmallEmphasized$material3()
@@ -70010,13 +70011,7 @@ androidx.compose.ui.text.font.FontSynthesis:
 androidx.compose.ui.text.font.FontSynthesis_androidKt
 androidx.compose.ui.text.font.FontVariation$Setting
 androidx.compose.ui.text.font.FontVariation$Settings
-androidx.compose.ui.text.font.FontWeight$Companion:
-    public static androidx.compose.ui.text.font.FontWeight getBold()
-    public static androidx.compose.ui.text.font.FontWeight getExtraBold()
-    public static androidx.compose.ui.text.font.FontWeight getSemiBold()
-    public static androidx.compose.ui.text.font.FontWeight getW400()
-    public static androidx.compose.ui.text.font.FontWeight getW500()
-    public static androidx.compose.ui.text.font.FontWeight getW600()
+androidx.compose.ui.text.font.FontWeight$Companion
 androidx.compose.ui.text.font.FontWeight:
     public static final androidx.compose.ui.text.font.FontWeight Black
     public static final androidx.compose.ui.text.font.FontWeight$Companion Companion
@@ -77639,20 +77634,20 @@ com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$11
     public final synthetic int f$3
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$$InternalSyntheticLambda$11$992be80ef1f5c8c17998945ea5ac677e144aa74b3da5b023d77e41b1299f54d9$6:
     public final synthetic androidx.compose.foundation.layout.ColumnScopeInstance f$4
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$1$1:
+com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$3$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$2$2$1$7$1$1:
+com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$4$2$1$7$1$1:
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$2$3$1$11$1$1:
+com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$4$3$1$10$1$1:
     public java.lang.Object L$1
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$2$3$1$3$1$1:
-    public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
-com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$2$3$1$7$2$1$1:
+com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$4$3$1$6$2$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$loadAccountState$1:
     public int I$0
+com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AccountSettingsScreen$sendPasswordSetupEmail$1:
+    public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
 com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt$AppLockSettingsCard$1$1:
     public int label
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -77768,6 +77763,8 @@ com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt:
     public static final void AccountSettingsScreen$lambda$2(androidx.compose.runtime.MutableState,boolean)
     public static final boolean AccountSettingsScreen$lambda$22(androidx.compose.runtime.MutableState)
     public static final boolean AccountSettingsScreen$lambda$46(androidx.compose.runtime.MutableState)
+    public static final void AccountSettingsScreen$lambda$56(androidx.compose.runtime.MutableState,boolean)
+    public static final void AccountSettingsScreen$sendPasswordSetupEmail(kotlinx.coroutines.CoroutineScope,com.vidyalayaa.app.AppContainer,androidx.compose.runtime.MutableState,androidx.compose.runtime.MutableState,androidx.compose.runtime.MutableState,androidx.compose.runtime.MutableState,androidx.compose.runtime.MutableState,java.lang.String)
     public static final java.lang.String AuthenticatorSetupCard$lambda$10(androidx.compose.runtime.MutableState)
     public static final boolean AuthenticatorSetupCard$lambda$13(androidx.compose.runtime.MutableState)
     public static final void AuthenticatorSetupCard$lambda$5(androidx.compose.runtime.MutableState,boolean)
@@ -77797,7 +77794,6 @@ com.vidyalayaa.app.ui.admin.AccountSecurityScreensKt:
     public static final void SupportScreen$lambda$20$17(androidx.compose.runtime.MutableState,boolean)
     public static final void SupportScreen$lambda$20$5(androidx.compose.runtime.MutableState,boolean)
     public static final void access$AccountSettingsScreen$lambda$23(androidx.compose.runtime.MutableState,boolean)
-    public static final void access$AccountSettingsScreen$lambda$59(androidx.compose.runtime.MutableIntState,int)
     public static final void access$ExportFilesDialog$lambda$5(androidx.compose.runtime.MutableState,boolean)
     public static final void access$SchoolExportsScreen$lambda$20(androidx.compose.runtime.MutableState,boolean)
     public static final void access$SchoolExportsScreen$lambda$25$0$3$2(androidx.compose.runtime.MutableState,boolean)
@@ -78250,15 +78246,15 @@ com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$4$c029e3551d6e
     public final synthetic int f$3
 com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$4$df5b40df1a2eec6c6e59c258418b1531e11c8489dc09b1706799708efc333f17$1:
     public final synthetic int f$6
-com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$5$50b92f0fd3954e7a41e6f5abd8308ed42678c19c6f0af01a8fd0278f8fe60121$4:
-    public final synthetic androidx.compose.foundation.layout.ColumnScopeInstance f$0
-com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$6$05cbcd40ab733f6e9b21df052ada7e6cecb66caaed73ebc4330f94b15a60c98e$0:
-    public final synthetic int f$1
-    public final synthetic int f$2
 com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$6$2745a38f46c3a761b314f6d67ccdf180f7d06dd880343dda67fb639f07e4a33d$1:
     public final synthetic int f$1
     public final synthetic int f$2
-com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$6$5ff09b7582392e33462205b58046f122f08b8d4187ab5f83225378a80247e6cb$1:
+com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$6$9664469714423bb3a002c33a14f2f8d9e6f90a8cc307106ed4b61a1000c363e1$2:
+    public final synthetic androidx.compose.foundation.layout.ColumnScopeInstance f$0
+com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$7$05cbcd40ab733f6e9b21df052ada7e6cecb66caaed73ebc4330f94b15a60c98e$0:
+    public final synthetic int f$1
+    public final synthetic int f$2
+com.vidyalayaa.app.ui.auth.AuthScreensKt$$InternalSyntheticLambda$7$5ff09b7582392e33462205b58046f122f08b8d4187ab5f83225378a80247e6cb$1:
     public final synthetic int f$2
 com.vidyalayaa.app.ui.auth.AuthScreensKt$AuthenticatorEnrollScreen$1$1$2$1$1:
     public final java.lang.Object invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)
@@ -78314,7 +78310,6 @@ com.vidyalayaa.app.ui.auth.AuthScreensKt:
     public static final com.vidyalayaa.app.ui.auth.LoginMode LoginScreen$lambda$13(androidx.compose.runtime.MutableState)
     public static final java.lang.String LoginScreen$lambda$25(androidx.compose.runtime.MutableState)
     public static final java.lang.String LoginScreen$lambda$28(androidx.compose.runtime.MutableState)
-    public static final int LoginScreen$lambda$34(androidx.compose.runtime.MutableIntState)
     public static final void LoginScreen$lambda$35(androidx.compose.runtime.MutableIntState,int)
     public static final java.lang.String LoginScreen$lambda$4(androidx.compose.runtime.MutableState)
     public static final int LoginScreen$lambda$43(androidx.compose.runtime.MutableIntState)
@@ -78344,16 +78339,16 @@ com.vidyalayaa.app.ui.auth.ComposableSingletons$AuthScreensKt:
     public static kotlin.jvm.functions.Function3 getLambda$-1019509582$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1216446439$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1227952262$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$-1418962799$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1566446761$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1602428067$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-1607518752$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-1912149603$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$-1984665150$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$-280022986$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-338674013$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-373472041$app_release()
+    public static kotlin.jvm.functions.Function3 getLambda$-515844243$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$-519506206$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda$-717176802$app_release()
     public static kotlin.jvm.functions.Function3 getLambda$1057777602$app_release()
     public static kotlin.jvm.functions.Function2 getLambda$438543903$app_release()
 com.vidyalayaa.app.ui.auth.ComposableSingletons$TurnstileDialogKt:
@@ -78374,14 +78369,26 @@ com.vidyalayaa.app.ui.auth.TurnstileDialogKt$$InternalSyntheticLambda$5$95c8b779
 com.vidyalayaa.app.ui.auth.TurnstileDialogKt$$InternalSyntheticLambda$5$95c8b7791e7ccb43ec12d0b1c59a07c4027700e188b99fd695367004a4a749fc$1:
     public final synthetic java.lang.String f$0
     public final synthetic java.lang.String f$1
-    public final synthetic int f$5
     public final synthetic int f$6
-com.vidyalayaa.app.ui.auth.TurnstileDialogKt$$InternalSyntheticLambda$6$5d91b1e0d1ade401f1ae83fdb9694003a5199b9a92974113471e1748dc977fa0$0:
-    public final synthetic androidx.compose.ui.Modifier f$2
 com.vidyalayaa.app.ui.auth.TurnstileDialogKt$$InternalSyntheticLambda$6$71cb00c683c846e4195ea0ae9d44df7c43b0ae0ce7a6690d499bcf40e10c0f40$0:
     public final synthetic java.lang.String f$1
     public final synthetic java.lang.String f$3
     public final synthetic java.lang.String f$4
+com.vidyalayaa.app.ui.auth.TurnstileDialogKt$$InternalSyntheticLambda$8$5d91b1e0d1ade401f1ae83fdb9694003a5199b9a92974113471e1748dc977fa0$0:
+    public final synthetic androidx.compose.ui.Modifier f$2
+    public final synthetic java.lang.String f$3
+    public final synthetic java.lang.String f$4
+    public final synthetic boolean f$5
+    public final synthetic int f$6
+    public final synthetic int f$7
+com.vidyalayaa.app.ui.auth.TurnstileDialogKt$$InternalSyntheticLambda$8$5d91b1e0d1ade401f1ae83fdb9694003a5199b9a92974113471e1748dc977fa0$1:
+    public final synthetic boolean f$0
+com.vidyalayaa.app.ui.auth.TurnstileDialogKt$$InternalSyntheticLambda$8$5d91b1e0d1ade401f1ae83fdb9694003a5199b9a92974113471e1748dc977fa0$3:
+    public final synthetic java.lang.String f$3
+    public final synthetic java.lang.String f$4
+    public final synthetic boolean f$5
+    public final synthetic int f$6
+    public final synthetic int f$7
 com.vidyalayaa.app.ui.auth.TurnstileDialogKt:
     public static final void InlineTurnstileChallenge$lambda$4(androidx.compose.runtime.MutableIntState,int)
     public static final void InlineTurnstileChallenge$lambda$7(androidx.compose.runtime.MutableState)
@@ -80022,6 +80029,7 @@ com.vidyalayaa.app.ui.theme.BrandPalette:
     public static com.vidyalayaa.app.ui.theme.BrandPalette copy-_mmDHkA()
     public final long getAccentActive-0d7_KjU()
     public final long getAccentInk-0d7_KjU()
+    public final long getAction-0d7_KjU()
     public final long getCanvas-0d7_KjU()
     public static long getChartPrimary-0d7_KjU()
     public static long getChartSecondary-0d7_KjU()
@@ -80030,16 +80038,18 @@ com.vidyalayaa.app.ui.theme.BrandPalette:
     public static long getExploreAiBackground-0d7_KjU()
     public static long getExploreAiLine-0d7_KjU()
     public static long getExploreAiSurface-0d7_KjU()
+    public final long getHero-0d7_KjU()
     public final long getHeroInk-0d7_KjU()
     public static long getHeroLine-0d7_KjU()
+    public final long getHeroMuted-0d7_KjU()
     public final long getInverse-0d7_KjU()
     public final long getInverseInk-0d7_KjU()
     public final long getInverseLine-0d7_KjU()
     public final long getInverseMuted-0d7_KjU()
     public final long getInverseRaised-0d7_KjU()
+    public final long getOnAction-0d7_KjU()
     public final long getSuccessInk-0d7_KjU()
     public static long getSuccessLine-0d7_KjU()
-    public final long getSurface-0d7_KjU()
     public final long getSurfaceMuted-0d7_KjU()
     public final long getTextSecondary-0d7_KjU()
     public final long getWarningInk-0d7_KjU()

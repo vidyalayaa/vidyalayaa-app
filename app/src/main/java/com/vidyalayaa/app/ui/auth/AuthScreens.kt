@@ -522,12 +522,6 @@ fun LoginScreen(
 
     fun signInGoogle() {
         if (googleBusy || busy) return
-        if (BuildConfig.TURNSTILE_SITE_KEY.isNotBlank() && captchaToken.isNullOrBlank()) {
-            googleError = null
-            pendingCaptchaAction = { freshToken -> launchGoogleCredentialFlow(freshToken) }
-            showTurnstileModal = true
-            return
-        }
         launchGoogleCredentialFlow(captchaToken)
     }
 
@@ -595,23 +589,23 @@ fun LoginScreen(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(palette.surface)
+            .background(palette.canvas)
             .navigationBarsPadding()
             .imePadding(),
     ) {
         val viewportHeight = maxHeight
-        // Keep the login page non-scrolling by default; allow scroll only when IME or accessibility scaling overflows.
+        // Keep the login page cohesive and top-balanced; allow scroll when IME or accessibility scaling overflows.
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(state = scroll, enabled = imeOpen || scroll.maxValue > 0)
                 .heightIn(min = viewportHeight),
-            verticalArrangement = Arrangement.SpaceBetween,
         ) {
             // 1. Lime Story Header matching .login-story + .login-decoration
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
                     .background(palette.hero)
                     .clipToBounds(),
             ) {
@@ -626,7 +620,7 @@ fun LoginScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(horizontal = 20.dp, vertical = 10.dp),
+                        .padding(horizontal = 20.dp, vertical = 14.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -692,22 +686,32 @@ fun LoginScreen(
                 }
             }
 
-            // 2. Single-Page Form Section matching .login-form-area & .login-form-box
+            Spacer(Modifier.height(18.dp))
+
+            // 2. Elevated Sign-In Card matching native mobile design
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = palette.surface,
+                border = BorderStroke(1.dp, palette.line),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+            ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                    .padding(horizontal = 18.dp, vertical = 18.dp),
             ) {
                 Text(
                     text = "YOUR SCHOOL, IN SYNC",
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 9.sp,
+                        fontSize = 9.5.sp,
                         letterSpacing = 1.5.sp,
                         fontWeight = FontWeight.SemiBold,
                     ),
                     color = palette.muted,
                 )
-                Spacer(Modifier.height(2.dp))
+                Spacer(Modifier.height(3.dp))
                 Text(
                     text = when (mode) {
                         LoginMode.PASSWORD -> "Good to see you."
@@ -715,9 +719,9 @@ fun LoginScreen(
                         LoginMode.OTP -> "Check your inbox."
                     },
                     style = MaterialTheme.typography.headlineSmall.copy(
-                        fontSize = 22.sp,
-                        lineHeight = 24.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontSize = 24.sp,
+                        lineHeight = 27.sp,
+                        fontWeight = FontWeight.SemiBold,
                         letterSpacing = (-0.8).sp,
                     ),
                     color = palette.ink,
@@ -728,22 +732,14 @@ fun LoginScreen(
                         LoginMode.RECOVERY -> "We’ll send a secure link to reset your password."
                         LoginMode.OTP -> "Sign in with an email link or one-time code."
                     },
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp, lineHeight = 15.sp),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.sp),
                     color = palette.muted,
                 )
 
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(14.dp))
 
                 when (mode) {
                     LoginMode.PASSWORD -> {
-                        InlineTurnstileChallenge(
-                            challengeKey = challengeCounter,
-                            onToken = { captchaToken = it },
-                            compact = true,
-                        )
-
-                        Spacer(Modifier.height(6.dp))
-
                         OutlinedButton(
                             onClick = { signInGoogle() },
                             enabled = !googleBusy && !busy,
@@ -946,12 +942,6 @@ fun LoginScreen(
                                 },
                             ),
                         )
-                        Spacer(Modifier.height(10.dp))
-                        InlineTurnstileChallenge(
-                            challengeKey = challengeCounter,
-                            onToken = { captchaToken = it },
-                            compact = true,
-                        )
                         error?.let {
                             Spacer(Modifier.height(8.dp))
                             AuthFeedbackBanner(it, isError = true)
@@ -1044,15 +1034,9 @@ fun LoginScreen(
                             )
                         }
                         otpError?.let {
-                            Spacer(Modifier.height(6.dp))
+                            Spacer(Modifier.height(8.dp))
                             AuthFeedbackBanner(it, isError = true)
                         }
-                        Spacer(Modifier.height(8.dp))
-                        InlineTurnstileChallenge(
-                            challengeKey = otpChallengeCounter,
-                            onToken = { otpCaptchaToken = it },
-                            compact = true,
-                        )
                         Spacer(Modifier.height(10.dp))
                         Button(
                             onClick = { if (!otpSent) sendOtp() else verifyOtp() },
@@ -1114,15 +1098,18 @@ fun LoginScreen(
                     }
                 }
             }
+            }
 
-            // 3. Compact pinned footer inside single-page viewport
+            Spacer(Modifier.weight(1f, fill = true))
+
+            // 3. Clean pinned footer inside viewport
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
-                    .padding(top = 2.dp, bottom = 10.dp),
+                    .padding(top = 12.dp, bottom = 14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
                     "Need an account? Contact your school administrator.",
@@ -1130,47 +1117,18 @@ fun LoginScreen(
                     color = palette.muted,
                     textAlign = TextAlign.Center,
                 )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .clickable { onExplore() }
-                            .padding(horizontal = 6.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            "Explore Vidyalayaa",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                textDecoration = TextDecoration.Underline,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            color = palette.ink,
-                        )
-                        Spacer(Modifier.width(3.dp))
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = null,
-                            modifier = Modifier.size(11.dp),
-                            tint = palette.ink,
-                        )
-                    }
-                    Text("·", style = MaterialTheme.typography.labelSmall, color = palette.muted)
-                    Text(
-                        "Get help with Vidyalayaa",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            textDecoration = TextDecoration.Underline,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        color = palette.ink,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .clickable { showSupportDialog = true }
-                            .padding(horizontal = 6.dp, vertical = 3.dp),
-                    )
-                }
+                Text(
+                    "Get help with Vidyalayaa",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        textDecoration = TextDecoration.Underline,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                    color = palette.ink,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { showSupportDialog = true }
+                        .padding(horizontal = 6.dp, vertical = 3.dp),
+                )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center,
