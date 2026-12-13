@@ -70,47 +70,49 @@ fun AppRoot(container: AppContainer, vm: AppViewModel) {
     var pendingRoute by remember { mutableStateOf<String?>(null) }
     var linkError by remember { mutableStateOf<String?>(null) }
     var showExploreOverlay by remember { mutableStateOf(false) }
-    val deepLink by DeepLinkBus.uri.collectAsStateWithLifecycle()
     val lockState by container.appLock.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) { vm.bootstrap() }
 
-    LaunchedEffect(deepLink) {
-        val uri = deepLink ?: return@LaunchedEffect
-        DeepLinkBus.consume()
-        if (uri.scheme == "vidyalayaa" && uri.host == "open") {
-            val schoolFromLink = uri.getQueryParameter("school_id")?.takeIf { it.isNotBlank() }
-            if (schoolFromLink != null) {
-                vm.selectSchool(schoolFromLink)
-            }
-            pendingRoute = uri.path?.removePrefix("/")?.takeIf { it.isNotBlank() } ?: "notifications"
-            return@LaunchedEffect
-        }
-        if (container.auth.needsManualVerificationConfirm(uri)) {
-            pendingVerifyUri = uri
-            return@LaunchedEffect
-        }
-        try {
-            val result = container.auth.handleAuthLink(uri)
-            if (result == null || result.kind == "email_change") {
-                linkError = "Your email change is confirmed. Sign in again to continue."
-                authScreen = "login"
-            } else if (result.kind == "password") {
-                recoveryEmailHint = result.session.email
-                recoveryMode = true
-            } else {
-                val factors = container.auth.loadFactors(result.session)
-                val verifiedFactor = factors.firstOrNull { it.verified }
-                if (!result.session.isAal2 && verifiedFactor != null) {
-                    mfaFactor = verifiedFactor.id
-                    authScreen = "mfa"
-                } else {
-                    vm.onAuthenticated()
+    LaunchedEffect(Unit) {
+        DeepLinkBus.uri.collect { uri ->
+            if (uri == null) return@collect
+            DeepLinkBus.consume()
+            if (uri.scheme == "vidyalayaa" && uri.host == "open") {
+                val schoolFromLink = uri.getQueryParameter("school_id")?.takeIf { it.isNotBlank() }
+                if (schoolFromLink != null) {
+                    vm.selectSchool(schoolFromLink)
                 }
+                pendingRoute = uri.path?.removePrefix("/")?.takeIf { it.isNotBlank() } ?: "notifications"
+                return@collect
             }
-        } catch (error: Exception) {
-            linkError = error.message ?: "This link is invalid or has expired."
-            authScreen = "login"
+            if (container.auth.needsManualVerificationConfirm(uri)) {
+                pendingVerifyUri = uri
+                return@collect
+            }
+            try {
+                val result = container.auth.handleAuthLink(uri)
+                if (result == null || result.kind == "email_change") {
+                    linkError = "Your email change is confirmed. Sign in again to continue."
+                    authScreen = "login"
+                } else if (result.kind == "password") {
+                    recoveryEmailHint = result.session.email
+                    recoveryMode = true
+                } else {
+                    val factors = container.auth.loadFactors(result.session)
+                    val verifiedFactor = factors.firstOrNull { it.verified }
+                    if (!result.session.isAal2 && verifiedFactor != null) {
+                        mfaFactor = verifiedFactor.id
+                        authScreen = "mfa"
+                    } else {
+                        vm.onAuthenticated()
+                    }
+                }
+            } catch (error: Exception) {
+                if (error is kotlinx.coroutines.CancellationException) throw error
+                linkError = error.message ?: "This link is invalid or has expired."
+                authScreen = "login"
+            }
         }
     }
 

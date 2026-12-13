@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.vidyalayaa.app.SessionManagementTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-11T16:32:42.224Z" hostname="ASUS" time="7.441">
+<testsuite name="com.vidyalayaa.app.SessionManagementTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T17:21:13.987Z" hostname="ASUS" time="2.728">
   <properties/>
-  <testcase name="testOfflineRefreshPreservesPersistedSession" classname="com.vidyalayaa.app.SessionManagementTest" time="5.019"/>
-  <testcase name="testSessionPersistsAcrossAppRestartAndDeviceReboot" classname="com.vidyalayaa.app.SessionManagementTest" time="0.54"/>
-  <testcase name="testConcurrent401ResponsesRefreshTokenOnlyOnce" classname="com.vidyalayaa.app.SessionManagementTest" time="0.592"/>
-  <testcase name="testRevokedRefreshTokenClearsSessionAndEmitsSessionEnded" classname="com.vidyalayaa.app.SessionManagementTest" time="0.801"/>
-  <testcase name="testAndroidSignOutUsesLocalScopeOnly" classname="com.vidyalayaa.app.SessionManagementTest" time="0.225"/>
-  <testcase name="testAutomaticTokenRefreshOnExpiredAccessToken" classname="com.vidyalayaa.app.SessionManagementTest" time="0.263"/>
+  <testcase name="testOfflineRefreshPreservesPersistedSession" classname="com.vidyalayaa.app.SessionManagementTest" time="2.026"/>
+  <testcase name="testSessionPersistsAcrossAppRestartAndDeviceReboot" classname="com.vidyalayaa.app.SessionManagementTest" time="0.205"/>
+  <testcase name="testConcurrent401ResponsesRefreshTokenOnlyOnce" classname="com.vidyalayaa.app.SessionManagementTest" time="0.185"/>
+  <testcase name="testRevokedRefreshTokenClearsSessionAndEmitsSessionEnded" classname="com.vidyalayaa.app.SessionManagementTest" time="0.187"/>
+  <testcase name="testAndroidSignOutUsesLocalScopeOnly" classname="com.vidyalayaa.app.SessionManagementTest" time="0.024"/>
+  <testcase name="testAutomaticTokenRefreshOnExpiredAccessToken" classname="com.vidyalayaa.app.SessionManagementTest" time="0.099"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

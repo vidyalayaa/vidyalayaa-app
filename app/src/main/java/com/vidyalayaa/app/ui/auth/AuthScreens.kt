@@ -2093,11 +2093,16 @@ private fun appSigningSha1(context: Context): String? = runCatching {
     val pm = context.packageManager
     val certs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         val info = pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
-        info.signingInfo?.apkContentsSigners
+        val signingInfo = info.signingInfo
+        if (signingInfo != null && signingInfo.hasPastSigningCertificates()) {
+            signingInfo.signingCertificateHistory
+        } else {
+            signingInfo?.apkContentsSigners
+        }
     } else {
         pm.getPackageInfo(context.packageName, PackageManager.GET_SIGNATURES).signatures
     }
-    val certBytes = certs?.firstOrNull()?.toByteArray() ?: return null
+    val certBytes = certs?.lastOrNull()?.toByteArray() ?: return null
     val digest = java.security.MessageDigest.getInstance("SHA-1").digest(certBytes)
     digest.joinToString(":") { "%02X".format(it) }
 }.getOrNull()
